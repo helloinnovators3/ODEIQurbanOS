@@ -2,7 +2,8 @@
 
 **Last verified:** 2026-11-29  
 **Current phase:** Requirements discovery (repository baseline established)  
-**Active blocker:** [Issue #2 — recover and approve the ODEIQurbanOS product baseline](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2)
+**Active product blocker:** [Issue #2 — recover and approve the ODEIQurbanOS product baseline](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2)  
+**Active repository-administration item:** [Issue #8 — protect `main` and clean up merged work branches](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8)
 
 ## Status definitions
 
@@ -23,6 +24,7 @@
 | MAC-managed demo-data controls | Blocked | Requirement recorded; MAC authority, scope, authorization model, isolation design, audit, tests, and implementation pending. |
 | CI, tests and quality gates | In progress | Documentation validation runs on pushes to `main` and pull requests. Application test, build, dependency, and security gates await an approved stack and application source. |
 | Security and privacy design | Blocked | Initial security policy exists; product threat model, data classification, privacy controls, and operational requirements need product scope. |
+| Repository branch protection and stale-branch cleanup | Blocked | GitHub reports all listed branches unprotected and no rulesets configured; required repository-admin changes are tracked in [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8).
 | Release and operations | Not started | Deployment target and operational requirements not supplied. |
 
 ## Module accounting
@@ -38,12 +40,13 @@ These are evidence-based counts, not estimates. The first product-planning gate 
 ## Ordered next gates
 
 1. Resolve [Issue #2](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2) by supplying/recovering the authoritative ODEIQurbanOS product brief, prior architecture decisions, and module inventory.
-2. Approve a requirements baseline and map every requirement to one or more modules and acceptance tests.
-3. Select architecture and technology based on the approved requirements and deployment constraints.
-4. Design MAC-managed demo-data lifecycle, authorization, audit, isolation, and safety boundaries.
-5. Implement the smallest end-to-end vertical slice with automated tests and documentation.
-6. Add CI/security/quality gates and release procedures.
-7. Keep this roadmap synchronized with actual merged code and test evidence.
+2. Resolve [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8) by applying repository branch protection and safely retiring merged work branches.
+3. Approve a requirements baseline and map every requirement to one or more modules and acceptance tests.
+4. Select architecture and technology based on the approved requirements and deployment constraints.
+5. Design MAC-managed demo-data lifecycle, authorization, audit, isolation, and safety boundaries.
+6. Implement the smallest end-to-end vertical slice with automated tests and documentation.
+7. Add CI/security/quality gates and release procedures.
+8. Keep this roadmap synchronized with actual merged code and test evidence.
 
 ## Change control
 
