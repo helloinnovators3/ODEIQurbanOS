@@ -1,0 +1,48 @@
+# ODEIQurbanOS Roadmap
+
+**Last verified:** 2026-11-29  
+**Current phase:** Repository bootstrap and requirements discovery
+
+## Status definitions
+
+- **Not started:** No implementation work has been verified.
+- **In progress:** Work has a defined scope and an active implementation branch or tracked task.
+- **Built:** Implementation exists on the default branch and its required checks/tests pass.
+- **Blocked:** A documented dependency prevents progress.
+- **Undetermined:** The approved module inventory or acceptance criteria are not available, so a defensible count cannot be calculated.
+
+## Execution status
+
+| Workstream | Status | Evidence / exit criteria |
+|---|---|---|
+| Repository bootstrap | In progress | README and governance baseline committed; remaining baseline documents and checks pending |
+| Product requirements and module inventory | Blocked | Need authoritative product specification and approved module list |
+| Architecture and technology selection | Blocked | Must follow confirmed requirements; no stack is assumed |
+| MAC-managed demo-data controls | Not started | Requirement recorded; design, authorization model, isolation, audit, tests and implementation pending |
+| CI, tests and quality gates | Not started | No application source or test suite exists yet |
+| Security and privacy design | Not started | Threat model and data boundaries need product scope |
+| Release and operations | Not started | Deployment target and operational requirements not supplied |
+
+## Module accounting
+
+- **Total modules:** Undetermined — no approved module inventory is present.
+- **Built:** 0 verified.
+- **In progress:** 0 verified.
+- **Remaining:** Undetermined — cannot calculate without the total.
+- **Blocked:** Module-level count undetermined.
+
+These are evidence-based counts, not estimates. The first product-planning gate is to establish and approve a complete module inventory, then assign each module an owner, acceptance criteria, dependencies, and status. Once approved, this section must show every module individually and reconcile the totals.
+
+## Ordered next gates
+
+1. Recover or provide the authoritative ODEIQurbanOS product brief, prior architecture decisions, and module inventory.
+2. Approve a requirements baseline and map every requirement to one or more modules and acceptance tests.
+3. Select architecture and technology based on the approved requirements and deployment constraints.
+4. Design MAC-managed demo-data lifecycle, authorization, audit, isolation, and safety boundaries.
+5. Implement the smallest end-to-end vertical slice with automated tests and documentation.
+6. Add CI/security/quality gates and release procedures.
+7. Keep this roadmap synchronized with actual merged code and test evidence.
+
+## Change control
+
+Update this roadmap in the same pull request that changes a workstream's status. A module is not **Built** merely because code was written: it must be merged to the default branch and meet its documented acceptance criteria.
