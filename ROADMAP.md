@@ -16,7 +16,7 @@
 
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
-| Repository bootstrap and governance baseline | Built | 11 baseline files committed; required documents, contribution/security policies, PR template, ADR, and documentation CI are present. Latest post-merge documentation workflow run passed: [run 4](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/46291499222). |
+| Repository bootstrap and governance baseline | Built | 11 baseline files committed; required documents, contribution/security policies, PR template, ADR, and documentation CI are present. Latest post-merge documentation workflow run passed: [run 46307499241](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/46307499241). |
 | Product requirements and module inventory | Blocked | [Issue #2](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2): authoritative product specification and approved module list are not available. |
 | Architecture and technology selection | Blocked | Must follow confirmed requirements; no stack is assumed. |
 | MAC-managed demo-data controls | Blocked | Requirement recorded; MAC authority, scope, authorization model, isolation design, audit, tests, and implementation pending. |
