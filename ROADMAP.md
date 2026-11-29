@@ -17,7 +17,7 @@
 
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
-| Repository bootstrap and governance baseline | Built | All 12 tracked baseline files are committed, including required documents, contribution/security policies, PR template, validator, unit tests, ADR, and documentation CI. The current `main` commit passed the post-merge workflow: [run 46308095031](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/46308095031). |
+| Repository bootstrap and governance baseline | Built | All 12 tracked baseline files are committed, including required documents, contribution/security policies, PR template, validator, unit tests, ADR, and documentation CI. At this audit checkpoint, post-merge validation passed on commit `cf15a48b785e94d9957716eb36c4b6607b31ef9e`: [run 46308432265](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/46308432265). |
 | Product requirements and module inventory | Blocked | [Issue #2](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2): authoritative product specification and approved module list are not available. |
 | Architecture and technology selection | Blocked | Must follow confirmed requirements; no stack is assumed. |
 | MAC-managed demo-data controls | Blocked | Requirement recorded; MAC authority, scope, authorization model, isolation design, audit, tests, and implementation pending. |
