@@ -16,14 +16,24 @@ REQUIRED = [
     "docs/decisions/0001-requirements-before-stack.md",
 ]
 
+
 def fail(message: str) -> None:
     print(f"FAIL: {message}")
     sys.exit(1)
+
 
 for relative in REQUIRED:
     path = ROOT / relative
     if not path.is_file() or not path.read_text(encoding="utf-8").strip():
         fail(f"required document missing or empty: {relative}")
+
+# Project-specific governance documents must not inherit another project's policy.
+for relative in ("README.md", "CONTRIBUTING.md"):
+    content = (ROOT / relative).read_text(encoding="utf-8")
+    if "ULMS" in content:
+        fail(f"cross-project governance reference found in {relative}")
+if "ODEIQurbanOS" not in (ROOT / "README.md").read_text(encoding="utf-8"):
+    fail("README does not identify this repository's project")
 
 # Validate relative Markdown links in the root README and roadmap.
 link_pattern = re.compile(r"!?(?:\[[^\]]*\])\(([^)]+)\)")
@@ -39,4 +49,7 @@ for relative in ("README.md", "ROADMAP.md"):
         if not candidate.exists():
             fail(f"broken local link in {relative}: {target}")
 
-print(f"PASS: {len(REQUIRED)} required documents exist and root-document links resolve.")
+print(
+    f"PASS: {len(REQUIRED)} required documents exist, root-document links resolve, "
+    "and project governance is repository-specific."
+)

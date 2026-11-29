@@ -16,7 +16,7 @@
 - Include screenshots or examples only where they clarify user-facing changes.
 - Ensure required CI checks pass and conflicts are resolved.
 - Prefer squash merging for focused changes unless repository policy or project history calls for another method.
-- Eligible, mergeable ULMS pull requests are intended to be merged autonomously, but repository protections, required reviews, checks, and unresolved safety/security concerns must be respected. Never bypass protections.
+- Eligible, mergeable ODEIQurbanOS pull requests are to be merged autonomously without waiting for another prompt, provided repository protections, required reviews, and required checks are satisfied. Never bypass protections or merge around unresolved safety/security concerns.
 
 ## Testing
 

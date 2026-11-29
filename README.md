@@ -2,13 +2,13 @@
 
 ODEIQurbanOS is the project repository for the ODEIQ urban operating system.
 
-> **Project status:** Bootstrap / requirements discovery. The repository was empty at initialization. The detailed product specification, approved module inventory, architecture, technology stack, and acceptance criteria have not yet been recovered or supplied. No product capabilities are claimed as implemented.
+> **Project status:** Repository baseline established; product requirements discovery is active. The detailed product specification, approved module inventory, architecture, technology stack, and acceptance criteria have not yet been recovered or supplied. No product capabilities are claimed as implemented.
 
 ## Project governance
 
 - Keep implementation, tests, documentation, and the roadmap synchronized.
 - Fix discovered inconsistencies rather than documenting contradictory states.
-- Merge eligible, mergeable ULMS pull requests autonomously, subject to repository protections and passing required checks.
+- Autonomously merge every eligible, mergeable ODEIQurbanOS pull request without waiting for another prompt, provided repository protections, required reviews, and required checks are satisfied. Never bypass repository controls.
 - Report the module inventory with explicit built, in-progress, and remaining counts. Do not invent module names or totals when the approved inventory is unavailable.
 - Keep experimental/demo data isolated from production data.
 
@@ -26,7 +26,7 @@ Authorization, audit logging, tenancy boundaries, retention, and deletion semant
 
 ## Repository status
 
-See [ROADMAP.md](ROADMAP.md) for the verified bootstrap state and next gates. The module count is currently **undetermined** because no approved module inventory is available; zero implemented modules must not be misrepresented as a zero-module product.
+See [ROADMAP.md](ROADMAP.md) for verified workstream status and next gates. The module count is currently **undetermined** because no approved module inventory is available; zero implemented modules must not be misrepresented as a zero-module product.
 
 ## Contributing
 
