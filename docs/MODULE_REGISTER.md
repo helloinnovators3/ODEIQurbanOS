@@ -1,9 +1,10 @@
 # Module Register
 
 **Register status:** Awaiting approved product inventory  
-**Last reconciled:** 2026-11-29
+**Last reconciled:** 2026-11-29  
+**Active blocker:** [Issue #2 — recover and approve the ODEIQurbanOS product baseline](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2)
 
-There are currently no verified module definitions in this repository. This is not evidence that the intended product contains zero modules.
+There are currently no verified module definitions in this repository. This is not evidence that the intended product contains zero modules. The approved inventory and module boundaries are awaiting authoritative product inputs tracked in Issue #2.
 
 ## Current counts
 
@@ -21,7 +22,7 @@ Replace this note with one row per approved module when the product inventory is
 
 | Module ID | Module name | Scope / acceptance criteria | Dependencies | Status | Evidence |
 |---|---|---|---|---|---|
-| — | No approved modules registered | Awaiting product specification | — | Blocked | — |
+| — | No approved modules registered | Awaiting product specification | — | Blocked | [Issue #2](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2) |
 
 ## Status rules
 
