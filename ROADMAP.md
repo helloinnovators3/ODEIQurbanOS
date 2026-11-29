@@ -1,7 +1,8 @@
 # ODEIQurbanOS Roadmap
 
 **Last verified:** 2026-11-29  
-**Current phase:** Requirements discovery (repository baseline established)
+**Current phase:** Requirements discovery (repository baseline established)  
+**Active blocker:** [Issue #2 — recover and approve the ODEIQurbanOS product baseline](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2)
 
 ## Status definitions
 
@@ -15,8 +16,8 @@
 
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
-| Repository bootstrap and governance baseline | Built | 11 baseline files committed; required documents, contribution/security policies, PR template, ADR, and documentation CI are present. Latest documentation workflow run passed: [run 2](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/46289285462). |
-| Product requirements and module inventory | Blocked | Need authoritative product specification and approved module list. |
+| Repository bootstrap and governance baseline | Built | 11 baseline files committed; required documents, contribution/security policies, PR template, ADR, and documentation CI are present. Latest post-merge documentation workflow run passed: [run 4](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/46291499222). |
+| Product requirements and module inventory | Blocked | [Issue #2](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2): authoritative product specification and approved module list are not available. |
 | Architecture and technology selection | Blocked | Must follow confirmed requirements; no stack is assumed. |
 | MAC-managed demo-data controls | Blocked | Requirement recorded; MAC authority, scope, authorization model, isolation design, audit, tests, and implementation pending. |
 | CI, tests and quality gates | In progress | Documentation validation runs on pushes to `main` and pull requests. Application test, build, dependency, and security gates await an approved stack and application source. |
@@ -35,7 +36,7 @@ These are evidence-based counts, not estimates. The first product-planning gate 
 
 ## Ordered next gates
 
-1. Recover or provide the authoritative ODEIQurbanOS product brief, prior architecture decisions, and module inventory.
+1. Resolve [Issue #2](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2) by supplying/recovering the authoritative ODEIQurbanOS product brief, prior architecture decisions, and module inventory.
 2. Approve a requirements baseline and map every requirement to one or more modules and acceptance tests.
 3. Select architecture and technology based on the approved requirements and deployment constraints.
 4. Design MAC-managed demo-data lifecycle, authorization, audit, isolation, and safety boundaries.

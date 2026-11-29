@@ -1,7 +1,8 @@
 # Product Requirements Baseline
 
 **Status:** Discovery required  
-**Baseline date:** 2026-11-29
+**Baseline date:** 2026-11-29  
+**Active blocker:** [Issue #2 — recover and approve the ODEIQurbanOS product baseline](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2)
 
 ## Confirmed project requirements
 
@@ -15,7 +16,7 @@ The following requirements are explicitly established:
 
 ## Unknowns requiring authoritative decisions
 
-Do not infer these from the repository name. Obtain the approved product brief or explicit decisions for:
+Issue #2 tracks the missing authoritative inputs. Do not infer these from the repository name. Obtain the approved product brief or explicit decisions for:
 
 - The meaning and responsibilities of MAC in this product.
 - Target users, roles, tenants, and core user journeys.
