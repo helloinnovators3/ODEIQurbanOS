@@ -1,13 +1,13 @@
 # ODEIQurbanOS Roadmap
 
 **Last verified:** 2026-11-29  
-**Current phase:** Repository bootstrap and requirements discovery
+**Current phase:** Requirements discovery (repository baseline established)
 
 ## Status definitions
 
 - **Not started:** No implementation work has been verified.
-- **In progress:** Work has a defined scope and an active implementation branch or tracked task.
-- **Built:** Implementation exists on the default branch and its required checks/tests pass.
+- **In progress:** Work has a defined scope and active implementation or tracked execution.
+- **Built:** The deliverable exists on the default branch and its required checks/tests pass.
 - **Blocked:** A documented dependency prevents progress.
 - **Undetermined:** The approved module inventory or acceptance criteria are not available, so a defensible count cannot be calculated.
 
@@ -15,13 +15,13 @@
 
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
-| Repository bootstrap | In progress | README and governance baseline committed; remaining baseline documents and checks pending |
-| Product requirements and module inventory | Blocked | Need authoritative product specification and approved module list |
-| Architecture and technology selection | Blocked | Must follow confirmed requirements; no stack is assumed |
-| MAC-managed demo-data controls | Not started | Requirement recorded; design, authorization model, isolation, audit, tests and implementation pending |
-| CI, tests and quality gates | Not started | No application source or test suite exists yet |
-| Security and privacy design | Not started | Threat model and data boundaries need product scope |
-| Release and operations | Not started | Deployment target and operational requirements not supplied |
+| Repository bootstrap and governance baseline | Built | 11 baseline files committed; required documents, contribution/security policies, PR template, ADR, and documentation CI are present. Latest documentation workflow run passed: [run 2](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/46289285462). |
+| Product requirements and module inventory | Blocked | Need authoritative product specification and approved module list. |
+| Architecture and technology selection | Blocked | Must follow confirmed requirements; no stack is assumed. |
+| MAC-managed demo-data controls | Blocked | Requirement recorded; MAC authority, scope, authorization model, isolation design, audit, tests, and implementation pending. |
+| CI, tests and quality gates | In progress | Documentation validation runs on pushes to `main` and pull requests. Application test, build, dependency, and security gates await an approved stack and application source. |
+| Security and privacy design | Blocked | Initial security policy exists; product threat model, data classification, privacy controls, and operational requirements need product scope. |
+| Release and operations | Not started | Deployment target and operational requirements not supplied. |
 
 ## Module accounting
 
