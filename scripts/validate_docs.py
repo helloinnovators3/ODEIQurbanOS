@@ -3,6 +3,7 @@
 from pathlib import Path
 import re
 import sys
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
@@ -14,42 +15,95 @@ REQUIRED = [
     "docs/MODULE_REGISTER.md",
     "docs/DEMO_DATA_REQUIREMENTS.md",
     "docs/decisions/0001-requirements-before-stack.md",
+    ".github/pull_request_template.md",
+    ".github/workflows/repository-docs.yml",
 ]
+LINK_PATTERN = re.compile(r"!?(?:\[[^\]]*\])\((<[^>]+>|[^)]+)\)")
 
 
 def fail(message: str) -> None:
-    print(f"FAIL: {message}")
-    sys.exit(1)
+    print(f"FAIL: {message}", file=sys.stderr)
+    raise SystemExit(1)
 
 
-for relative in REQUIRED:
-    path = ROOT / relative
-    if not path.is_file() or not path.read_text(encoding="utf-8").strip():
-        fail(f"required document missing or empty: {relative}")
+def local_target(source: Path, raw_target: str, root: Path = ROOT):
+    """Return a resolved in-repository target, or None for external/anchor-only links."""
+    target = raw_target.strip()
+    if target.startswith("<") and target.endswith(">"):
+        target = target[1:-1]
+    parsed = urlsplit(target)
+    if parsed.scheme or parsed.netloc or not parsed.path:
+        return None
+    candidate = (source.parent / unquote(parsed.path)).resolve()
+    root = root.resolve()
+    if candidate != root and root not in candidate.parents:
+        raise ValueError(f"link escapes repository: {raw_target}")
+    return candidate
 
-# Project-specific governance documents must not inherit another project's policy.
-for relative in ("README.md", "CONTRIBUTING.md"):
-    content = (ROOT / relative).read_text(encoding="utf-8")
-    if "ULMS" in content:
-        fail(f"cross-project governance reference found in {relative}")
-if "ODEIQurbanOS" not in (ROOT / "README.md").read_text(encoding="utf-8"):
-    fail("README does not identify this repository's project")
 
-# Validate relative Markdown links in the root README and roadmap.
-link_pattern = re.compile(r"!?(?:\[[^\]]*\])\(([^)]+)\)")
-for relative in ("README.md", "ROADMAP.md"):
-    source = ROOT / relative
-    for target in link_pattern.findall(source.read_text(encoding="utf-8")):
-        target = target.strip().split("#", 1)[0]
-        if not target or re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", target):
+def validate_required_files(root: Path = ROOT) -> None:
+    for relative in REQUIRED:
+        path = root / relative
+        if not path.is_file() or not path.read_text(encoding="utf-8").strip():
+            raise ValueError(f"required document missing or empty: {relative}")
+
+
+def validate_project_identity(root: Path = ROOT) -> None:
+    for relative in ("README.md", "CONTRIBUTING.md"):
+        content = (root / relative).read_text(encoding="utf-8")
+        if "ULMS" in content:
+            raise ValueError(f"cross-project governance reference found in {relative}")
+    if "ODEIQurbanOS" not in (root / "README.md").read_text(encoding="utf-8"):
+        raise ValueError("README does not identify this repository's project")
+
+
+def validate_markdown_links(root: Path = ROOT) -> int:
+    checked = 0
+    for source in sorted(root.rglob("*.md")):
+        if ".git" in source.parts:
             continue
-        candidate = (source.parent / target).resolve()
-        if ROOT.resolve() not in candidate.parents and candidate != ROOT.resolve():
-            fail(f"link escapes repository in {relative}: {target}")
-        if not candidate.exists():
-            fail(f"broken local link in {relative}: {target}")
+        content = source.read_text(encoding="utf-8")
+        for raw_target in LINK_PATTERN.findall(content):
+            target = local_target(source, raw_target, root)
+            if target is None:
+                continue
+            checked += 1
+            if not target.exists():
+                relative = source.relative_to(root)
+                raise ValueError(f"broken local link in {relative}: {raw_target}")
+    return checked
 
-print(
-    f"PASS: {len(REQUIRED)} required documents exist, root-document links resolve, "
-    "and project governance is repository-specific."
-)
+
+def validate_demo_data_requirements(root: Path = ROOT) -> None:
+    content = (root / "docs/DEMO_DATA_REQUIREMENTS.md").read_text(encoding="utf-8").lower()
+    required_concepts = (
+        "enable / disable",
+        "hide / show",
+        "remove",
+        "production",
+        "tenant",
+        "audit",
+        "authorization",
+    )
+    missing = [term for term in required_concepts if term not in content]
+    if missing:
+        raise ValueError("demo-data requirements missing concepts: " + ", ".join(missing))
+
+
+def main() -> int:
+    try:
+        validate_required_files()
+        validate_project_identity()
+        links = validate_markdown_links()
+        validate_demo_data_requirements()
+    except (OSError, UnicodeError, ValueError) as error:
+        fail(str(error))
+    print(
+        f"PASS: {len(REQUIRED)} required files exist; {links} local Markdown links resolve; "
+        "project identity and MAC demo-data safety requirements are present."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
