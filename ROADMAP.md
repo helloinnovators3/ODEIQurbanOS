@@ -18,13 +18,13 @@
 
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
-| Repository bootstrap and governance baseline | Built | All 12 tracked baseline files are committed, including required documents, contribution/security policies, PR template, validator, unit tests, ADR, and documentation CI. At this audit checkpoint, post-merge validation passed on commit `3b0df09b50c713b89055534e8b230a2c2314d3ee`: [run 46345479669](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/46345479669). |
+| Repository bootstrap and governance baseline | Built | All 12 tracked baseline files are committed, including required documents, contribution/security policies, PR template, validator, unit tests, ADR, and documentation CI. At this audit checkpoint, post-merge validation passed on commit `2ab9f3360cb3d2431f63cc515a4ec4631161f525`: [run 46345818690](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/46345818690). |
 | Product requirements and module inventory | Blocked | [Issue #2](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2): authoritative product specification and approved module list are not available. |
 | Architecture and technology selection | Blocked | Must follow confirmed requirements; no stack is assumed. |
 | MAC-managed demo-data controls | Blocked | Requirement recorded; MAC authority, scope, authorization model, isolation design, audit, tests, and implementation pending. |
 | CI, tests and quality gates | In progress | Documentation validation runs on pushes to `main` and pull requests. Application test, build, dependency, and security gates await an approved stack and application source. |
 | Security and privacy design | Blocked | Initial security policy exists; product threat model, data classification, privacy controls, and operational requirements need product scope. |
-| Repository branch protection and stale-branch cleanup | Blocked | GitHub reports all nine branches (including `main`) unprotected and no rulesets configured; eight merged work branches remain. Required repository-admin changes are tracked in [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8). |
+| Repository branch protection and stale-branch cleanup | Blocked | GitHub reports all 10 branches (including `main`) unprotected and no rulesets configured; nine merged work branches remain. Required repository-admin changes are tracked in [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8). |
 | Release and operations | Not started | Deployment target and operational requirements not supplied. |
 
 ## Module accounting
