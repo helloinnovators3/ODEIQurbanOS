@@ -44,5 +44,79 @@ class LocalTargetTests(unittest.TestCase):
                 validator.local_target(root / "README.md", "../../outside.md", root)
 
 
+class RepositoryValidationTests(unittest.TestCase):
+    def make_required_tree(self, root):
+        for relative in validator.REQUIRED:
+            path = root / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("baseline", encoding="utf-8")
+
+    def test_required_files_accept_complete_nonempty_tree(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_required_tree(root)
+            validator.validate_required_files(root)
+
+    def test_required_files_reject_missing_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_required_tree(root)
+            (root / validator.REQUIRED[0]).unlink()
+            with self.assertRaisesRegex(ValueError, "required document missing or empty"):
+                validator.validate_required_files(root)
+
+    def test_required_files_reject_empty_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_required_tree(root)
+            (root / validator.REQUIRED[0]).write_text("  ", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "required document missing or empty"):
+                validator.validate_required_files(root)
+
+    def test_project_identity_rejects_cross_project_reference(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text("# ODEIQurbanOS", encoding="utf-8")
+            (root / "CONTRIBUTING.md").write_text("ULMS workflow", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "cross-project governance"):
+                validator.validate_project_identity(root)
+
+    def test_project_identity_requires_project_name(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text("# Another project", encoding="utf-8")
+            (root / "CONTRIBUTING.md").write_text("Project workflow", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "does not identify"):
+                validator.validate_project_identity(root)
+
+    def test_markdown_links_count_existing_local_targets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs = root / "docs"
+            docs.mkdir()
+            (root / "README.md").write_text("# Project", encoding="utf-8")
+            (docs / "guide.md").write_text("[home](../README.md) [external](https://example.com)", encoding="utf-8")
+            self.assertEqual(validator.validate_markdown_links(root), 1)
+
+    def test_markdown_links_reject_missing_local_target(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text("[missing](./absent.md)", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "broken local link"):
+                validator.validate_markdown_links(root)
+
+    def test_demo_data_requirements_reject_missing_safety_concept(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs = root / "docs"
+            docs.mkdir()
+            (docs / "DEMO_DATA_REQUIREMENTS.md").write_text(
+                "enable / disable; hide / show; remove; production; tenant; audit",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "authorization"):
+                validator.validate_demo_data_requirements(root)
+
+
 if __name__ == "__main__":
     unittest.main()
