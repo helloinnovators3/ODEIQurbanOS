@@ -1,6 +1,6 @@
 # ODEIQurbanOS Roadmap
 
-**Last verified:** 2026-11-29  
+**Last verified:** 2026-11-30  
 **Current phase:** Requirements discovery (repository baseline established)  
 **Active product blocker:** [Issue #2 — recover and approve the ODEIQurbanOS product baseline](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2)  
 **Active repository-administration item:** [Issue #8 — protect `main` and clean up merged work branches](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8)
@@ -18,13 +18,13 @@
 
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
-| Repository bootstrap and governance baseline | Built | All 12 tracked baseline files are committed, including required documents, contribution/security policies, PR template, validator, unit tests, ADR, and documentation CI. At this audit checkpoint, post-merge validation passed on commit `cf15a48b785e94d9957716eb36c4b6607b31ef9e`: [run 46308432265](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/46308432265). |
+| Repository bootstrap and governance baseline | Built | All 12 tracked baseline files are committed, including required documents, contribution/security policies, PR template, validator, unit tests, ADR, and documentation CI. At this audit checkpoint, post-merge validation passed on commit `3b0df09b50c713b89055534e8b230a2c2314d3ee`: [run 46345479669](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/46345479669). |
 | Product requirements and module inventory | Blocked | [Issue #2](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2): authoritative product specification and approved module list are not available. |
 | Architecture and technology selection | Blocked | Must follow confirmed requirements; no stack is assumed. |
 | MAC-managed demo-data controls | Blocked | Requirement recorded; MAC authority, scope, authorization model, isolation design, audit, tests, and implementation pending. |
 | CI, tests and quality gates | In progress | Documentation validation runs on pushes to `main` and pull requests. Application test, build, dependency, and security gates await an approved stack and application source. |
 | Security and privacy design | Blocked | Initial security policy exists; product threat model, data classification, privacy controls, and operational requirements need product scope. |
-| Repository branch protection and stale-branch cleanup | Blocked | GitHub reports all listed branches unprotected and no rulesets configured; required repository-admin changes are tracked in [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8).
+| Repository branch protection and stale-branch cleanup | Blocked | GitHub reports all nine branches (including `main`) unprotected and no rulesets configured; eight merged work branches remain. Required repository-admin changes are tracked in [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8). |
 | Release and operations | Not started | Deployment target and operational requirements not supplied. |
 
 ## Module accounting
