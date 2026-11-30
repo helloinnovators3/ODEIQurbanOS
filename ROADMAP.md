@@ -25,6 +25,7 @@
 | CI, tests and quality gates | In progress | Documentation validation runs on pushes to `main` and pull requests. Application test, build, dependency, and security gates await an approved stack and application source. |
 | Security and privacy design | Blocked | Initial security policy exists; product threat model, data classification, privacy controls, and operational requirements need product scope. |
 | Repository branch protection and stale-branch cleanup | Blocked | GitHub reports all nine branches (including `main`) unprotected and no rulesets configured; eight merged work branches remain. Required repository-admin changes are tracked in [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8). |
+| Release and operations | Not started | Deployment target and operational requirements not supplied. |
 
 ## Module accounting
 
