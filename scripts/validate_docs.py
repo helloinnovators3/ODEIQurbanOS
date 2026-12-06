@@ -212,7 +212,7 @@ def validate_workflow_security(root: Path = ROOT) -> None:
         with_headers = [
             index
             for index, line in enumerate(lines)
-            if re.fullmatch(r" {8}with:[ \\t]*(?:#.*)?", line)
+            if re.fullmatch(r" {8}with:[ \t]*(?:#.*)?", line)
         ]
         if len(with_headers) != 1:
             raise ValueError("every actions/checkout use must set persist-credentials: false")
@@ -224,8 +224,8 @@ def validate_workflow_security(root: Path = ROOT) -> None:
                 break
             with_lines.append(line)
         credential_settings = re.findall(
-            r"(?m)^ {10}persist-credentials:[ \\t]*(\\S+)(?:[ \\t]+#.*)?$",
-            "\\n".join(with_lines),
+            r"(?m)^ {10}persist-credentials:[ \t]*(\S+)(?:[ \t]+#.*)?$",
+            "\n".join(with_lines),
         )
         if credential_settings != ["false"]:
             raise ValueError("every actions/checkout use must set persist-credentials: false")
