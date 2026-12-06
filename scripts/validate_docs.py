@@ -18,6 +18,8 @@ REQUIRED = [
     ".github/pull_request_template.md",
     ".github/workflows/repository-docs.yml",
     ".github/dependabot.yml",
+    "scripts/validate_docs.py",
+    "tests/test_validate_docs.py",
 ]
 LINK_PATTERN = re.compile(r"!?(?:\[[^\]]*\])\((<[^>]+>|[^)]+)\)")
 ACCOUNTING_LABELS = {

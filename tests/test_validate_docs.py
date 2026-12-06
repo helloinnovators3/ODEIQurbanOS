@@ -73,6 +73,11 @@ class RepositoryValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "required document missing or empty"):
                 validator.validate_required_files(root)
 
+    def test_required_files_include_validator_and_test_suite(self):
+        self.assertIn("scripts/validate_docs.py", validator.REQUIRED)
+        self.assertIn("tests/test_validate_docs.py", validator.REQUIRED)
+
+
     def test_project_identity_rejects_cross_project_reference(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
