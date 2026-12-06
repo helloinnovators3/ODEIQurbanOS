@@ -188,13 +188,13 @@ def validate_workflow_security(root: Path = ROOT) -> None:
     checkout_blocks = [
         block
         for block in step_blocks
-        if re.search(r"(?m)^ {8}uses:\s*actions/checkout@", block)
+        if re.search(r"(?m)^(?: {6}-\s+uses:| {8}uses:)\s*actions/checkout@", block)
     ]
     checkout_refs = [
         match.group(1)
         for block in checkout_blocks
         if (match := re.search(
-            r"(?m)^ {8}uses:\s*actions/checkout@([^\s#]+)(?:\s+#.*)?$",
+            r"(?m)^(?: {6}-\s+uses:| {8}uses:)\s*actions/checkout@([^\s#]+)(?:\s+#.*)?$",
             block,
         ))
     ]
