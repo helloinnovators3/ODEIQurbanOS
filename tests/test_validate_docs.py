@@ -121,6 +121,7 @@ class RepositoryValidationTests(unittest.TestCase):
         docs = root / "docs"
         docs.mkdir(parents=True, exist_ok=True)
         (root / "ROADMAP.md").write_text(
+            "## Module accounting\n"
             "- **Total modules:** Undetermined\n"
             f"- **Built:** {roadmap_built} verified\n"
             "- **In progress:** 0\n"
