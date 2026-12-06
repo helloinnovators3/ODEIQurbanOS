@@ -258,6 +258,32 @@ class RepositoryValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "permissions must be limited"):
                 validator.validate_workflow_security(root)
 
+    def test_workflow_security_rejects_duplicate_permissions_blocks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workflow_security_files(root)
+            workflow = root / ".github/workflows/repository-docs.yml"
+            workflow.write_text(
+                workflow.read_text(encoding="utf-8") + "\\npermissions:\\n  issues: write\\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "exactly one permissions block"):
+                validator.validate_workflow_security(root)
+
+    def test_workflow_security_rejects_additional_unpinned_checkout(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workflow_security_files(root)
+            workflow = root / ".github/workflows/repository-docs.yml"
+            workflow.write_text(
+                workflow.read_text(encoding="utf-8")
+                + "      - uses: actions/checkout@v4\\n"
+                + "        with:\\n          persist-credentials: false\\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "every actions/checkout use"):
+                validator.validate_workflow_security(root)
+
 
 if __name__ == "__main__":
     unittest.main()
