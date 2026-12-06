@@ -184,7 +184,7 @@ def validate_workflow_security(root: Path = ROOT) -> None:
     if permission_entries != ["contents: read"]:
         raise ValueError("documentation workflow permissions must be limited to contents: read")
     checkout_refs = re.findall(
-        r"(?m)^\\s*(?:-\\s*)?uses:\\s+actions/checkout@([^\\s#]+)(?:\\s+#.*)?$",
+        r"(?m)^\s*(?:-\s*)?uses:\s+actions/checkout@([^\s#]+)(?:\s+#.*)?$",
         workflow,
     )
     if not checkout_refs or any(
@@ -192,7 +192,7 @@ def validate_workflow_security(root: Path = ROOT) -> None:
     ):
         raise ValueError("every actions/checkout use must be pinned to a full commit SHA")
     persisted_checkout_settings = re.findall(
-        r"(?m)^\\s+persist-credentials:\\s*(\\S+)\\s*$",
+        r"(?m)^\s+persist-credentials:\s*(\S+)\s*$",
         workflow,
     )
     if persisted_checkout_settings.count("false") != len(checkout_refs):
