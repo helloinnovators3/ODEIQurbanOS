@@ -1,35 +1,64 @@
-# Module Register
+# ODEI Quant Module Register
 
-**Register status:** Awaiting approved product inventory  
-**Last reconciled:** 2026-12-06  
-**Active blocker:** [Issue #2 — recover and approve the ODEIQurbanOS product baseline](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2)
-
-There are currently no verified module definitions in this repository. This is not evidence that the intended product contains zero modules. The approved inventory and module boundaries are awaiting authoritative product inputs tracked in Issue #2.
+**Inventory source:** Supplied ODEI Quant Version 1.0/2.0 platform blueprints.  
+**Register status:** 24 target modules transcribed; detailed acceptance criteria, dependencies and owner assignments require decomposition and approval.  
+**Last reconciled:** 2026-12-06.
 
 ## Current counts
 
 | Metric | Count | Basis |
 |---|---:|---|
-| Total approved modules | Undetermined | Product inventory not supplied |
-| Built | 0 | No application implementation exists |
-| In progress | 0 | No module has an approved scope or active implementation |
-| Remaining | Undetermined | Requires approved total |
-| Blocked | Undetermined | Requires approved total and dependency mapping |
+| Total approved modules | 24 | OQ-01 through OQ-24 in supplied blueprint |
+| Built | 0 | No application module implementation verified |
+| In progress | 0 | No module implementation verified in progress |
+| Remaining | 24 | 24 target modules minus 0 built |
 
-## Register
+**Status note:** All 24 modules are target-scope entries, not approved implementation completions. Their current status is Blocked pending baseline approval, module-level acceptance decomposition and architecture/dependency decisions. Do not mark a module Built because a screen, route, scaffold or placeholder exists.
 
-Replace this note with one row per approved module when the product inventory is available.
+## Module inventory
 
-| Module ID | Module name | Scope / acceptance criteria | Dependencies | Status | Evidence |
+| ID | Module | Scope from source blueprint | Dependencies / notes | Status | Evidence |
 |---|---|---|---|---|---|
-| — | No approved modules registered | Awaiting product specification | — | Blocked | [Issue #2](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2) |
+| OQ-01 | Quant Core | Tenants, workspaces, orchestration, configuration, events and module registry | Cross-cutting foundation; detailed dependencies TBD | Blocked | Version 1.0 §5 |
+| OQ-02 | Identity & Access | ODEI ID, MFA, roles, permissions and API credentials | ODEI ID integration; authority model to define | Blocked | Version 1.0 §5.2 |
+| OQ-03 | Quant Administration | Users, accounts, providers, policies and platform operations | OQ-01/OQ-02 likely foundations; confirm in architecture | Blocked | Version 1.0 §5.3 |
+| OQ-04 | Compliance & Governance | KYC/KYB references, AML controls, jurisdiction rules and audit | Independent compliance authority and jurisdiction policies | Blocked | Version 1.0 §4 |
+| OQ-05 | Market Data Engine | Real-time and historical market data | Licensed providers and specialised market-data storage | Blocked | Version 1.0 §6 |
+| OQ-06 | Market Intelligence | News, economic events, sentiment and event classification | Market data and licensed sources | Blocked | Version 1.0 §6.2 |
+| OQ-07 | Technical Analysis | Indicators, chart calculations and technical signals | Market data | Blocked | Version 1.0 §4/§6 |
+| OQ-08 | Quant Research Lab | Statistical analysis, experiments and mathematical models | Market data; research compute/runtime decisions | Blocked | Version 1.0 §4 |
+| OQ-09 | AI Quant Engine | AI-assisted analysis, research, reporting and monitoring | Data access, model governance and independent policy controls | Blocked | Version 1.0 §4/§8 |
+| OQ-10 | Strategy Studio | Visual, code-based and AI-assisted strategy creation | Identity, research/indicators and strategy validation | Blocked | Version 1.0 §4/§7 |
+| OQ-11 | Algorithmic Trading Engine | Signal processing and strategy execution orchestration | Strategy, market data and independent risk authorization | Blocked | Version 1.0 §4 |
+| OQ-12 | Arbitrage Engine | Cross-market price and basis opportunity monitoring | Market data and venue/provider coverage | Blocked | Version 1.0 §4 |
+| OQ-13 | Backtesting Engine | Historical simulation and performance evaluation | Historical data, strategy definitions, fees and slippage | Blocked | Version 1.0 §4/§7 |
+| OQ-14 | Paper Trading | Simulated orders and virtual portfolios | Backtesting/market data, simulated OMS and risk checks | Blocked | Version 1.0 §4/§7 |
+| OQ-15 | Order Management System | Order lifecycle, fills, cancellations and status | Simulated lifecycle first; execution boundary to define | Blocked | Version 1.0 §4/§8 |
+| OQ-16 | Exchange & Broker Gateway | Provider adapters and execution connectivity | Provider approval, licensing, credentials and sandbox | Blocked | Version 1.0 §4/§8 |
+| OQ-17 | Portfolio Management | Allocation, valuation, exposure and attribution | Accounts, positions, pricing and ledger | Blocked | Version 1.0 §4 |
+| OQ-18 | Risk Management Engine | Pre/post-trade limits, kill switches and monitoring | Independent authority; must gate every order lifecycle | Blocked | Version 1.0 §4/§8 |
+| OQ-19 | Quant Ledger | Double-entry trading accounting and reconciliation | Orders, fills, positions and financial boundaries | Blocked | Version 1.0 §2/§4 |
+| OQ-20 | Treasury & Settlement | Cash tracking, settlement and approved funding workflows | ODELPay HUB only through approved arrangements | Blocked | Version 1.0 §2/§4 |
+| OQ-21 | Strategy Marketplace | Approved strategy discovery, licensing and distribution | Strategy approval, commercial and legal controls | Blocked | Version 1.0 §4 |
+| OQ-22 | Developer Platform | REST, WebSocket, SDKs, webhooks and sandbox | API security, tenant scopes and versioning | Blocked | Version 1.0 §4/§17 |
+| OQ-23 | Subscription & Billing | Plans, invoices, metering and commercial services | Approved commercial model and payment boundary | Blocked | Version 1.0 §4/§15 |
+| OQ-24 | Institutional & White Label | Enterprise workspaces, mandates and partner deployment | Tenant isolation, governance and partner controls | Blocked | Version 1.0 §4 |
+
+## Cross-cutting capabilities (not additional OQ module IDs)
+
+- Master Admin Console (MAC): platform configuration control plane, secret references, environment-variable registry, deployment/environment sync, module registry, privileged administration and demo-data lifecycle.
+- Master Admin Dashboard (MAD): operational status, module counts, completion percentage, health, environment sync, demo-data state, incidents and evidence.
+- Notifications, observability, customer support, security, data governance and multilingual capabilities.
+- Autonomous test orchestration and evidence publication.
+
+MAC and MAD are mandatory Version 2.0 platform-wide capabilities. They do not change the 24-module OQ-01–OQ-24 accounting baseline.
 
 ## Status rules
 
-- **Not started:** Defined and approved, but implementation has not begun.
-- **In progress:** Approved scope is being implemented.
-- **Built:** Merged to `main` and all required acceptance tests pass.
-- **Blocked:** A named dependency or decision prevents progress.
-- **Deferred:** Explicitly postponed by a recorded product decision.
+- **Not started:** approved module scope exists but implementation has not begun.
+- **In progress:** implementation is actively underway against approved scope.
+- **Built:** merged to `main` and all required module acceptance tests pass with evidence.
+- **Blocked:** a named decision, approval or dependency prevents safe implementation.
+- **Deferred:** explicitly postponed by a recorded product decision.
 
-Do not count platform infrastructure as a product module unless the approved product inventory classifies it as one. Update this register and `ROADMAP.md` together.
+Update this register and [ROADMAP.md](../ROADMAP.md) together. The detailed acceptance criteria, ownership and final dependency graph must be decomposed from the source blueprint and approved before module delivery.
