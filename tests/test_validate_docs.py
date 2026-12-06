@@ -149,6 +149,44 @@ class RepositoryValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "module accounting drift for Built"):
                 validator.validate_module_accounting(root)
 
+    def test_module_accounting_rejects_duplicate_roadmap_metric(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_accounting_docs(root)
+            roadmap = root / "ROADMAP.md"
+            roadmap.write_text(
+                roadmap.read_text(encoding="utf-8") + "- **Built:** 0 duplicate\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "exactly once: ROADMAP.md Built"):
+                validator.validate_module_accounting(root)
+
+    def test_module_accounting_rejects_duplicate_register_metric(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_accounting_docs(root)
+            register = root / "docs/MODULE_REGISTER.md"
+            register.write_text(
+                register.read_text(encoding="utf-8") + "| Built | 0 | duplicate |\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "exactly once: docs/MODULE_REGISTER.md Built"):
+                validator.validate_module_accounting(root)
+
+    def test_module_accounting_rejects_decimal_count(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_accounting_docs(root, roadmap_built="1.5", register_built="1")
+            with self.assertRaisesRegex(ValueError, "non-negative integer"):
+                validator.validate_module_accounting(root)
+
+    def test_module_accounting_rejects_negative_count(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_accounting_docs(root, roadmap_built="-1", register_built="0")
+            with self.assertRaisesRegex(ValueError, "non-negative integer"):
+                validator.validate_module_accounting(root)
+
 
 if __name__ == "__main__":
     unittest.main()
