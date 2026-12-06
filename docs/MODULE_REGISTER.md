@@ -6,11 +6,12 @@
 
 ## Current counts
 
-- **Total approved modules:** 24
-- **Built:** 0
-- **In progress:** 0
-- **Remaining:** 24
-- **Blocked:** 24
+| Metric | Count | Basis |
+|---|---:|---|
+| Total approved modules | 24 | OQ-01 through OQ-24 in supplied blueprint |
+| Built | 0 | No application module implementation verified |
+| In progress | 0 | No module implementation verified in progress |
+| Remaining | 24 | 24 target modules minus 0 built |
 
 **Status note:** All 24 modules are target-scope entries, not approved implementation completions. Their current status is Blocked pending baseline approval, module-level acceptance decomposition and architecture/dependency decisions. Do not mark a module Built because a screen, route, scaffold or placeholder exists.
 
