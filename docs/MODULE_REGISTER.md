@@ -6,7 +6,7 @@
 
 ## Current counts
 
-- **Total modules:** 24
+- **Total approved modules:** 24
 - **Built:** 0
 - **In progress:** 0
 - **Remaining:** 24
