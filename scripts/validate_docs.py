@@ -81,12 +81,20 @@ def validate_markdown_links(root: Path = ROOT) -> int:
 
 
 def _accounting_value(document: str, pattern: str, description: str) -> str:
-    match = re.search(pattern, document, flags=re.IGNORECASE | re.MULTILINE)
-    if not match:
+    matches = list(re.finditer(pattern, document, flags=re.IGNORECASE | re.MULTILINE))
+    if not matches:
         raise ValueError(f"module accounting entry missing: {description}")
-    value = re.match(r"\s*(Undetermined|\d+)", match.group(1), flags=re.IGNORECASE)
+    if len(matches) != 1:
+        raise ValueError(f"module accounting entry must appear exactly once: {description}")
+    value = re.match(
+        r"\s*(Undetermined|\d+)(?=\s|$)",
+        matches[0].group(1),
+        flags=re.IGNORECASE,
+    )
     if not value:
-        raise ValueError(f"module accounting value must be a count or Undetermined: {description}")
+        raise ValueError(
+            f"module accounting value must be a non-negative integer or Undetermined: {description}"
+        )
     return value.group(1).lower()
 
 
