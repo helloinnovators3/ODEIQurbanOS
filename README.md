@@ -1,33 +1,54 @@
-# ODEIQurbanOS
+# ODEI Quant
 
-ODEIQurbanOS is the project repository for the ODEIQ urban operating system.
+**ODEI Quant** is an AI-powered quantitative finance, algorithmic trading, market intelligence and portfolio technology platform proposed by Open Innovations Platforms and Technologies (OIPTECH) within the ODEI Multi-Ecosystem.
 
-> **Project status:** Repository baseline established; product requirements discovery is active. The detailed product specification, approved module inventory, architecture, technology stack, and acceptance criteria have not yet been recovered or supplied. No product capabilities are claimed as implemented.
+This repository's current GitHub slug is `ODEIQurbanOS`; the supplied Version 2.0 product blueprint mandates **ODEI Quant** as the product name throughout product documentation, dashboards and deployment configuration.
+
+> **Implementation status:** The product blueprints and 24-module target inventory are now documented. This is a proposed target-state specification, not evidence of completed application functionality. No OQ module is currently verified as built.
+
+## Start here
+
+- [Platform blueprint index](docs/blueprints/README.md)
+- [Complete platform blueprint — Version 1.0](docs/blueprints/ODEI_QUANT_PLATFORM_BLUEPRINT_V1.md)
+- [Mandatory platform-wide enhancements — Version 2.0](docs/blueprints/ODEI_QUANT_PLATFORM_BLUEPRINT_V2.md)
+- [Product requirements baseline](docs/PRODUCT_REQUIREMENTS.md)
+- [24-module register](docs/MODULE_REGISTER.md)
+- [Execution roadmap](ROADMAP.md)
+- [Demo-data requirements](docs/DEMO_DATA_REQUIREMENTS.md)
+
+Version 2.0 extends Version 1.0; it does not replace it. The original security, risk, compliance, financial-separation, regulatory and simulation-first requirements remain in force.
 
 ## Project governance
 
-- Keep implementation, tests, documentation, and the roadmap synchronized.
-- Fix discovered inconsistencies rather than documenting contradictory states.
-- Autonomously merge every eligible, mergeable ODEIQurbanOS pull request without waiting for another prompt, provided repository protections, required reviews, and required checks are satisfied. Never bypass repository controls.
-- Report the module inventory with explicit built, in-progress, and remaining counts. Do not invent module names or totals when the approved inventory is unavailable.
+- Keep implementation, tests, documentation, module accounting and roadmap synchronized.
+- Fix verified inconsistencies rather than documenting contradictory states.
+- Autonomously merge every eligible, mergeable ODEIQurbanOS pull request without waiting for another prompt, provided repository protections, required reviews and required checks are satisfied. Never bypass repository controls.
+- A module is **Built** only after working functionality is merged and its acceptance evidence passes. A screen, placeholder, route or scaffold is not sufficient.
 - Keep experimental/demo data isolated from production data.
 
-## MAC-managed autonomous-testing demo data
+## MAC-governed demo data
 
-The demo-data capability is a required product requirement, not an assertion that it is already implemented. Its eventual implementation must provide MAC-authorized controls to:
+The required Master Admin Console (MAC) demo-data controls are **Turn ON, Turn OFF, Hide, Show, Seed, Reset and Remove**. These are requirements, not implemented capabilities. They require scoped permissions, auditability, deterministic synthetic datasets and isolation from real users, production financial records, customer funds and live execution.
 
-- Enable or disable demo data.
-- Hide or show demo data in supported views.
-- Remove demo data.
-- Keep demo data clearly labelled and isolated from production records, writes, exports, and analytics unless an explicit, audited test boundary permits otherwise.
-- Prevent demo-data operations from mutating production data.
+## Product safety principles
 
-Authorization, audit logging, tenancy boundaries, retention, and deletion semantics must be defined in the product/security design before this capability is considered production-ready.
+- Research, backtesting and paper trading precede any live execution.
+- Independent deterministic risk and compliance controls cannot be overridden by AI or strategy code.
+- Customer payment funds, customer trading assets, broker-held assets and OIPTECH corporate funds remain separate.
+- Live execution and regulated services require separate legal, provider, security and operational gates.
+- No guaranteed-return or risk-free trading claims.
 
-## Repository status
+## Current module accounting
 
-See [ROADMAP.md](ROADMAP.md) for verified workstream status and next gates. The module count is currently **undetermined** because no approved module inventory is available; zero implemented modules must not be misrepresented as a zero-module product.
+| Metric | Count |
+|---|---:|
+| Target modules in supplied blueprint | 24 |
+| Verified built | 0 |
+| In progress | 0 |
+| Remaining | 24 |
+
+See the [Roadmap](ROADMAP.md) for workstream status and evidence.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the working agreements. Changes should include tests and documentation appropriate to their scope.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for working agreements. Changes should include tests and documentation appropriate to their scope.
