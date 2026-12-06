@@ -264,7 +264,7 @@ class RepositoryValidationTests(unittest.TestCase):
             self.make_workflow_security_files(root)
             workflow = root / ".github/workflows/repository-docs.yml"
             workflow.write_text(
-                workflow.read_text(encoding="utf-8") + "\\npermissions:\\n  issues: write\\n",
+                workflow.read_text(encoding="utf-8") + "\npermissions:\\n  issues: write\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "exactly one permissions block"):
@@ -277,8 +277,8 @@ class RepositoryValidationTests(unittest.TestCase):
             workflow = root / ".github/workflows/repository-docs.yml"
             workflow.write_text(
                 workflow.read_text(encoding="utf-8")
-                + "      - uses: actions/checkout@v4\\n"
-                + "        with:\\n          persist-credentials: false\\n",
+                + "      - uses: actions/checkout@v4\n"
+                + "        with:\n          persist-credentials: false\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "every actions/checkout use"):
