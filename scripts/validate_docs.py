@@ -172,7 +172,7 @@ def validate_workflow_security(root: Path = ROOT) -> None:
     if not re.search(r"(?m)^permissions:\s*\n\s+contents:\s*read\s*$", workflow):
         raise ValueError("documentation workflow must grant contents: read only")
     if not re.search(
-        r"(?m)^\s+uses:\s+actions/checkout@([0-9a-f]{40})(?:\s+#.*)?$",
+        r"(?m)^\s*(?:-\s*)?uses:\s+actions/checkout@([0-9a-f]{40})(?:\s+#.*)?$",
         workflow,
     ):
         raise ValueError("actions/checkout must be pinned to a full commit SHA")
