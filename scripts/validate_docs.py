@@ -63,12 +63,37 @@ def validate_project_identity(root: Path = ROOT) -> None:
         raise ValueError("README does not identify this repository's project")
 
 
+def without_code_examples(content: str) -> str:
+    """Remove fenced and inline code so example syntax is not treated as live Markdown."""
+    visible = []
+    fence_char = None
+    fence_length = 0
+    for line in content.splitlines():
+        if fence_char is not None:
+            closing = re.match(r"^ {0,3}(" + re.escape(fence_char) + r"+)[ \t]*$", line)
+            if closing and len(closing.group(1)) >= fence_length:
+                fence_char = None
+                fence_length = 0
+            continue
+        opening = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if opening:
+            fence = opening.group(1)
+            fence_char = fence[0]
+            fence_length = len(fence)
+            continue
+        # Inline code spans may contain Markdown-looking examples; leave unmatched
+        # backticks untouched rather than deleting the rest of the line.
+        line = re.sub(r"(`+)(.+?)\1", "", line)
+        visible.append(line)
+    return "\n".join(visible)
+
+
 def validate_markdown_links(root: Path = ROOT) -> int:
     checked = 0
     for source in sorted(root.rglob("*.md")):
         if ".git" in source.parts:
             continue
-        content = source.read_text(encoding="utf-8")
+        content = without_code_examples(source.read_text(encoding="utf-8"))
         for raw_target in LINK_PATTERN.findall(content):
             target = local_target(source, raw_target, root)
             if target is None:
