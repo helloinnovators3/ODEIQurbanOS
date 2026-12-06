@@ -18,7 +18,7 @@
 
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
-| Repository bootstrap and governance baseline | Built | The 13 tracked baseline files are committed, including required documents, contribution/security policies, PR template, validator, unit tests, ADR, documentation CI, and Dependabot configuration. Latest verified main validation after PR #21 passed on commit `393fe9e1b572c977b466de7b6c50a5b428959618`: [run 47679373900](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/47679373900). |
+| Repository bootstrap and governance baseline | Built | The 13 tracked baseline files are committed, including required documents, contribution/security policies, PR template, validator, unit tests, ADR, documentation CI, and Dependabot configuration. Latest verified main validation after PR #22 passed on commit `3ed92249199fe508fb3409195a2e4f0cf6d7eac7`: [run 47679532750](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/47679532750). |
 | Product requirements and module inventory | Blocked | [Issue #2](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2) is open: authoritative product specification and approved module list are not available. |
 | Architecture and technology selection | Blocked | Must follow confirmed requirements; no stack is assumed. |
 | MAC-managed demo-data controls | Blocked | Requirement recorded; MAC authority, scope, authorization model, isolation design, audit, tests, and implementation pending. |
