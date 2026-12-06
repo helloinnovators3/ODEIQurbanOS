@@ -18,13 +18,13 @@
 
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
-| Repository bootstrap and governance baseline | Built | All 12 tracked baseline files are committed, including required documents, contribution/security policies, PR template, validator, unit tests, ADR, and documentation CI. Latest verified main validation at this audit checkpoint passed on commit `d00ff1de600269337db7ea29a07d614960091a3a`: [run 46347343561](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/46347343561). |
+| Repository bootstrap and governance baseline | Built | The 12 tracked baseline files are committed, including required documents, contribution/security policies, PR template, validator, unit tests, ADR, and documentation CI. Latest verified main validation at this audit checkpoint passed on commit `1a5675b6867a1b8d355d826d14fa5da2872de993`: [run 47666714969](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/47666714969). |
 | Product requirements and module inventory | Blocked | [Issue #2](https://github.com/helloinnovators3/ODEIQurbanOS/issues/2) is open: authoritative product specification and approved module list are not available. |
 | Architecture and technology selection | Blocked | Must follow confirmed requirements; no stack is assumed. |
 | MAC-managed demo-data controls | Blocked | Requirement recorded; MAC authority, scope, authorization model, isolation design, audit, tests, and implementation pending. |
 | CI, tests and quality gates | In progress | Documentation validation runs on pushes to `main` and pull requests. Application test, build, dependency, and security gates await an approved stack and application source. |
 | Security and privacy design | Blocked | Initial security policy exists; product threat model, data classification, privacy controls, and operational requirements need product scope. |
-| Repository branch protection and stale-branch cleanup | Blocked | Live recheck on 2026-12-06: 12 branches total (main plus 11 non-default branches), every branch reports `protected: false`, and the rulesets endpoint returns an empty list. The 11 merged work branches remain listed in [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS), which is open. The integration does not expose branch-protection mutation or branch deletion. |
+| Repository branch protection and stale-branch cleanup | Blocked | Every branch in the live inventory remains unprotected and the rulesets endpoint is empty. The live inventory and merged work branches are tracked in [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8), which remains open. The integration does not expose branch-protection mutation or branch deletion. Avoid fixed branch counts here because audit and pull-request branches change the inventory. |
 | Release and operations | Not started | Deployment target and operational requirements not supplied. |
 
 ## Module accounting
