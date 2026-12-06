@@ -211,15 +211,15 @@ class RepositoryValidationTests(unittest.TestCase):
         workflow = root / ".github/workflows/repository-docs.yml"
         workflow.parent.mkdir(parents=True, exist_ok=True)
         workflow.write_text(
-            "permissions:\\n  contents: read\\njobs:\\n  docs:\\n"
-            f"    steps:\\n      - uses: actions/checkout@{checkout_ref}\\n"
-            f"        with:\\n          persist-credentials: {persist}\\n",
+            "permissions:\n  contents: read\njobs:\n  docs:\n"
+            f"    steps:\n      - uses: actions/checkout@{checkout_ref}\n"
+            f"        with:\n          persist-credentials: {persist}\n",
             encoding="utf-8",
         )
         dependabot = root / ".github/dependabot.yml"
         dependabot.write_text(
-            "version: 2\\nupdates:\\n  - package-ecosystem: github-actions\\n"
-            "    directory: /\\n    schedule:\\n      interval: weekly\\n",
+            "version: 2\nupdates:\n  - package-ecosystem: github-actions\n"
+            "    directory: /\n    schedule:\n      interval: weekly\n",
             encoding="utf-8",
         )
 
