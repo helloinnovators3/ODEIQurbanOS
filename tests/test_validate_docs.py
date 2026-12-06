@@ -207,11 +207,19 @@ class RepositoryValidationTests(unittest.TestCase):
                 validator.validate_module_accounting(root)
 
 
-    def make_workflow_security_files(self, root, checkout_ref="11bd71901bbe5b1630ceea73d27597364c9af683", persist="false"):
+    def make_workflow_security_files(
+        self,
+        root,
+        checkout_ref="3d3c42e5aac5ba805825da76410c181273ba90b1",
+        persist="false",
+        extra_permissions="",
+    ):
         workflow = root / ".github/workflows/repository-docs.yml"
         workflow.parent.mkdir(parents=True, exist_ok=True)
         workflow.write_text(
-            "permissions:\n  contents: read\njobs:\n  docs:\n"
+            "permissions:\n  contents: read\n"
+            + (f"  {extra_permissions}\n" if extra_permissions else "")
+            + "jobs:\n  docs:\n"
             f"    steps:\n      - uses: actions/checkout@{checkout_ref}\n"
             f"        with:\n          persist-credentials: {persist}\n",
             encoding="utf-8",
@@ -241,6 +249,13 @@ class RepositoryValidationTests(unittest.TestCase):
             root = Path(directory)
             self.make_workflow_security_files(root, persist="true")
             with self.assertRaisesRegex(ValueError, "persist-credentials: false"):
+                validator.validate_workflow_security(root)
+
+    def test_workflow_security_rejects_additional_write_permissions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workflow_security_files(root, extra_permissions="issues: write")
+            with self.assertRaisesRegex(ValueError, "permissions must be limited"):
                 validator.validate_workflow_security(root)
 
 
