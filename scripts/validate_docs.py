@@ -170,7 +170,7 @@ def validate_workflow_security(root: Path = ROOT) -> None:
     """Keep the documentation workflow least-privileged and its action immutable."""
     workflow = (root / ".github/workflows/repository-docs.yml").read_text(encoding="utf-8")
     permissions = re.search(
-        r"(?ms)^permissions:\s*\n((?:^[ \t]+.*(?:\n|$))*)",
+        r"(?m)^permissions:\s*\n((?:^  [^ \t\n].*\n?)*)",
         workflow,
     )
     permission_entries = (
