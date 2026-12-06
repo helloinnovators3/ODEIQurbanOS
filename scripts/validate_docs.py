@@ -169,8 +169,17 @@ def validate_demo_data_requirements(root: Path = ROOT) -> None:
 def validate_workflow_security(root: Path = ROOT) -> None:
     """Keep the documentation workflow least-privileged and its action immutable."""
     workflow = (root / ".github/workflows/repository-docs.yml").read_text(encoding="utf-8")
-    if not re.search(r"(?m)^permissions:\s*\n\s+contents:\s*read\s*$", workflow):
-        raise ValueError("documentation workflow must grant contents: read only")
+    permissions = re.search(
+        r"(?ms)^permissions:\\s*\\n((?:^[ \\t]+.*(?:\\n|$))*)",
+        workflow,
+    )
+    permission_entries = (
+        [line.strip() for line in permissions.group(1).splitlines() if line.strip()]
+        if permissions
+        else []
+    )
+    if permission_entries != ["contents: read"]:
+        raise ValueError("documentation workflow permissions must be limited to contents: read")
     if not re.search(
         r"(?m)^\s*(?:-\s*)?uses:\s+actions/checkout@([0-9a-f]{40})(?:\s+#.*)?$",
         workflow,
