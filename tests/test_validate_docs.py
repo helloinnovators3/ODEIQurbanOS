@@ -257,8 +257,8 @@ class RepositoryValidationTests(unittest.TestCase):
             self.make_workflow_security_files(root)
             workflow = root / ".github/workflows/repository-docs.yml"
             content = workflow.read_text(encoding="utf-8").replace(
-                "        with:\\n          persist-credentials: false\\n",
-                "        env:\\n          persist-credentials: false\\n",
+                "        with:\n          persist-credentials: false\n",
+                "        env:\n          persist-credentials: false\n",
             )
             workflow.write_text(content, encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "persist-credentials: false"):
