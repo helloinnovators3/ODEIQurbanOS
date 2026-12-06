@@ -270,6 +270,23 @@ class RepositoryValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "exactly one permissions block"):
                 validator.validate_workflow_security(root)
 
+    def test_workflow_security_does_not_accept_credentials_setting_from_another_step(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workflow_security_files(root)
+            workflow = root / ".github/workflows/repository-docs.yml"
+            content = workflow.read_text(encoding="utf-8")
+            content = content.replace("          persist-credentials: false\n", "")
+            content += (
+                "      - name: unrelated step\n"
+                "        run: echo safe\n"
+                "        env:\n"
+                "          persist-credentials: false\n"
+            )
+            workflow.write_text(content, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "every actions/checkout use"):
+                validator.validate_workflow_security(root)
+
     def test_workflow_security_rejects_additional_unpinned_checkout(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
