@@ -205,9 +205,27 @@ def validate_workflow_security(root: Path = ROOT) -> None:
     ):
         raise ValueError("every actions/checkout use must be pinned to a full commit SHA")
     for block in checkout_blocks:
+        # GitHub only consumes action inputs beneath that step's own `with:`
+        # mapping. A similarly indented key under `env:` or another field
+        # must never satisfy this supply-chain control.
+        lines = block.splitlines()
+        with_headers = [
+            index
+            for index, line in enumerate(lines)
+            if re.fullmatch(r" {8}with:[ \\t]*(?:#.*)?", line)
+        ]
+        if len(with_headers) != 1:
+            raise ValueError("every actions/checkout use must set persist-credentials: false")
+        with_lines = []
+        for line in lines[with_headers[0] + 1:]:
+            stripped = line.lstrip(" ")
+            indentation = len(line) - len(stripped)
+            if stripped and not stripped.startswith("#") and indentation <= 8:
+                break
+            with_lines.append(line)
         credential_settings = re.findall(
-            r"(?m)^ {10}persist-credentials:\s*(\S+)\s*$",
-            block,
+            r"(?m)^ {10}persist-credentials:[ \\t]*(\\S+)(?:[ \\t]+#.*)?$",
+            "\\n".join(with_lines),
         )
         if credential_settings != ["false"]:
             raise ValueError("every actions/checkout use must set persist-credentials: false")
