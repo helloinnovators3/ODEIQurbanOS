@@ -93,8 +93,11 @@ def _accounting_value(document: str, pattern: str, description: str) -> str:
 def validate_module_accounting(root: Path = ROOT) -> None:
     """Ensure the roadmap and module register publish the same four module totals."""
     roadmap = (root / "ROADMAP.md").read_text(encoding="utf-8")
+    if "## Module accounting" not in roadmap:
+        raise ValueError("module accounting section missing: ROADMAP.md")
+    roadmap = roadmap.split("## Module accounting", 1)[1]
     register = (root / "docs/MODULE_REGISTER.md").read_text(encoding="utf-8")
-    for key, (roadmap_label, register_label) in ACCOUNTING_LABELS.items():
+    for _, (roadmap_label, register_label) in ACCOUNTING_LABELS.items():
         roadmap_value = _accounting_value(
             roadmap,
             rf"^- \*\*{re.escape(roadmap_label)}:\*\*\s*(.+)$",
