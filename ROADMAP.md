@@ -36,13 +36,11 @@
 
 ## Module accounting
 
-| Metric | Count |
-|---|---:|
-| Total target modules (OQ-01–OQ-24) | 24 |
-| Verified built | 0 |
-| In progress | 0 |
-| Remaining | 24 |
-| Blocked pending baseline approval and module-level delivery gates | 24 |
+- **Total modules:** 24
+- **Built:** 0
+- **In progress:** 0
+- **Remaining:** 24
+- **Blocked:** 24
 
 These counts describe the supplied target inventory and verified repository implementation. The 24 module definitions are documented; no application module is verified as built.
 
