@@ -105,6 +105,25 @@ class RepositoryValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "broken local link"):
                 validator.validate_markdown_links(root)
 
+    def test_markdown_links_ignore_fenced_and_inline_code_examples(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text(
+                "Real link: [home](./present.md)\n\n"
+                "```markdown\n[example](./missing-fenced.md)\n```\n\n"
+                "Inline example: `[example](./missing-inline.md)`\n",
+                encoding="utf-8",
+            )
+            (root / "present.md").write_text("exists", encoding="utf-8")
+            self.assertEqual(validator.validate_markdown_links(root), 1)
+
+    def test_markdown_links_support_tilde_fences(self):
+        content = "~~~md\n[example](./not-a-real-link.md)\n~~~\n[real](./ok.md)"
+        self.assertEqual(
+            validator.without_code_examples(content).strip(),
+            "[real](./ok.md)",
+        )
+
     def test_demo_data_requirements_reject_missing_safety_concept(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
