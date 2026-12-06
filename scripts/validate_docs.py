@@ -183,20 +183,34 @@ def validate_workflow_security(root: Path = ROOT) -> None:
     )
     if permission_entries != ["contents: read"]:
         raise ValueError("documentation workflow permissions must be limited to contents: read")
-    checkout_refs = re.findall(
-        r"(?m)^\s*(?:-\s*)?uses:\s+actions/checkout@([^\s#]+)(?:\s+#.*)?$",
-        workflow,
-    )
-    if not checkout_refs or any(
-        not re.fullmatch(r"[0-9a-f]{40}", reference) for reference in checkout_refs
+    steps_section = workflow.split("steps:", 1)[-1]
+    step_blocks = re.split(r"(?m)(?=^ {6}- )", steps_section)
+    checkout_blocks = [
+        block
+        for block in step_blocks
+        if re.search(r"(?m)^ {8}uses:\s*actions/checkout@", block)
+    ]
+    checkout_refs = [
+        match.group(1)
+        for block in checkout_blocks
+        if (match := re.search(
+            r"(?m)^ {8}uses:\s*actions/checkout@([^\s#]+)(?:\s+#.*)?$",
+            block,
+        ))
+    ]
+    if (
+        not checkout_refs
+        or len(checkout_refs) != len(checkout_blocks)
+        or any(not re.fullmatch(r"[0-9a-f]{40}", reference) for reference in checkout_refs)
     ):
         raise ValueError("every actions/checkout use must be pinned to a full commit SHA")
-    persisted_checkout_settings = re.findall(
-        r"(?m)^\s+persist-credentials:\s*(\S+)\s*$",
-        workflow,
-    )
-    if persisted_checkout_settings.count("false") != len(checkout_refs):
-        raise ValueError("every actions/checkout use must set persist-credentials: false")
+    for block in checkout_blocks:
+        credential_settings = re.findall(
+            r"(?m)^ {10}persist-credentials:\s*(\S+)\s*$",
+            block,
+        )
+        if credential_settings != ["false"]:
+            raise ValueError("every actions/checkout use must set persist-credentials: false")
 
     dependabot = (root / ".github/dependabot.yml").read_text(encoding="utf-8")
     if not re.search(r"(?m)^version:\s*2\s*$", dependabot):
