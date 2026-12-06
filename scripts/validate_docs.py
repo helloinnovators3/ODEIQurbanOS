@@ -19,6 +19,12 @@ REQUIRED = [
     ".github/workflows/repository-docs.yml",
 ]
 LINK_PATTERN = re.compile(r"!?(?:\[[^\]]*\])\((<[^>]+>|[^)]+)\)")
+ACCOUNTING_LABELS = {
+    "total": ("Total modules", "Total approved modules"),
+    "built": ("Built", "Built"),
+    "in_progress": ("In progress", "In progress"),
+    "remaining": ("Remaining", "Remaining"),
+}
 
 
 def fail(message: str) -> None:
@@ -74,6 +80,41 @@ def validate_markdown_links(root: Path = ROOT) -> int:
     return checked
 
 
+def _accounting_value(document: str, pattern: str, description: str) -> str:
+    match = re.search(pattern, document, flags=re.IGNORECASE | re.MULTILINE)
+    if not match:
+        raise ValueError(f"module accounting entry missing: {description}")
+    value = re.match(r"\s*(Undetermined|\d+)", match.group(1), flags=re.IGNORECASE)
+    if not value:
+        raise ValueError(f"module accounting value must be a count or Undetermined: {description}")
+    return value.group(1).lower()
+
+
+def validate_module_accounting(root: Path = ROOT) -> None:
+    """Ensure the roadmap and module register publish the same four module totals."""
+    roadmap = (root / "ROADMAP.md").read_text(encoding="utf-8")
+    if "## Module accounting" not in roadmap:
+        raise ValueError("module accounting section missing: ROADMAP.md")
+    roadmap = roadmap.split("## Module accounting", 1)[1]
+    register = (root / "docs/MODULE_REGISTER.md").read_text(encoding="utf-8")
+    for _, (roadmap_label, register_label) in ACCOUNTING_LABELS.items():
+        roadmap_value = _accounting_value(
+            roadmap,
+            rf"^- \*\*{re.escape(roadmap_label)}:\*\*\s*(.+)$",
+            f"ROADMAP.md {roadmap_label}",
+        )
+        register_value = _accounting_value(
+            register,
+            rf"^\|\s*{re.escape(register_label)}\s*\|\s*([^|]+)\|",
+            f"docs/MODULE_REGISTER.md {register_label}",
+        )
+        if roadmap_value != register_value:
+            raise ValueError(
+                f"module accounting drift for {roadmap_label}: "
+                f"ROADMAP.md says {roadmap_value}, MODULE_REGISTER.md says {register_value}"
+            )
+
+
 def validate_demo_data_requirements(root: Path = ROOT) -> None:
     content = (root / "docs/DEMO_DATA_REQUIREMENTS.md").read_text(encoding="utf-8").lower()
     required_concepts = (
@@ -96,11 +137,12 @@ def main() -> int:
         validate_project_identity()
         links = validate_markdown_links()
         validate_demo_data_requirements()
+        validate_module_accounting()
     except (OSError, UnicodeError, ValueError) as error:
         fail(str(error))
     print(
         f"PASS: {len(REQUIRED)} required files exist; {links} local Markdown links resolve; "
-        "project identity and MAC demo-data safety requirements are present."
+        "project identity, synchronized module accounting, and MAC demo-data safety requirements are present."
     )
     return 0
 

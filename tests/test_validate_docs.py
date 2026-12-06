@@ -117,6 +117,38 @@ class RepositoryValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "authorization"):
                 validator.validate_demo_data_requirements(root)
 
+    def make_accounting_docs(self, root, roadmap_built="0", register_built="0"):
+        docs = root / "docs"
+        docs.mkdir(parents=True, exist_ok=True)
+        (root / "ROADMAP.md").write_text(
+            "## Module accounting\n"
+            "- **Total modules:** Undetermined\n"
+            f"- **Built:** {roadmap_built} verified\n"
+            "- **In progress:** 0\n"
+            "- **Remaining:** Undetermined\n",
+            encoding="utf-8",
+        )
+        (docs / "MODULE_REGISTER.md").write_text(
+            "| Total approved modules | Undetermined | not supplied |\n"
+            f"| Built | {register_built} | no application implementation |\n"
+            "| In progress | 0 | none |\n"
+            "| Remaining | Undetermined | requires approved total |\n",
+            encoding="utf-8",
+        )
+
+    def test_module_accounting_accepts_matching_counts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_accounting_docs(root)
+            validator.validate_module_accounting(root)
+
+    def test_module_accounting_rejects_roadmap_register_drift(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_accounting_docs(root, roadmap_built="1", register_built="0")
+            with self.assertRaisesRegex(ValueError, "module accounting drift for Built"):
+                validator.validate_module_accounting(root)
+
 
 if __name__ == "__main__":
     unittest.main()
