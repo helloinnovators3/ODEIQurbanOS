@@ -207,5 +207,42 @@ class RepositoryValidationTests(unittest.TestCase):
                 validator.validate_module_accounting(root)
 
 
+    def make_workflow_security_files(self, root, checkout_ref="11bd71901bbe5b1630ceea73d27597364c9af683", persist="false"):
+        workflow = root / ".github/workflows/repository-docs.yml"
+        workflow.parent.mkdir(parents=True, exist_ok=True)
+        workflow.write_text(
+            "permissions:\\n  contents: read\\njobs:\\n  docs:\\n"
+            f"    steps:\\n      - uses: actions/checkout@{checkout_ref}\\n"
+            f"        with:\\n          persist-credentials: {persist}\\n",
+            encoding="utf-8",
+        )
+        dependabot = root / ".github/dependabot.yml"
+        dependabot.write_text(
+            "version: 2\\nupdates:\\n  - package-ecosystem: github-actions\\n"
+            "    directory: /\\n    schedule:\\n      interval: weekly\\n",
+            encoding="utf-8",
+        )
+
+    def test_workflow_security_accepts_pinned_read_only_checkout(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workflow_security_files(root)
+            validator.validate_workflow_security(root)
+
+    def test_workflow_security_rejects_mutable_checkout_tag(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workflow_security_files(root, checkout_ref="v4")
+            with self.assertRaisesRegex(ValueError, "full commit SHA"):
+                validator.validate_workflow_security(root)
+
+    def test_workflow_security_rejects_persisted_checkout_credentials(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workflow_security_files(root, persist="true")
+            with self.assertRaisesRegex(ValueError, "persist-credentials: false"):
+                validator.validate_workflow_security(root)
+
+
 if __name__ == "__main__":
     unittest.main()
