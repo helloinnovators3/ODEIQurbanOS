@@ -169,22 +169,22 @@ def validate_demo_data_requirements(root: Path = ROOT) -> None:
 def validate_workflow_security(root: Path = ROOT) -> None:
     """Keep the documentation workflow least-privileged and its action immutable."""
     workflow = (root / ".github/workflows/repository-docs.yml").read_text(encoding="utf-8")
-    if not re.search(r"(?m)^permissions:\\s*\\n\\s+contents:\\s*read\\s*$", workflow):
+    if not re.search(r"(?m)^permissions:\s*\n\s+contents:\s*read\s*$", workflow):
         raise ValueError("documentation workflow must grant contents: read only")
     if not re.search(
-        r"(?m)^\\s+uses:\\s+actions/checkout@([0-9a-f]{40})(?:\\s+#.*)?$",
+        r"(?m)^\s+uses:\s+actions/checkout@([0-9a-f]{40})(?:\s+#.*)?$",
         workflow,
     ):
         raise ValueError("actions/checkout must be pinned to a full commit SHA")
-    if not re.search(r"(?m)^\\s+persist-credentials:\\s*false\\s*$", workflow):
+    if not re.search(r"(?m)^\s+persist-credentials:\s*false\s*$", workflow):
         raise ValueError("actions/checkout must set persist-credentials: false")
 
     dependabot = (root / ".github/dependabot.yml").read_text(encoding="utf-8")
-    if not re.search(r"(?m)^version:\\s*2\\s*$", dependabot):
+    if not re.search(r"(?m)^version:\s*2\s*$", dependabot):
         raise ValueError("Dependabot configuration must use version 2")
     if "package-ecosystem: github-actions" not in dependabot:
         raise ValueError("Dependabot must monitor GitHub Actions")
-    if not re.search(r"(?m)^\\s+interval:\\s*weekly\\s*$", dependabot):
+    if not re.search(r"(?m)^\s+interval:\s*weekly\s*$", dependabot):
         raise ValueError("GitHub Actions dependency updates must run weekly")
 
 
