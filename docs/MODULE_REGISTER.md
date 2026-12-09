@@ -8,7 +8,7 @@
 
 | Metric | Count | Basis |
 |---|---:|---|
-| Total approved modules | 24 | OQ-01 through OQ-24 in supplied blueprint |
+| Total target modules | 24 | OQ-01 through OQ-24 in supplied blueprint; formal approval remains pending |
 | Built | 0 | No application module implementation verified |
 | In progress | 0 | No module implementation verified in progress |
 | Remaining | 24 | 24 target modules minus 0 built |
@@ -61,4 +61,4 @@ MAC and MAD are mandatory Version 2.0 platform-wide capabilities. They do not ch
 - **Blocked:** a named decision, approval or dependency prevents safe implementation.
 - **Deferred:** explicitly postponed by a recorded product decision.
 
-Update this register and [ROADMAP.md](../ROADMAP.md) together. The detailed acceptance criteria, ownership and final dependency graph must be decomposed from the source blueprint and approved before module delivery.
+Update this register and [ROADMAP.md](../ROADMAP.md) together. The detailed acceptance criteria and proposed dependency graph are decomposed in [MODULE_ACCEPTANCE_CRITERIA.md](MODULE_ACCEPTANCE_CRITERIA.md); product-owner, architecture and control-owner review, owner assignment and approval remain required before module delivery.
