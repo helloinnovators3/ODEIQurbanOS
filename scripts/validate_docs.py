@@ -156,6 +156,8 @@ def validate_demo_data_requirements(root: Path = ROOT) -> None:
     required_concepts = (
         "enable / disable",
         "hide / show",
+        "seed",
+        "reset",
         "remove",
         "production",
         "tenant",
