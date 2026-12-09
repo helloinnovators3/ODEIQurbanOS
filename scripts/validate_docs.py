@@ -262,7 +262,8 @@ def main() -> int:
         validate_required_files()
         validate_project_identity()
         links = validate_markdown_links()
-        validate_module_acceptance_criteria()\n        validate_demo_data_requirements()
+        validate_module_acceptance_criteria()
+        validate_demo_data_requirements()
         validate_module_accounting()
         validate_workflow_security()
     except (OSError, UnicodeError, ValueError) as error:
