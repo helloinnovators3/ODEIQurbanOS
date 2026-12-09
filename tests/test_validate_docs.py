@@ -134,10 +134,10 @@ class RepositoryValidationTests(unittest.TestCase):
         docs.mkdir(parents=True, exist_ok=True)
         if content is None:
             rows = "".join(
-                f"| OQ-{number:02d} | Module | Draft criteria |\\n"
+                f"| OQ-{number:02d} | Module | Draft criteria |\n"
                 for number in range(1, 25)
             )
-            content = "# Draft module acceptance criteria\\n\\n" + rows
+            content = "# Draft module acceptance criteria\n\n" + rows
         (docs / "MODULE_ACCEPTANCE_CRITERIA.md").write_text(content, encoding="utf-8")
 
     def test_module_acceptance_criteria_accepts_all_24_unique_modules(self):
@@ -150,7 +150,7 @@ class RepositoryValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             rows = "".join(
-                f"| OQ-{number:02d} | Module | Draft criteria |\\n"
+                f"| OQ-{number:02d} | Module | Draft criteria |\n"
                 for number in range(1, 24)
             )
             self.make_module_acceptance_doc(root, rows)
@@ -161,9 +161,9 @@ class RepositoryValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             rows = "".join(
-                f"| OQ-{number:02d} | Module | Draft criteria |\\n"
+                f"| OQ-{number:02d} | Module | Draft criteria |\n"
                 for number in range(1, 25)
-            ) + "| OQ-01 | Duplicate | Duplicate row |\\n"
+            ) + "| OQ-01 | Duplicate | Duplicate row |\n"
             self.make_module_acceptance_doc(root, rows)
             with self.assertRaisesRegex(ValueError, "exactly one row"):
                 validator.validate_module_acceptance_criteria(root)
@@ -369,7 +369,7 @@ class RepositoryValidationTests(unittest.TestCase):
             self.make_workflow_security_files(root)
             workflow = root / ".github/workflows/repository-docs.yml"
             workflow.write_text(
-                workflow.read_text(encoding="utf-8") + "\npermissions:\\n  issues: write\n",
+                workflow.read_text(encoding="utf-8") + "\npermissions:\n  issues: write\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "exactly one permissions block"):
