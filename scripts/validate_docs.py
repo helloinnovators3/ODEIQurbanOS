@@ -155,7 +155,7 @@ def validate_module_accounting(root: Path = ROOT) -> None:
 def validate_module_acceptance_criteria(root: Path = ROOT) -> None:
     """Require one draft acceptance row for every baseline module ID."""
     content = (root / "docs/MODULE_ACCEPTANCE_CRITERIA.md").read_text(encoding="utf-8")
-    ids = re.findall(r"(?m)^\\|\\s*(OQ-\\d{2})\\s*\\|", content)
+    ids = re.findall(r"(?m)^\|\s*(OQ-\d{2})\s*\|", content)
     expected = [f"OQ-{number:02d}" for number in range(1, 25)]
     if len(ids) != 24 or sorted(ids) != expected:
         raise ValueError(
