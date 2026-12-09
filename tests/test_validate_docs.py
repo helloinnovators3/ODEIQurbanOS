@@ -240,7 +240,7 @@ class RepositoryValidationTests(unittest.TestCase):
             encoding="utf-8",
         )
         (docs / "MODULE_REGISTER.md").write_text(
-            "| Total approved modules | Undetermined | not supplied |\n"
+            "| Total target modules | Undetermined | not supplied |\n"
             f"| Built | {register_built} | no application implementation |\n"
             "| In progress | 0 | none |\n"
             "| Remaining | Undetermined | requires approved total |\n",
