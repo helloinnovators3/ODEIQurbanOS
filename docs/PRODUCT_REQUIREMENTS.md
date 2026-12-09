@@ -1,7 +1,7 @@
 # ODEI Quant Product Requirements Baseline
 
 **Source baseline:** ODEI Quant Complete Platform Blueprint Version 1.0 and Version 2.0 enhancement supplement, both dated 3 December 2026.  
-**Status:** Source requirements recovered and documented; formal product-owner approval and detailed acceptance decomposition remain open.  
+**Status:** Source requirements recovered and documented; a draft acceptance decomposition for all 24 modules is recorded; formal product-owner and architecture approval remain open.  
 **Product owner in source:** Open Innovations Platforms and Technologies (OIPTECH).  
 **Ecosystem:** ODEI Multi-Ecosystem.
 
@@ -38,7 +38,7 @@ Individual and professional traders; quantitative analysts and researchers; deve
 
 ## Functional baseline
 
-The product consists of 24 core modules OQ-01 through OQ-24, registered individually in [MODULE_REGISTER.md](MODULE_REGISTER.md). The six functional divisions and cross-cutting capabilities are described in the Version 1.0 blueprint.
+The product consists of 24 core modules OQ-01 through OQ-24, registered individually in [MODULE_REGISTER.md](MODULE_REGISTER.md). Draft module-level acceptance criteria and proposed prerequisites are recorded in [MODULE_ACCEPTANCE_CRITERIA.md](MODULE_ACCEPTANCE_CRITERIA.md); they require product-owner, architecture and control-owner approval before implementation. The six functional divisions and cross-cutting capabilities are described in the Version 1.0 blueprint.
 
 ## Mandatory Version 2.0 platform-wide capabilities
 

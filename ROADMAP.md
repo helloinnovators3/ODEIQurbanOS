@@ -20,8 +20,8 @@
 | Repository bootstrap and documentation CI | Built | Repository governance baseline, documentation validator/tests, CI and Dependabot are present. Latest verified main documentation CI before this evidence refresh: [run 48263451647](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/48263451647), commit `52edab62845167c2f05d56e25c8b64cb2eb39009` (all substantive job steps passed after PR #32; verified 2026-12-09). The current Roadmap change is separately validated by its pull-request and post-merge checks. |
 | ODEI Quant product blueprint | Built (documentation) | Version 1.0 and Version 2.0 source-based platform documents and index are present under [docs/blueprints](docs/blueprints/README.md). Documentation does not mean product implementation is complete. |
 | Product-owner baseline approval and traceability | Blocked | Source baseline is recovered; formal approval, requirement IDs and module-level acceptance criteria still need review and sign-off. |
-| 24-module registry | Built (inventory documentation) | OQ-01 through OQ-24 are registered in [MODULE_REGISTER.md](docs/MODULE_REGISTER.md). Detailed ownership, acceptance criteria and dependency graph remain to be approved. |
-| Architecture and technology decisions | In progress (design decomposition) | Source proposes MongoDB-native operational data, specialised high-volume market-data storage, ODEI ID, separate Quant Ledger, versioned APIs and Vercel environment sync. Detailed ADRs, provider choices and deployment mappings remain pending. |
+| 24-module registry | Built (inventory documentation) | OQ-01 through OQ-24 are registered in [MODULE_REGISTER.md](docs/MODULE_REGISTER.md). Draft acceptance criteria and proposed dependencies for all 24 modules are in [MODULE_ACCEPTANCE_CRITERIA.md](docs/MODULE_ACCEPTANCE_CRITERIA.md); product-owner, architecture and control-owner approval remains pending. |
+| Draft module acceptance decomposition | In progress (draft) | All 24 modules now have draft acceptance criteria, proposed prerequisites and shared acceptance rules in [MODULE_ACCEPTANCE_CRITERIA.md](docs/MODULE_ACCEPTANCE_CRITERIA.md); formal review, owner assignment and approval remain outstanding. |\n| Architecture and technology decisions | In progress (design decomposition) | Source proposes MongoDB-native operational data, specialised high-volume market-data storage, ODEI ID, separate Quant Ledger, versioned APIs and Vercel environment sync. Detailed ADRs, provider choices and deployment mappings remain pending. |
 | MAC and MAD | Blocked | Mandatory Version 2.0 capabilities; no application implementation verified. MAC is the configuration control plane; MAD is the evidence-derived operational dashboard. |
 | Environment-variable registry, secret management and Vercel sync | Blocked | Inventory, secret-manager/KMS integration, approved Vercel mappings, non-production sync worker, drift detection, recovery and production approval gates remain unimplemented. |
 | Demo-data manager | Blocked | MAC Turn ON, Turn OFF, Hide, Show, Seed, Reset and Remove; scoped authorization, deterministic fixtures, isolation, audit, retention and recovery remain requirements only. |
@@ -62,7 +62,7 @@ These counts describe the supplied target inventory and verified repository impl
 ## Ordered next gates
 
 1. Review and formally approve the supplied Version 2.0 product baseline and record amendments.
-2. Decompose each module into requirements, acceptance criteria, owners and dependencies.
+2. Review and approve the draft acceptance criteria, owners and proposed dependencies for all 24 modules.
 3. Complete MAC/MAD architecture, privileged access model and threat model.
 4. Approve environment-variable catalogue, secret-management approach and actual Vercel project/environment mappings.
 5. Define demo-data scope, lifecycle, retention, deletion/recovery and external side-effect restrictions.
