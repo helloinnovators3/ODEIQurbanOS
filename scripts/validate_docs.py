@@ -24,7 +24,7 @@ REQUIRED = [
 ]
 LINK_PATTERN = re.compile(r"!?(?:\[[^\]]*\])\((<[^>]+>|[^)]+)\)")
 ACCOUNTING_LABELS = {
-    "total": ("Total modules", "Total approved modules"),
+    "total": ("Total modules", "Total target modules"),
     "built": ("Built", "Built"),
     "in_progress": ("In progress", "In progress"),
     "remaining": ("Remaining", "Remaining"),
