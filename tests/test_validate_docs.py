@@ -141,6 +141,30 @@ class RepositoryValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "authorization"):
                 validator.validate_demo_data_requirements(root)
 
+    def test_demo_data_requirements_reject_missing_seed_control(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs = root / "docs"
+            docs.mkdir()
+            (docs / "DEMO_DATA_REQUIREMENTS.md").write_text(
+                "enable / disable; hide / show; reset; remove; production; tenant; audit; authorization",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "seed"):
+                validator.validate_demo_data_requirements(root)
+
+    def test_demo_data_requirements_reject_missing_reset_control(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs = root / "docs"
+            docs.mkdir()
+            (docs / "DEMO_DATA_REQUIREMENTS.md").write_text(
+                "enable / disable; hide / show; seed; remove; production; tenant; audit; authorization",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "reset"):
+                validator.validate_demo_data_requirements(root)
+
     def make_accounting_docs(self, root, roadmap_built="0", register_built="0"):
         docs = root / "docs"
         docs.mkdir(parents=True, exist_ok=True)
