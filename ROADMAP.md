@@ -17,7 +17,7 @@
 
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
-| Repository bootstrap and documentation CI | Built | Repository governance baseline, documentation validator/tests, CI and Dependabot are present. Latest verified main documentation CI: [run 47690742055](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/47690742055), commit `773180131ac7d86603ed562d76ff5e15f09f4d8e` (all substantive job steps passed; verified 2026-12-06). |
+| Repository bootstrap and documentation CI | Built | Repository governance baseline, documentation validator/tests, CI and Dependabot are present. Latest verified main documentation CI before this evidence refresh: [run 48263451647](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/48263451647), commit `52edab62845167c2f05d56e25c8b64cb2eb39009` (all substantive job steps passed after PR #32; verified 2026-12-09). The current Roadmap change is separately validated by its pull-request and post-merge checks. |
 | ODEI Quant product blueprint | Built (documentation) | Version 1.0 and Version 2.0 source-based platform documents and index are present under [docs/blueprints](docs/blueprints/README.md). Documentation does not mean product implementation is complete. |
 | Product-owner baseline approval and traceability | Blocked | Source baseline is recovered; formal approval, requirement IDs and module-level acceptance criteria still need review and sign-off. |
 | 24-module registry | Built (inventory documentation) | OQ-01 through OQ-24 are registered in [MODULE_REGISTER.md](docs/MODULE_REGISTER.md). Detailed ownership, acceptance criteria and dependency graph remain to be approved. |
