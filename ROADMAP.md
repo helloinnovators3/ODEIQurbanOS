@@ -1,6 +1,6 @@
 # ODEI Quant Roadmap
 
-**Last verified:** 2026-12-06  
+**Last audited:** 2026-12-09  
 **Product baseline:** Supplied Version 1.0 and Version 2.0 blueprints are now recorded in `docs/blueprints/`.  
 **Current phase:** Product-baseline review and architecture decomposition.  
 **Active repository-administration item:** [Issue #8 — protect `main` and clean up merged work branches](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8).
@@ -17,14 +17,14 @@
 
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
-| Repository bootstrap and documentation CI | Built | Repository governance baseline, documentation validator/tests, CI and Dependabot are present. Latest verified main documentation CI: [run 47688726010](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/47688726010), commit `41e48414a127deeede480fc179f21f2885963cea`. |
+| Repository bootstrap and documentation CI | Built | Repository governance baseline, documentation validator/tests, CI and Dependabot are present. Latest verified main documentation CI: [run 47690742055](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/47690742055), commit `773180131ac7d86603ed562d76ff5e15f09f4d8e` (all substantive job steps passed; verified 2026-12-06). |
 | ODEI Quant product blueprint | Built (documentation) | Version 1.0 and Version 2.0 source-based platform documents and index are present under [docs/blueprints](docs/blueprints/README.md). Documentation does not mean product implementation is complete. |
 | Product-owner baseline approval and traceability | Blocked | Source baseline is recovered; formal approval, requirement IDs and module-level acceptance criteria still need review and sign-off. |
 | 24-module registry | Built (inventory documentation) | OQ-01 through OQ-24 are registered in [MODULE_REGISTER.md](docs/MODULE_REGISTER.md). Detailed ownership, acceptance criteria and dependency graph remain to be approved. |
 | Architecture and technology decisions | In progress (design decomposition) | Source proposes MongoDB-native operational data, specialised high-volume market-data storage, ODEI ID, separate Quant Ledger, versioned APIs and Vercel environment sync. Detailed ADRs, provider choices and deployment mappings remain pending. |
 | MAC and MAD | Blocked | Mandatory Version 2.0 capabilities; no application implementation verified. MAC is the configuration control plane; MAD is the evidence-derived operational dashboard. |
 | Environment-variable registry, secret management and Vercel sync | Blocked | Inventory, secret-manager/KMS integration, approved Vercel mappings, non-production sync worker, drift detection, recovery and production approval gates remain unimplemented. |
-| Demo-data manager | Blocked | MAC Turn ON/OFF, Hide/Show, Seed/Reset/Remove, scoped authorization, deterministic fixtures, isolation and audit remain requirements only. |
+| Demo-data manager | Blocked | MAC Turn ON, Turn OFF, Hide, Show, Seed, Reset and Remove; scoped authorization, deterministic fixtures, isolation, audit, retention and recovery remain requirements only. |
 | Autonomous test orchestration | Blocked | Seed → test → verify → report → cleanup pipeline and MAD evidence integration remain unimplemented. |
 | Market data, research, strategy, backtesting and paper trading | Not started | Simulation-first MVP scope is specified; no application implementation verified. |
 | Risk, portfolio, ledger and compliance | Not started | Requirements are specified; independent risk controls, financial separation, legal review and acceptance evidence are not implemented. |

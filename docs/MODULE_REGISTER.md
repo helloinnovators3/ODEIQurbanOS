@@ -2,7 +2,7 @@
 
 **Inventory source:** Supplied ODEI Quant Version 1.0/2.0 platform blueprints.  
 **Register status:** 24 target modules transcribed; detailed acceptance criteria, dependencies and owner assignments require decomposition and approval.  
-**Last reconciled:** 2026-12-06.
+**Last reconciled:** 2026-12-09.
 
 ## Current counts
 
