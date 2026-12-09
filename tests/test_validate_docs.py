@@ -135,10 +135,34 @@ class RepositoryValidationTests(unittest.TestCase):
             docs = root / "docs"
             docs.mkdir()
             (docs / "DEMO_DATA_REQUIREMENTS.md").write_text(
-                "enable / disable; hide / show; remove; production; tenant; audit",
+                "turn on; turn off; hide; show; seed; reset; remove; production; tenant; audit",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "authorization"):
+                validator.validate_demo_data_requirements(root)
+
+    def test_demo_data_requirements_reject_missing_turn_on_control(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs = root / "docs"
+            docs.mkdir()
+            (docs / "DEMO_DATA_REQUIREMENTS.md").write_text(
+                "turn off; hide; show; seed; reset; remove; production; tenant; audit; authorization",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "turn on"):
+                validator.validate_demo_data_requirements(root)
+
+    def test_demo_data_requirements_reject_missing_turn_off_control(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs = root / "docs"
+            docs.mkdir()
+            (docs / "DEMO_DATA_REQUIREMENTS.md").write_text(
+                "turn on; hide; show; seed; reset; remove; production; tenant; audit; authorization",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "turn off"):
                 validator.validate_demo_data_requirements(root)
 
     def test_demo_data_requirements_reject_missing_seed_control(self):
