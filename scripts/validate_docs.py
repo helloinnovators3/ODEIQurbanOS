@@ -154,8 +154,10 @@ def validate_module_accounting(root: Path = ROOT) -> None:
 def validate_demo_data_requirements(root: Path = ROOT) -> None:
     content = (root / "docs/DEMO_DATA_REQUIREMENTS.md").read_text(encoding="utf-8").lower()
     required_concepts = (
-        "enable / disable",
-        "hide / show",
+        "turn on",
+        "turn off",
+        "hide",
+        "show",
         "seed",
         "reset",
         "remove",
