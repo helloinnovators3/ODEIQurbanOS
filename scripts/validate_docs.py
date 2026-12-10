@@ -311,7 +311,7 @@ def validate_workflow_security(root: Path = ROOT) -> None:
     """Keep the documentation workflow least-privileged and its action immutable."""
     workflow = (root / ".github/workflows/repository-docs.yml").read_text(encoding="utf-8")
     forbidden_triggers = re.findall(
-        r"(?m)^  (pull_request_target|workflow_run)\\s*:",
+        r"(?m)^  (pull_request_target|workflow_run)\s*:",
         workflow,
     )
     if forbidden_triggers:
