@@ -220,6 +220,47 @@ def validate_module_accounting(root: Path = ROOT) -> None:
 
 
 
+
+def validate_roadmap_workstream_status(root: Path = ROOT) -> None:
+    """Prevent all-blocked module groups from being described as merely not started."""
+    register = (root / "docs/MODULE_REGISTER.md").read_text(encoding="utf-8")
+    roadmap = (root / "ROADMAP.md").read_text(encoding="utf-8")
+    rows = re.findall(
+        r"(?m)^\|\s*(OQ-\d{2})\s*\|[^|\n]*\|[^|\n]*\|[^|\n]*"
+        r"\|\s*(Not started|In progress|Built|Blocked|Deferred)\s*\|",
+        register,
+    )
+    statuses = {module_id: status for module_id, status in rows}
+    workstreams = {
+        "Market data, research, strategy, backtesting and paper trading": {
+            f"OQ-{number:02d}" for number in range(5, 15)
+        },
+        "Risk, portfolio, ledger and compliance": {
+            "OQ-04", "OQ-17", "OQ-18", "OQ-19"
+        },
+        "Marketplace, billing, developer and institutional capabilities": {
+            "OQ-21", "OQ-22", "OQ-23", "OQ-24"
+        },
+    }
+    for workstream, module_ids in workstreams.items():
+        if not all(statuses.get(module_id) == "Blocked" for module_id in module_ids):
+            continue
+        matches = re.findall(
+            rf"(?m)^\|\s*{re.escape(workstream)}\s*\|\s*"
+            r"(Not started|In progress|Built|Blocked|Deferred)\s*\|",
+            roadmap,
+        )
+        if len(matches) != 1:
+            raise ValueError(
+                f"roadmap workstream must appear exactly once for blocked modules: {workstream}"
+            )
+        if matches[0] != "Blocked":
+            raise ValueError(
+                f"roadmap workstream status drift for {workstream}: "
+                "all corresponding modules are Blocked but the workstream is "
+                + matches[0]
+            )
+
 def validate_module_acceptance_criteria(root: Path = ROOT) -> None:
     """Require one draft acceptance row for every baseline module ID."""
     content = (root / "docs/MODULE_ACCEPTANCE_CRITERIA.md").read_text(encoding="utf-8")
@@ -380,12 +421,13 @@ def main() -> int:
         validate_acceptance_dependencies()
         validate_demo_data_requirements()
         validate_module_accounting()
+        validate_roadmap_workstream_status()
         validate_workflow_security()
     except (OSError, UnicodeError, ValueError) as error:
         fail(str(error))
     print(
         f"PASS: {len(REQUIRED)} required files exist; {links} local Markdown links resolve; "
-        "project identity, Markdown line integrity, synchronized module accounting, 24-module acceptance coverage, MAC demo-data safety, and workflow supply-chain controls are present."
+        "project identity, Markdown line integrity, synchronized module accounting, roadmap/workstream blocker alignment, 24-module acceptance coverage, MAC demo-data safety, and workflow supply-chain controls are present."
     )
     return 0
 
