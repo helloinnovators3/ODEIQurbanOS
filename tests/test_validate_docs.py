@@ -239,21 +239,31 @@ class RepositoryValidationTests(unittest.TestCase):
     def make_accounting_docs(self, root, roadmap_built="0", register_built="0"):
         docs = root / "docs"
         docs.mkdir(parents=True, exist_ok=True)
+        built = int(register_built)
+        blocked = 24 - built
         (root / "ROADMAP.md").write_text(
-            "## Module accounting\n"
-            "- **Total modules:** Undetermined\n"
-            f"- **Built:** {roadmap_built} verified\n"
-            "- **In progress:** 0\n"
-            "- **Remaining:** Undetermined\n",
+            "## Module accounting\\n"
+            f"- **Total modules:** 24\\n"
+            f"- **Built:** {roadmap_built} verified\\n"
+            "- **In progress:** 0\\n"
+            f"- **Remaining:** {24 - int(roadmap_built)}\\n"
+            f"- **Blocked:** {24 - int(roadmap_built)}\\n",
             encoding="utf-8",
         )
-        (docs / "MODULE_REGISTER.md").write_text(
-            "| Total target modules | Undetermined | not supplied |\n"
-            f"| Built | {register_built} | no application implementation |\n"
-            "| In progress | 0 | none |\n"
-            "| Remaining | Undetermined | requires approved total |\n",
-            encoding="utf-8",
+        register = (
+            "| Total target modules | 24 | baseline |\\n"
+            f"| Built | {register_built} | verified |\\n"
+            "| In progress | 0 | none |\\n"
+            f"| Remaining | {24 - built} | requires approved total |\\n"
+            f"| Blocked | {blocked} | approval gates |\\n\\n"
+            "| ID | Module | Scope | Dependencies | Status | Evidence |\\n"
+            "|---|---|---|---|---|---|\\n"
         )
+        for number in range(1, 25):
+            status = "Built" if number <= built else "Blocked"
+            register += f"| OQ-{number:02d} | Module | Scope | Dependency | {status} | Evidence |\\n"
+        (docs / "MODULE_REGISTER.md").write_text(register, encoding="utf-8")
+
 
     def test_module_accounting_accepts_matching_counts(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -420,25 +430,25 @@ class RepositoryValidationTests(unittest.TestCase):
         docs = root / "docs"
         docs.mkdir(parents=True, exist_ok=True)
         roadmap = (
-            "## Module accounting\\n"
-            "- **Total modules:** 24\\n"
-            f"- **Built:** {statuses.count('Built')} verified\\n"
-            f"- **In progress:** {statuses.count('In progress')}\\n"
-            f"- **Remaining:** {24 - statuses.count('Built')}\\n"
-            f"- **Blocked:** {statuses.count('Blocked')}\\n"
+            "## Module accounting\n"
+            "- **Total modules:** 24\n"
+            f"- **Built:** {statuses.count('Built')} verified\n"
+            f"- **In progress:** {statuses.count('In progress')}\n"
+            f"- **Remaining:** {24 - statuses.count('Built')}\n"
+            f"- **Blocked:** {statuses.count('Blocked')}\n"
         )
         register = (
-            "| Metric | Count | Basis |\\n|---|---:|---|\\n"
-            "| Total target modules | 24 | baseline |\\n"
-            f"| Built | {statuses.count('Built')} | verified |\\n"
-            f"| In progress | {statuses.count('In progress')} | active |\\n"
-            f"| Remaining | {24 - statuses.count('Built')} | not built |\\n"
-            f"| Blocked | {statuses.count('Blocked')} | gated |\\n\\n"
-            "| ID | Module | Scope | Dependencies | Status | Evidence |\\n"
-            "|---|---|---|---|---|---|\\n"
+            "| Metric | Count | Basis |\n|---|---:|---|\n"
+            "| Total target modules | 24 | baseline |\n"
+            f"| Built | {statuses.count('Built')} | verified |\n"
+            f"| In progress | {statuses.count('In progress')} | active |\n"
+            f"| Remaining | {24 - statuses.count('Built')} | not built |\n"
+            f"| Blocked | {statuses.count('Blocked')} | gated |\n\n"
+            "| ID | Module | Scope | Dependencies | Status | Evidence |\n"
+            "|---|---|---|---|---|---|\n"
         )
         for number, status in enumerate(statuses, 1):
-            register += f"| OQ-{number:02d} | Module | Scope | Dependency | {status} | Evidence |\\n"
+            register += f"| OQ-{number:02d} | Module | Scope | Dependency | {status} | Evidence |\n"
         (root / "ROADMAP.md").write_text(roadmap, encoding="utf-8")
         (docs / "MODULE_REGISTER.md").write_text(register, encoding="utf-8")
 
@@ -466,7 +476,7 @@ class RepositoryValidationTests(unittest.TestCase):
             self.make_status_accounting_docs(root)
             register = root / "docs/MODULE_REGISTER.md"
             with register.open("a", encoding="utf-8") as file:
-                file.write("| OQ-01 | Duplicate | Scope | Dependency | Built | Evidence |\\n")
+                file.write("| OQ-01 | Duplicate | Scope | Dependency | Built | Evidence |\n")
             with self.assertRaisesRegex(ValueError, "exactly one status row"):
                 validator.validate_module_accounting(root)
 
