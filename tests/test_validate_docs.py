@@ -172,7 +172,7 @@ class RepositoryValidationTests(unittest.TestCase):
             root = Path(directory)
             evidence = "Merged commit SHA 0123456789abcdef0123456789abcdef01234567"
             self.make_built_module_evidence_doc(root, evidence)
-            with self.assertRaisesRegex(ValueError, "successful GitHub Actions run URL"):
+            with self.assertRaisesRegex(ValueError, "GitHub Actions run URL for evidence traceability"):
                 validator.validate_built_module_evidence(root)
 
     def make_workstream_status_docs(self, root, workstream_status="Blocked", in_progress_module=None):
