@@ -530,8 +530,8 @@ class RepositoryValidationTests(unittest.TestCase):
             workflow = root / ".github/workflows/repository-docs.yml"
             workflow.write_text(
                 workflow.read_text(encoding="utf-8").replace(
-                    "push:\n",
-                    "push:\n    branches: [develop]\n",
+                    "branches: [main]",
+                    "branches: [develop]",
                 ),
                 encoding="utf-8",
             )
