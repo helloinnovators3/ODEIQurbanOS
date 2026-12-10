@@ -262,14 +262,28 @@ def validate_roadmap_workstream_status(root: Path = ROOT) -> None:
             )
 
 def validate_module_acceptance_criteria(root: Path = ROOT) -> None:
-    """Require one draft acceptance row for every baseline module ID."""
+    """Require complete draft acceptance rows for every baseline module ID."""
     content = (root / "docs/MODULE_ACCEPTANCE_CRITERIA.md").read_text(encoding="utf-8")
-    ids = re.findall(r"(?m)^\|\s*(OQ-\d{2})\s*\|", content)
+    rows = re.findall(
+        r"(?m)^\|\s*(OQ-\d{2})\s*\|([^|\n]*)\|([^|\n]*)\|([^|\n]*)\|",
+        content,
+    )
     expected = [f"OQ-{number:02d}" for number in range(1, 25)]
-    if len(ids) != 24 or sorted(ids) != expected:
+    ids = [module_id for module_id, *_ in rows]
+    if len(rows) != 24 or sorted(ids) != expected:
         raise ValueError(
             "module acceptance criteria must contain exactly one row for each OQ-01 through OQ-24"
         )
+    for module_id, name, dependencies, criteria in rows:
+        for field_name, value in (
+            ("module name", name),
+            ("draft prerequisite dependencies", dependencies),
+            ("draft acceptance criteria", criteria),
+        ):
+            if not value.strip():
+                raise ValueError(
+                    f"module acceptance row {module_id} has an empty {field_name} field"
+                )
 
 
 def validate_demo_data_requirements(root: Path = ROOT) -> None:
