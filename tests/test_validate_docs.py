@@ -413,6 +413,7 @@ class RepositoryValidationTests(unittest.TestCase):
         workflow = root / ".github/workflows/repository-docs.yml"
         workflow.parent.mkdir(parents=True, exist_ok=True)
         workflow.write_text(
+            "on:\n  pull_request:\n  push:\n    branches: [main]\n"
             "permissions:\n  contents: read\n"
             + (f"  {extra_permissions}\n" if extra_permissions else "")
             + "jobs:\n  docs:\n"
