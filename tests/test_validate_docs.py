@@ -483,7 +483,7 @@ class RepositoryValidationTests(unittest.TestCase):
                 readme.read_text(encoding="utf-8").replace("Verified built | 0", "Verified built | 1"),
                 encoding="utf-8",
             )
-            with self.assertRaisesRegex(ValueError, "README.md Verified built"):
+            with self.assertRaisesRegex(ValueError, "module accounting drift for Verified built"):
                 validator.validate_module_accounting(root)
 
     def test_module_status_accounting_rejects_readme_remaining_drift(self):
@@ -495,7 +495,7 @@ class RepositoryValidationTests(unittest.TestCase):
                 readme.read_text(encoding="utf-8").replace("Remaining | 24", "Remaining | 23"),
                 encoding="utf-8",
             )
-            with self.assertRaisesRegex(ValueError, "README.md Remaining"):
+            with self.assertRaisesRegex(ValueError, "module accounting drift for Remaining"):
                 validator.validate_module_accounting(root)
 
     def test_module_status_accounting_rejects_summary_drift(self):
