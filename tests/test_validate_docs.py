@@ -507,6 +507,32 @@ class RepositoryValidationTests(unittest.TestCase):
             )
             validator.validate_workflow_security(root)
 
+    def test_workflow_security_rejects_pull_request_target_trigger(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workflow_security_files(root)
+            workflow = root / ".github/workflows/repository-docs.yml"
+            workflow.write_text(
+                "on:\\n  pull_request_target:\\n"
+                + workflow.read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "pull_request_target"):
+                validator.validate_workflow_security(root)
+
+    def test_workflow_security_rejects_workflow_run_trigger(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workflow_security_files(root)
+            workflow = root / ".github/workflows/repository-docs.yml"
+            workflow.write_text(
+                "on:\\n  workflow_run:\\n"
+                + workflow.read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "workflow_run"):
+                validator.validate_workflow_security(root)
+
     def test_workflow_security_rejects_duplicate_permissions_blocks(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
