@@ -11,7 +11,8 @@
 | Total target modules | 24 | OQ-01 through OQ-24 in supplied blueprint; formal approval remains pending |
 | Built | 0 | No application module implementation verified |
 | In progress | 0 | No module implementation verified in progress |
-| Remaining | 24 | 24 target modules minus 0 built |\n| Blocked | 24 | All 24 module records are blocked pending approved requirements, architecture and ownership |
+| Remaining | 24 | 24 target modules minus 0 built |
+| Blocked | 24 | All 24 module records are blocked pending approved requirements, architecture and ownership |
 
 **Status note:** All 24 modules are target-scope entries, not approved implementation completions. Draft acceptance criteria exist in [MODULE_ACCEPTANCE_CRITERIA.md](MODULE_ACCEPTANCE_CRITERIA.md); the criteria, proposed dependencies, owner assignments and product baseline still require approval. Do not mark a module Built because a screen, route, scaffold or placeholder exists.
 
