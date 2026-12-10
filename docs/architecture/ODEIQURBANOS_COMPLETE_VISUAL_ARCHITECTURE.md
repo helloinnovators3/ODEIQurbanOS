@@ -571,8 +571,8 @@ The target MVP acceptance flow is identity/workspace → market data → strateg
 ## 17. Source-of-truth links
 
 - [Repository README](../../README.md)
-- [Version 1.0 blueprint](../blueprints/ODEI_QUANT_PLATFORM_BLUEPRINT_V1.md)
-- [Version 2.0 mandatory enhancements](../blueprints/ODEI_QUANT_PLATFORM_BLUEPRINT_V2.md)
+- [Version 1.0 blueprint](../blueprints/ODEIQURBANOS_PLATFORM_BLUEPRINT_V1.md)
+- [Version 2.0 mandatory enhancements](../blueprints/ODEIQURBANOS_PLATFORM_BLUEPRINT_V2.md)
 - [Blueprint index and original DOCX provenance](../blueprints/README.md)
 - [Product requirements baseline](../PRODUCT_REQUIREMENTS.md)
 - [24-module register](../MODULE_REGISTER.md)
