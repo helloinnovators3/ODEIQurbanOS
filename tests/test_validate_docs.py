@@ -482,5 +482,51 @@ class RepositoryValidationTests(unittest.TestCase):
 
 
 
+class AcceptanceDependencyTests(unittest.TestCase):
+    def make_acceptance_doc(self, root, dependency_override=None):
+        docs = root / "docs"
+        docs.mkdir(parents=True, exist_ok=True)
+        rows = []
+        for number in range(1, 25):
+            module_id = f"OQ-{number:02d}"
+            dependency = "Approved architecture" if number == 1 else "OQ-01"
+            if dependency_override and module_id == dependency_override[0]:
+                dependency = dependency_override[1]
+            rows.append(f"| {module_id} | Module | {dependency} | Criteria |")
+        (docs / "MODULE_ACCEPTANCE_CRITERIA.md").write_text(
+            "# Acceptance matrix\n\n" + "\n".join(rows) + "\n", encoding="utf-8"
+        )
+
+    def test_acceptance_dependencies_accept_known_module_references(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_acceptance_doc(root)
+            validator.validate_acceptance_dependencies(root)
+
+    def test_acceptance_dependencies_reject_unknown_module_reference(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_acceptance_doc(root, ("OQ-03", "OQ-25"))
+            with self.assertRaisesRegex(ValueError, "unknown module prerequisite.*OQ-25"):
+                validator.validate_acceptance_dependencies(root)
+
+    def test_acceptance_dependencies_reject_self_dependency(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_acceptance_doc(root, ("OQ-03", "OQ-03"))
+            with self.assertRaisesRegex(ValueError, "cannot depend on itself: OQ-03"):
+                validator.validate_acceptance_dependencies(root)
+
+    def test_acceptance_dependencies_reject_missing_module_row(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_acceptance_doc(root)
+            path = root / "docs/MODULE_ACCEPTANCE_CRITERIA.md"
+            path.write_text("\n".join(path.read_text(encoding="utf-8").splitlines()[:-1]), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "exactly one row"):
+                validator.validate_acceptance_dependencies(root)
+
+
+
 if __name__ == "__main__":
     unittest.main()
