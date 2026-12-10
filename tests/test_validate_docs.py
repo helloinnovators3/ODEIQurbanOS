@@ -467,7 +467,7 @@ class RepositoryValidationTests(unittest.TestCase):
                 roadmap.read_text(encoding="utf-8").replace("**Blocked:** 24", "**Blocked:** 23"),
                 encoding="utf-8",
             )
-            with self.assertRaisesRegex(ValueError, "module status drift"):
+            with self.assertRaisesRegex(ValueError, "module accounting drift for Blocked"):
                 validator.validate_module_accounting(root)
 
     def test_module_status_accounting_rejects_duplicate_module_status(self):
