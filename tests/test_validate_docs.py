@@ -158,7 +158,7 @@ class RepositoryValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "README.md").write_text(
-                "See [architecture][arch].\\n\\n[arch]: docs/missing.md",
+                "See [architecture][arch].\n\n[arch]: docs/missing.md",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "broken local link"):
@@ -171,7 +171,7 @@ class RepositoryValidationTests(unittest.TestCase):
             docs.mkdir()
             (docs / "architecture.md").write_text("# Architecture", encoding="utf-8")
             (root / "README.md").write_text(
-                "See [architecture][arch].\\n\\n[arch]: docs/architecture.md",
+                "See [architecture][arch].\n\n[arch]: docs/architecture.md",
                 encoding="utf-8",
             )
             self.assertEqual(validator.validate_markdown_links(root), 1)
