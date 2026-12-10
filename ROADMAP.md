@@ -27,10 +27,10 @@
 | Environment-variable registry, secret management and Vercel sync | Blocked | Inventory, secret-manager/KMS integration, approved Vercel mappings, non-production sync worker, drift detection, recovery and production approval gates remain unimplemented. |
 | Demo-data manager | Blocked | MAC Turn ON, Turn OFF, Hide, Show, Seed, Reset and Remove; scoped authorization, deterministic fixtures, isolation, audit, retention and recovery remain requirements only. |
 | Autonomous test orchestration | Blocked | Seed → test → verify → report → cleanup pipeline and MAD evidence integration remain unimplemented. |
-| Market data, research, strategy, backtesting and paper trading | Not started | Simulation-first MVP scope is specified; no application implementation verified. |
-| Risk, portfolio, ledger and compliance | Not started | Requirements are specified; independent risk controls, financial separation, legal review and acceptance evidence are not implemented. |
+| Market data, research, strategy, backtesting and paper trading | Blocked | No application implementation is verified; product baseline, module acceptance, architecture and ownership approvals remain prerequisites. |
+| Risk, portfolio, ledger and compliance | Blocked | No application implementation is verified; approved requirements, independent control authority, financial boundaries, legal review and acceptance evidence are prerequisites. |
 | Broker/exchange live execution | Blocked / gated | Later capability only. Provider approval, jurisdiction/legal assessment, security review and operational readiness are mandatory; live execution is not enabled. |
-| Marketplace, billing, developer and institutional capabilities | Not started | Target capabilities are documented; no application implementation verified. |
+| Marketplace, billing, developer and institutional capabilities | Blocked | Target capabilities are documented, but product/commercial scope, architecture, integration and control-owner approvals remain prerequisites; no application implementation is verified. |
 | Security, privacy, resilience and regulatory acceptance | Blocked | Product threat model, detailed controls, current jurisdiction-specific legal review, resilience tests and signed acceptance remain outstanding. |
 | Repository branch protection and merged-branch cleanup | Blocked | Tracked in [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8). Repository-admin action remains outstanding; no protections were bypassed and no branches were deleted. |
 | Release and operations | Not started | Deployment, monitoring, recovery, support and operational targets require approval and implementation. |
