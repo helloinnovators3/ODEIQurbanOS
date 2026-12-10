@@ -129,3 +129,10 @@ The browser prototype now includes domain-specific information architecture surf
 - MAC: demo-data lifecycle, environment/secret metadata, privileged access and audit surfaces.
 
 Six workspace perspectives can be selected to navigate to their starting views. This is navigation only, not a role, entitlement, tenant switch or authorization mechanism. Backend authorization remains mandatory. All sample states are synthetic or unavailable-state placeholders, and no UI action mutates platform state.
+
+
+## Complete module drill-down coverage
+
+The prototype now provides a named drill-down surface for every registered module OQ-01 through OQ-24. Each view presents its module-specific domain objects, required control boundaries, unavailable integrations and acceptance evidence expectations. Where multiple module records share a common workspace (for example, Portfolio Management and Portfolio, or Backtesting Engine and Backtesting), the module drill-down reuses the relevant workspace experience while retaining the module-specific heading.
+
+These drill-downs are information architecture and UX review artifacts only. They do not change the module register, establish owners, approve dependencies, provide live data, or satisfy any module acceptance criterion. MAD must continue to derive status from authoritative implementation and test evidence.
