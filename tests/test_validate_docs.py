@@ -514,8 +514,8 @@ class RepositoryValidationTests(unittest.TestCase):
             workflow = root / ".github/workflows/repository-docs.yml"
             workflow.write_text(
                 workflow.read_text(encoding="utf-8").replace(
-                    "on:\\n  pull_request:",
-                    "on:\\n  schedule:\\n    - cron: '0 0 * * 1'\\n  pull_request:",
+                    "on:\n  pull_request:",
+                    "on:\n  schedule:\n    - cron: '0 0 * * 1'\n  pull_request:",
                 ),
                 encoding="utf-8",
             )
@@ -529,8 +529,8 @@ class RepositoryValidationTests(unittest.TestCase):
             workflow = root / ".github/workflows/repository-docs.yml"
             workflow.write_text(
                 workflow.read_text(encoding="utf-8").replace(
-                    "push:\\n",
-                    "push:\\n    branches: [develop]\\n",
+                    "push:\n",
+                    "push:\n    branches: [develop]\n",
                 ),
                 encoding="utf-8",
             )
