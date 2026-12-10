@@ -110,3 +110,22 @@ The prototype uses local CSS variables and system fonts only. These tokens are e
 ## Prototype limitations
 
 The prototype contains no authentication, API, database, WebSocket, market feed, broker, payment, AI model, secret manager, Vercel integration, audit service or server-side authorization. It stores no user data and makes no network requests. All figures and sample states are synthetic presentation fixtures. Do not use it as an operational trading interface.
+
+
+## Expanded workspace prototype (2026-12-10)
+
+The browser prototype now includes domain-specific information architecture surfaces rather than a single generic placeholder for the major workspaces:
+
+- Markets: instrument watchlist, feed provenance and unavailable-state handling.
+- AI Quant: model/version, evidence, uncertainty and independent-authority boundaries.
+- Research Lab: experiment registry, dataset lineage and reproducibility contract.
+- Strategy Studio: draft specification and validation checklist; no strategy code executes.
+- Backtesting: explicit dataset, fee, slippage, liquidity and bias prerequisites; run action disabled.
+- Paper Trading: virtual-account and simulation evidence states; no broker or funds connection.
+- Portfolio: valuation, positions and reconciliation placeholders; no fabricated balances.
+- Risk Centre: independent control registry and fail-closed presentation.
+- Orders & Execution: lifecycle and execution safeguards; live routing disabled.
+- MAD: all 24 modules shown as blocked until evidence-backed status is available.
+- MAC: demo-data lifecycle, environment/secret metadata, privileged access and audit surfaces.
+
+Six workspace perspectives can be selected to navigate to their starting views. This is navigation only, not a role, entitlement, tenant switch or authorization mechanism. Backend authorization remains mandatory. All sample states are synthetic or unavailable-state placeholders, and no UI action mutates platform state.

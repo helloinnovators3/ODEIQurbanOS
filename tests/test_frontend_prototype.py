@@ -62,6 +62,32 @@ class FrontendPrototypeTests(unittest.TestCase):
             self.assertIn(action, self.html)
         self.assertIn('class="btn" disabled title="Not connected to an authorized backend"', self.html)
 
+    def test_workspace_perspectives_are_selectable_without_claiming_authorization(self):
+        for perspective in (
+            "Personal Trader", "Quant Research", "Strategy Developer",
+            "Institutional", "Platform Administration", "Compliance &amp; Risk",
+        ):
+            self.assertIn(perspective, self.html)
+        self.assertIn("navigation only", self.html)
+
+    def test_major_workspaces_have_domain_specific_surfaces(self):
+        for feature in (
+            "Instrument watchlist", "Research assistant", "Experiment registry",
+            "Strategy workspace", "Backtest configuration", "Simulation activity",
+            "Risk control registry", "Order lifecycle", "Evidence catalogue",
+            "Module delivery evidence", "Environment and secret registry",
+        ):
+            self.assertIn(feature, self.html)
+
+    def test_data_and_execution_pages_fail_closed_without_services(self):
+        for phrase in (
+            "No live market feed", "No model connected", "No historical data source",
+            "Live trading disabled", "Fail-closed prototype state", "Live routing disabled",
+            "No portfolio ledger connected",
+        ):
+            self.assertIn(phrase, self.html)
+        self.assertIn("disabled>Run backtest", self.html)
+
 
 if __name__ == "__main__":
     unittest.main()
