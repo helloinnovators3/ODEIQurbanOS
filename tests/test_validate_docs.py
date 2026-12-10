@@ -142,21 +142,21 @@ class RepositoryValidationTests(unittest.TestCase):
         docs = root / "docs"
         docs.mkdir(parents=True, exist_ok=True)
         register = (
-            "| ID | Module | Scope | Dependencies | Status | Evidence |\\n"
-            "|---|---|---|---|---|---|\\n"
+            "| ID | Module | Scope | Dependencies | Status | Evidence |\n"
+            "|---|---|---|---|---|---|\n"
         )
         for number in range(1, 25):
             status = "In progress" if number == in_progress_module else "Blocked"
-            register += f"| OQ-{number:02d} | Module | Scope | Dependencies | {status} | Pending |\\n"
+            register += f"| OQ-{number:02d} | Module | Scope | Dependencies | {status} | Pending |\n"
         (docs / "MODULE_REGISTER.md").write_text(register, encoding="utf-8")
         rows = [
             ("Market data, research, strategy, backtesting and paper trading", workstream_status),
             ("Risk, portfolio, ledger and compliance", "Blocked"),
             ("Marketplace, billing, developer and institutional capabilities", "Blocked"),
         ]
-        roadmap = "| Workstream | Status | Evidence |\\n|---|---|---|\\n"
+        roadmap = "| Workstream | Status | Evidence |\n|---|---|---|\n"
         for name, status in rows:
-            roadmap += f"| {name} | {status} | Pending |\\n"
+            roadmap += f"| {name} | {status} | Pending |\n"
         (root / "ROADMAP.md").write_text(roadmap, encoding="utf-8")
 
     def test_roadmap_workstreams_require_blocked_when_all_modules_are_blocked(self):
