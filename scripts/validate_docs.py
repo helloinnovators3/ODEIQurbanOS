@@ -351,7 +351,7 @@ def validate_workflow_security(root: Path = ROOT) -> None:
     # Pin every remote action, not only checkout: another action can execute
     # arbitrary code with the job's token and runner permissions.
     action_uses = re.findall(
-        r"(?m)^\\s*(?:-\\s*)?uses:\\s*([^\\s#]+)",
+        r"(?m)^\s*(?:-\s*)?uses:\s*([^\s#]+)",
         workflow,
     )
     for action in action_uses:
