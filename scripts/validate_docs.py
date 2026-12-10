@@ -337,7 +337,7 @@ def validate_workflow_security(root: Path = ROOT) -> None:
         match.group(1)
         for block in checkout_blocks
         if (match := re.search(
-            r"(?m)^(?: {6}-\\s+uses:| {8}uses:)\\s*actions/checkout@([^\\s#]+)(?:\\s+#.*)?$",
+            r"(?m)^(?: {6}-\s+uses:| {8}uses:)\s*actions/checkout@([^\s#]+)(?:\s+#.*)?$",
             block,
         ))
     ]
