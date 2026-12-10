@@ -137,6 +137,47 @@ class RepositoryValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "literal escaped newline"):
                 validator.validate_no_escaped_markdown_linebreaks(root)
 
+
+    def make_workstream_status_docs(self, root, workstream_status="Blocked", in_progress_module=None):
+        docs = root / "docs"
+        docs.mkdir(parents=True, exist_ok=True)
+        register = (
+            "| ID | Module | Scope | Dependencies | Status | Evidence |\\n"
+            "|---|---|---|---|---|---|\\n"
+        )
+        for number in range(1, 25):
+            status = "In progress" if number == in_progress_module else "Blocked"
+            register += f"| OQ-{number:02d} | Module | Scope | Dependencies | {status} | Pending |\\n"
+        (docs / "MODULE_REGISTER.md").write_text(register, encoding="utf-8")
+        rows = [
+            ("Market data, research, strategy, backtesting and paper trading", workstream_status),
+            ("Risk, portfolio, ledger and compliance", workstream_status),
+            ("Marketplace, billing, developer and institutional capabilities", workstream_status),
+        ]
+        roadmap = "| Workstream | Status | Evidence |\\n|---|---|---|\\n"
+        for name, status in rows:
+            roadmap += f"| {name} | {status} | Pending |\\n"
+        (root / "ROADMAP.md").write_text(roadmap, encoding="utf-8")
+
+    def test_roadmap_workstreams_require_blocked_when_all_modules_are_blocked(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workstream_status_docs(root)
+            validator.validate_roadmap_workstream_status(root)
+
+    def test_roadmap_workstreams_reject_not_started_when_all_modules_are_blocked(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workstream_status_docs(root, workstream_status="Not started")
+            with self.assertRaisesRegex(ValueError, "all corresponding modules are Blocked"):
+                validator.validate_roadmap_workstream_status(root)
+
+    def test_roadmap_workstream_guard_allows_mixed_module_statuses_for_review(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workstream_status_docs(root, workstream_status="Not started", in_progress_module=5)
+            validator.validate_roadmap_workstream_status(root)
+
     def make_module_acceptance_doc(self, root, content=None):
         docs = root / "docs"
         docs.mkdir(parents=True, exist_ok=True)
