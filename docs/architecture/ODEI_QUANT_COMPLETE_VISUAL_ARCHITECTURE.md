@@ -1,4 +1,4 @@
-# ODEI Quant — Complete Visual Architecture and Project Map
+# ODEIQurbanOS — Complete Visual Architecture and Project Map
 
 **Product owner:** Open Innovations Platforms and Technologies (OIPTECH)  
 **Ecosystem:** ODEI Multi-Ecosystem  
@@ -12,7 +12,7 @@
 
 ## 1. Project at a glance
 
-ODEI Quant is an AI-powered quantitative finance, algorithmic trading, market intelligence and portfolio technology platform. It is not simply a trading bot. It separates market data, research, strategy development, simulation, AI intelligence, independent risk authorization, order management, execution, accounting, compliance and commercial services.
+ODEIQurbanOS is an AI-powered quantitative finance, algorithmic trading, market intelligence and portfolio technology platform. It is not simply a trading bot. It separates market data, research, strategy development, simulation, AI intelligence, independent risk authorization, order management, execution, accounting, compliance and commercial services.
 
 The intended platform serves individual and professional traders, quantitative analysts and researchers, developers, institutional investors, asset managers and funds, financial institutions, brokers and exchanges, universities and enterprise clients.
 
@@ -44,7 +44,7 @@ flowchart TB
       U4["Strategy Developer"]
       U5["Institutional / Enterprise"]
       U6["Compliance and Risk Operators"]
-      UI["ODEI Quant Web / Mobile Experience<br/>Overview · Markets · AI Quant · Research Lab<br/>Strategy Studio · Trading Bots · Backtesting<br/>Portfolio · Risk Centre · Orders & Execution<br/>Marketplace · Developer Hub · Institutional<br/>Reports · Settings"]
+      UI["ODEIQurbanOS Web / Mobile Experience<br/>Overview · Markets · AI Quant · Research Lab<br/>Strategy Studio · Trading Bots · Backtesting<br/>Portfolio · Risk Centre · Orders & Execution<br/>Marketplace · Developer Hub · Institutional<br/>Reports · Settings"]
       U1 --> UI
       U2 --> UI
       U3 --> UI
@@ -357,7 +357,7 @@ flowchart TD
 - Quant Ledger provides double-entry trading accounting, positions, fees and reconciliation.
 - Treasury & Settlement covers cash tracking, settlement and approved funding workflows.
 - Customer payment funds, customer trading assets, broker-held assets and OIPTECH corporate funds must remain distinct.
-- ODEI Quant must not duplicate ODELPay HUB's payment or wallet ledger.
+- ODEIQurbanOS must not duplicate ODELPay HUB's payment or wallet ledger.
 - A successful payment is not proof that a broker credited a trading account.
 - Live execution is a later gated capability; it is not enabled by default.
 
@@ -367,11 +367,11 @@ flowchart TD
 |---|---|
 | OIPTECH | Product ownership, strategy and organisational oversight |
 | ODEI Multi-Ecosystem | Shared identity, governance, infrastructure and interoperability |
-| ODEI Quant | Market intelligence, research, strategies, orders, portfolios and trading records |
+| ODEIQurbanOS | Market intelligence, research, strategies, orders, portfolios and trading records |
 | ODEI ID | Identity, authentication and access management |
 | ODEI CentCom | Cross-ecosystem governance and coordination |
 | ODELPay HUB | Authorised payment, wallet, payment execution and settlement orchestration |
-| ODEI Quant Ledger | Trading accounting, positions, fees and reconciliation |
+| ODEIQurbanOS Ledger | Trading accounting, positions, fees and reconciliation |
 | Licensed market-data providers | Approved real-time/historical data and licensed content |
 | Brokers and exchanges | Provider-approved connectivity, sandbox and (only after gates) execution |
 | Secret manager / KMS | Secret custody; application/MAC stores references and metadata, not plaintext values |
@@ -571,8 +571,8 @@ The target MVP acceptance flow is identity/workspace → market data → strateg
 ## 17. Source-of-truth links
 
 - [Repository README](../../README.md)
-- [Version 1.0 blueprint](../blueprints/ODEI_QUANT_PLATFORM_BLUEPRINT_V1.md)
-- [Version 2.0 mandatory enhancements](../blueprints/ODEI_QUANT_PLATFORM_BLUEPRINT_V2.md)
+- [Version 1.0 blueprint](../blueprints/ODEIQurbanOS_PLATFORM_BLUEPRINT_V1.md)
+- [Version 2.0 mandatory enhancements](../blueprints/ODEIQurbanOS_PLATFORM_BLUEPRINT_V2.md)
 - [Blueprint index and original DOCX provenance](../blueprints/README.md)
 - [Product requirements baseline](../PRODUCT_REQUIREMENTS.md)
 - [24-module register](../MODULE_REGISTER.md)
@@ -596,4 +596,4 @@ When the approved product scope, module dependencies, architecture, integration 
 6. Record material architecture changes as reviewed ADRs.
 7. Never silently convert a proposed dependency or source-proposed technology into an approved decision.
 
-**Status rule:** This document describes the whole currently documented ODEI Quant target architecture. It does not claim that the target system has been implemented, deployed, legally authorised or approved for live trading.
+**Status rule:** This document describes the whole currently documented ODEIQurbanOS target architecture. It does not claim that the target system has been implemented, deployed, legally authorised or approved for live trading.
