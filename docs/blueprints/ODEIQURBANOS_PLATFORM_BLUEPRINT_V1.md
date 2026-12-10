@@ -142,4 +142,4 @@ The source identifies Product Director, Technical Architect, Backend Engineers, 
 - Never imply guaranteed returns or risk-free automated trading.
 - Do not claim a module or milestone complete without working functionality and acceptance evidence.
 
-Version 2.0 adds mandatory platform-wide requirements and takes precedence for MAC, MAD, environment-variable synchronization and demo-data governance; see [Version 2.0 enhancements](ODEI_QUANT_PLATFORM_BLUEPRINT_V2.md).
+Version 2.0 adds mandatory platform-wide requirements and takes precedence for MAC, MAD, environment-variable synchronization and demo-data governance; see [Version 2.0 enhancements](ODEIQURBANOS_PLATFORM_BLUEPRINT_V2.md).

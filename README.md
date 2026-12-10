@@ -10,8 +10,8 @@ The canonical project and repository identity is **ODEIQurbanOS**. Original supp
 
 - [Complete visual architecture and project map](docs/architecture/ODEIQURBANOS_COMPLETE_VISUAL_ARCHITECTURE.md)
 - [Platform blueprint index](docs/blueprints/README.md)
-- [Complete platform blueprint — Version 1.0](docs/blueprints/ODEI_QUANT_PLATFORM_BLUEPRINT_V1.md)
-- [Mandatory platform-wide enhancements — Version 2.0](docs/blueprints/ODEI_QUANT_PLATFORM_BLUEPRINT_V2.md)
+- [Complete platform blueprint — Version 1.0](docs/blueprints/ODEIQURBANOS_PLATFORM_BLUEPRINT_V1.md)
+- [Mandatory platform-wide enhancements — Version 2.0](docs/blueprints/ODEIQURBANOS_PLATFORM_BLUEPRINT_V2.md)
 - [Product requirements baseline](docs/PRODUCT_REQUIREMENTS.md)
 - [24-module register](docs/MODULE_REGISTER.md)
 - [Execution roadmap](ROADMAP.md)
