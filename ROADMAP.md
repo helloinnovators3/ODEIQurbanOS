@@ -1,6 +1,6 @@
 # ODEIQurbanOS Roadmap
 
-**Last audited:** 2026-12-10 (after PR #64 and main CI run #154)  
+**Last audited:** 2026-12-10 (repository and governance review; see [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8) for the live administration audit)  
 **Product baseline:** Supplied Version 1.0 and Version 2.0 blueprints are now recorded in `docs/blueprints/`.  
 **Current phase:** Product-baseline review and architecture decomposition.  
 **Active repository-administration item:** [Issue #8 — protect `main` and clean up merged work branches](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8).
@@ -17,7 +17,7 @@
 
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
-| Repository bootstrap and documentation CI | Built | Repository governance baseline, documentation validator/tests, CI and Dependabot are present. Latest verified main CI at this audit: [run #154](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/48579586962), commit `78f7407d0a126a82c5410d70d6ab011c56f5c0ae`, completed successfully after PR #64. The documentation job's validator unit-test step and full project-documentation validation step both succeeded. The job log is the evidence source; later runs supersede this snapshot. |
+| Repository bootstrap and documentation CI | Built | Repository governance baseline, documentation validator/tests, CI and Dependabot are present. CI is continuously validated by the [repository documentation workflow](https://github.com/helloinnovators3/ODEIQurbanOS/actions/workflows/repository-docs.yml). Consult its live run history for the latest pull-request and `main` results; a fixed run number or commit SHA is intentionally not duplicated here because it becomes stale after the next merge. The workflow runs the validator unit tests and full project-documentation validation on pull requests and pushes to `main`. |
 | ODEIQurbanOS product blueprint | Built (documentation) | Version 1.0 and Version 2.0 source-based platform documents and index are present under [docs/blueprints](docs/blueprints/README.md). Documentation does not mean product implementation is complete. |
 | Product-owner baseline approval and traceability | Blocked | Source baseline is recovered; formal approval, requirement IDs and module-level acceptance criteria still need review and sign-off. |
 | 24-module registry | Built (inventory documentation) | OQ-01 through OQ-24 are registered in [MODULE_REGISTER.md](docs/MODULE_REGISTER.md). Draft acceptance criteria and proposed dependencies for all 24 modules are in [MODULE_ACCEPTANCE_CRITERIA.md](docs/MODULE_ACCEPTANCE_CRITERIA.md); product-owner, architecture and control-owner approval remains pending. |
