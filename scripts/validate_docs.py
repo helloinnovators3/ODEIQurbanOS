@@ -327,7 +327,7 @@ def validate_acceptance_dependencies(root: Path = ROOT) -> None:
             raise ValueError(f"module cannot depend on itself: {module_id}")
 
     graph = {
-        module_id: set(re.findall(r"\\bOQ-\\d{2}\\b", dependencies))
+        module_id: set(re.findall(r"\bOQ-\d{2}\b", dependencies))
         for module_id, _name, dependencies, _criteria in rows
     }
     visiting: set[str] = set()
