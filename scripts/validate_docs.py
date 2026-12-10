@@ -313,6 +313,8 @@ def validate_workflow_security(root: Path = ROOT) -> None:
     permission_blocks = re.findall(r"(?m)^permissions:", workflow)
     if len(permission_blocks) != 1:
         raise ValueError("documentation workflow must define exactly one permissions block")
+    if re.search(r"(?m)^ {2,}permissions:", workflow):
+        raise ValueError("job-level permissions overrides are not allowed in the documentation workflow")
     permissions = re.search(
         r"(?m)^permissions:\s*\n((?:^  [^ \t\n].*\n?)*)",
         workflow,
@@ -345,6 +347,21 @@ def validate_workflow_security(root: Path = ROOT) -> None:
         or any(not re.fullmatch(r"[0-9a-f]{40}", reference) for reference in checkout_refs)
     ):
         raise ValueError("every actions/checkout use must be pinned to a full commit SHA")
+
+    # Pin every remote action, not only checkout: another action can execute
+    # arbitrary code with the job's token and runner permissions.
+    action_uses = re.findall(
+        r"(?m)^\s*(?:-\s*)?uses:\s*([^\s#]+)",
+        workflow,
+    )
+    for action in action_uses:
+        if action.startswith("./"):
+            continue
+        reference = action.rsplit("@", 1)[-1] if "@" in action else ""
+        if not re.fullmatch(r"[0-9a-f]{40}", reference):
+            raise ValueError(
+                f"every remote GitHub Action must be pinned to a full commit SHA: {action}"
+            )
     for block in checkout_blocks:
         # GitHub only consumes action inputs beneath that step's own `with:`
         # mapping. A similarly indented key under `env:` or another field
