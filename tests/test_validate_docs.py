@@ -527,6 +527,23 @@ class AcceptanceDependencyTests(unittest.TestCase):
                 validator.validate_acceptance_dependencies(root)
 
 
+    def test_acceptance_dependencies_reject_circular_prerequisites(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_acceptance_doc(root)
+            path = root / "docs/MODULE_ACCEPTANCE_CRITERIA.md"
+            content = path.read_text(encoding="utf-8").replace(
+                "| OQ-01 | Module | Approved architecture | Criteria |",
+                "| OQ-01 | Module | OQ-02 | Criteria |",
+            )
+            content = content.replace(
+                "| OQ-02 | Module | OQ-01 | Criteria |",
+                "| OQ-02 | Module | OQ-01 | Criteria |",
+            )
+            path.write_text(content, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "circular module prerequisites"):
+                validator.validate_acceptance_dependencies(root)
+
 
 if __name__ == "__main__":
     unittest.main()
