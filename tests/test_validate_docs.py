@@ -482,10 +482,6 @@ class RepositoryValidationTests(unittest.TestCase):
 
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class AcceptanceDependencyTests(unittest.TestCase):
     def make_acceptance_doc(self, root, dependency_override=None):
         docs = root / "docs"
@@ -529,3 +525,8 @@ class AcceptanceDependencyTests(unittest.TestCase):
             path.write_text("\n".join(path.read_text(encoding="utf-8").splitlines()[:-1]), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "exactly one row"):
                 validator.validate_acceptance_dependencies(root)
+
+
+
+if __name__ == "__main__":
+    unittest.main()
