@@ -88,6 +88,21 @@ class FrontendPrototypeTests(unittest.TestCase):
             self.assertIn(phrase, self.html)
         self.assertIn("disabled>Run backtest", self.html)
 
+    def test_every_registered_module_has_a_named_drilldown_surface(self):
+        for module_name in (
+            "Quant Core", "Identity & Access", "Quant Administration",
+            "Compliance & Governance", "Market Data Engine", "Market Intelligence",
+            "Technical Analysis", "Quant Research Lab", "AI Quant Engine",
+            "Strategy Studio", "Algorithmic Trading Engine", "Arbitrage Engine",
+            "Backtesting Engine", "Paper Trading", "Order Management System",
+            "Exchange & Broker Gateway", "Portfolio Management",
+            "Risk Management Engine", "Quant Ledger", "Treasury & Settlement",
+            "Strategy Marketplace", "Developer Platform", "Subscription & Billing",
+            "Institutional & White Label",
+        ):
+            self.assertIn(module_name, self.html)
+        self.assertIn("Object.assign(screens,{", self.html)
+
 
 if __name__ == "__main__":
     unittest.main()
