@@ -383,7 +383,11 @@ def validate_workflow_security(root: Path = ROOT) -> None:
 
 
 def validate_built_module_evidence(root: Path = ROOT) -> None:
-    """Require immutable source and successful CI evidence before a module is marked Built."""
+    """Require a merged-source commit and CI-run URL for Built-module traceability.
+
+    This structural check does not query GitHub to verify the run conclusion; the
+    referenced run must be reviewed as successful before the module is marked Built.
+    """
     register = (root / "docs/MODULE_REGISTER.md").read_text(encoding="utf-8")
     rows = re.findall(
         r"(?m)^\|\s*(OQ-\d{2})\s*\|[^|\n]*\|[^|\n]*\|[^|\n]*"
@@ -401,7 +405,7 @@ def validate_built_module_evidence(root: Path = ROOT) -> None:
             flags=re.IGNORECASE,
         ):
             raise ValueError(
-                f"Built module lacks a successful GitHub Actions run URL in its evidence: {module_id}"
+                f"Built module lacks a GitHub Actions run URL for evidence traceability: {module_id}"
             )
 
 def validate_acceptance_dependencies(root: Path = ROOT) -> None:
