@@ -316,6 +316,15 @@ def validate_workflow_security(root: Path = ROOT) -> None:
     )
     if not trigger_block:
         raise ValueError("documentation workflow must declare explicit pull_request and main push triggers")
+    forbidden_triggers = re.findall(
+        r"(?m)^  (pull_request_target|workflow_run)\s*:",
+        workflow,
+    )
+    if forbidden_triggers:
+        raise ValueError(
+            "documentation workflow must not use privileged or artifact-triggered events: "
+            + ", ".join(sorted(set(forbidden_triggers)))
+        )
     trigger_names = re.findall(r"(?m)^  ([A-Za-z_][A-Za-z0-9_-]*):", trigger_block.group(1))
     if trigger_names != ["pull_request", "push"]:
         raise ValueError(
@@ -326,15 +335,6 @@ def validate_workflow_security(root: Path = ROOT) -> None:
         trigger_block.group(1),
     ):
         raise ValueError("documentation workflow push trigger must be limited to main")
-    forbidden_triggers = re.findall(
-        r"(?m)^  (pull_request_target|workflow_run)\s*:",
-        workflow,
-    )
-    if forbidden_triggers:
-        raise ValueError(
-            "documentation workflow must not use privileged or artifact-triggered events: "
-            + ", ".join(sorted(set(forbidden_triggers)))
-        )
     permission_blocks = re.findall(r"(?m)^permissions:", workflow)
     if len(permission_blocks) != 1:
         raise ValueError("documentation workflow must define exactly one permissions block")
