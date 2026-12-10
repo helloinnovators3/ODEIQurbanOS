@@ -310,6 +310,15 @@ def validate_demo_data_requirements(root: Path = ROOT) -> None:
 def validate_workflow_security(root: Path = ROOT) -> None:
     """Keep the documentation workflow least-privileged and its action immutable."""
     workflow = (root / ".github/workflows/repository-docs.yml").read_text(encoding="utf-8")
+    forbidden_triggers = re.findall(
+        r"(?m)^  (pull_request_target|workflow_run)\s*:",
+        workflow,
+    )
+    if forbidden_triggers:
+        raise ValueError(
+            "documentation workflow must not use privileged or artifact-triggered events: "
+            + ", ".join(sorted(set(forbidden_triggers)))
+        )
     permission_blocks = re.findall(r"(?m)^permissions:", workflow)
     if len(permission_blocks) != 1:
         raise ValueError("documentation workflow must define exactly one permissions block")
