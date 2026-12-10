@@ -1,6 +1,6 @@
-# ODEI Quant platform blueprints
+# ODEIQurbanOS platform blueprints
 
-These documents establish the product-specific documentation home for ODEI Quant in this repository. They are based on the two supplied OIPTECH Word blueprints dated 3 December 2026.
+These documents preserve the supplied source blueprints used to define requirements for the ODEIQurbanOS project. They are based on the two supplied OIPTECH Word blueprints dated 3 December 2026.
 
 ## Source documents
 
@@ -11,7 +11,7 @@ Version 2.0 is an enhancement to Version 1.0, not a replacement. All Version 1.0
 
 ## Project identity
 
-The supplied Version 2.0 blueprint names the product **ODEI Quant**, owned by Open Innovations Platforms and Technologies (OIPTECH), within the ODEI Multi-Ecosystem. The GitHub repository currently retains the URL/repository slug `ODEIQurbanOS`; the product documentation and product identity use **ODEI Quant** as required by the blueprint.
+The canonical project and repository identity is **ODEIQurbanOS** (`https://github.com/helloinnovators3/ODEIQurbanOS`), owned by Open Innovations Platforms and Technologies (OIPTECH) within the ODEI Multi-Ecosystem. Original source blueprint titles and filenames are retained verbatim for provenance only; they do not define a different project name. The complete project architecture is maintained in [the ODEIQurbanOS visual architecture](../architecture/ODEIQURBANOS_COMPLETE_VISUAL_ARCHITECTURE.md).
 
 ## Current implementation truth
 

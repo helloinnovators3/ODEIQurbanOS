@@ -1,13 +1,14 @@
-# ODEI Quant
+# ODEIQurbanOS
 
-**ODEI Quant** is an AI-powered quantitative finance, algorithmic trading, market intelligence and portfolio technology platform proposed by Open Innovations Platforms and Technologies (OIPTECH) within the ODEI Multi-Ecosystem.
+**ODEIQurbanOS** is the project and platform documented in this repository, owned by Open Innovations Platforms and Technologies (OIPTECH) within the ODEI Multi-Ecosystem.
 
-This repository's current GitHub slug is `ODEIQurbanOS`; the supplied Version 2.0 product blueprint mandates **ODEI Quant** as the product name throughout product documentation, dashboards and deployment configuration.
+The canonical project and repository identity is **ODEIQurbanOS**. Original supplied blueprint filenames and source titles are retained only as source-document provenance; they do not rename this project.
 
 > **Implementation status:** The product blueprints and 24-module target inventory are now documented. This is a proposed target-state specification, not evidence of completed application functionality. No OQ module is currently verified as built.
 
 ## Start here
 
+- [Complete visual architecture and project map](docs/architecture/ODEIQURBANOS_COMPLETE_VISUAL_ARCHITECTURE.md)
 - [Platform blueprint index](docs/blueprints/README.md)
 - [Complete platform blueprint — Version 1.0](docs/blueprints/ODEI_QUANT_PLATFORM_BLUEPRINT_V1.md)
 - [Mandatory platform-wide enhancements — Version 2.0](docs/blueprints/ODEI_QUANT_PLATFORM_BLUEPRINT_V2.md)
