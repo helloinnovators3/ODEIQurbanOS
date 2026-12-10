@@ -615,6 +615,45 @@ class AcceptanceDependencyTests(unittest.TestCase):
             "# Acceptance matrix\n\n" + "\n".join(rows) + "\n", encoding="utf-8"
         )
 
+    def test_acceptance_matrix_rejects_empty_module_name(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_acceptance_doc(root)
+            path = root / "docs/MODULE_ACCEPTANCE_CRITERIA.md"
+            content = path.read_text(encoding="utf-8").replace(
+                "| OQ-03 | Module | OQ-01 | Criteria |",
+                "| OQ-03 |  | OQ-01 | Criteria |",
+            )
+            path.write_text(content, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "empty module name"):
+                validator.validate_module_acceptance_criteria(root)
+
+    def test_acceptance_matrix_rejects_empty_dependency_field(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_acceptance_doc(root)
+            path = root / "docs/MODULE_ACCEPTANCE_CRITERIA.md"
+            content = path.read_text(encoding="utf-8").replace(
+                "| OQ-03 | Module | OQ-01 | Criteria |",
+                "| OQ-03 | Module |  | Criteria |",
+            )
+            path.write_text(content, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "empty draft prerequisite dependencies"):
+                validator.validate_module_acceptance_criteria(root)
+
+    def test_acceptance_matrix_rejects_empty_acceptance_criteria(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_acceptance_doc(root)
+            path = root / "docs/MODULE_ACCEPTANCE_CRITERIA.md"
+            content = path.read_text(encoding="utf-8").replace(
+                "| OQ-03 | Module | OQ-01 | Criteria |",
+                "| OQ-03 | Module | OQ-01 |  |",
+            )
+            path.write_text(content, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "empty draft acceptance criteria"):
+                validator.validate_module_acceptance_criteria(root)
+
     def test_acceptance_dependencies_accept_known_module_references(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
