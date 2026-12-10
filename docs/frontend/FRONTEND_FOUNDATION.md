@@ -1,0 +1,112 @@
+# ODEIQurbanOS Frontend Foundation
+
+**Status:** UX foundation and browser-only visual prototype; not an application implementation.
+**Canonical product:** ODEIQurbanOS.
+**Source baseline:** `docs/PRODUCT_REQUIREMENTS.md`, Version 1.0 and Version 2.0 blueprints, and the 24-module acceptance matrix.
+**Technology decision:** Deliberately not selected by this artifact. ADR 0001 remains in force until the product requirements and operating constraints are formally reviewed and the application stack is recorded in a separate ADR.
+
+## Purpose
+
+Establish a coherent, testable frontend information architecture for the complete platform before connecting real services. The companion `prototypes/frontend/index.html` is a dependency-free, browser-only visual prototype used to review navigation, hierarchy, responsive behavior, theme tokens and module coverage. It is not a deployable product application.
+
+## Non-negotiable presentation and safety rules
+
+- Clearly distinguish verified data, delayed data, synthetic demo fixtures, estimates and unavailable integrations.
+- Never present sample prices, P&L, portfolio balances, market status, AI output, module health or test results as live facts.
+- No live order submission, broker connection, customer-fund movement, payment, custody or execution capability is present in the prototype.
+- Live execution is represented as gated/disabled until legal, provider, risk, security and operational approvals are recorded.
+- Risk and compliance decisions are authoritative and independent; AI and strategy surfaces must never imply that they can override them.
+- MAC is the privileged configuration control plane. MAD is read-optimised and evidence-derived; it must not fabricate status totals.
+- Secret values must never be shown in UI, logs, clipboard previews or configuration forms. Show references and metadata only.
+- Demo-data lifecycle actions require server-side scoped authorization, confirmation, audit and isolation. A browser-only prototype cannot perform these actions.
+- All 24 OQ module records remain Blocked pending approved scope, architecture, owners and prerequisites. A visual card is not a built module.
+- Responsive layouts, keyboard operation, visible focus, semantic landmarks, contrast, reduced motion and screen-reader labels are first-class requirements.
+
+## Information architecture
+
+### Primary workspaces
+
+1. **Personal Trader:** Overview, Markets, AI Quant, Strategy Studio, Backtesting, Paper Trading, Portfolio, Risk Centre, Orders, Reports and Settings.
+2. **Quant Research:** Markets, Market Intelligence, Technical Analysis, Research Lab, AI Quant, Backtesting and reproducibility reports.
+3. **Strategy Developer:** Strategy Studio, strategy versions, sandbox status, Backtesting, Paper Trading and Developer Hub.
+4. **Institutional:** tenant/workspace overview, mandates, portfolio and risk views, approvals, audit/export and white-label settings.
+5. **Platform Administration:** MAD, MAC, module registry, environment-variable registry, deployment sync, demo-data governance, incidents and audit.
+6. **Compliance & Risk:** compliance cases, jurisdiction policy, risk limits, kill-switch status, approvals and audit evidence.
+
+Workspace visibility is a presentation concern only. Authorization must be enforced by trusted backend services and ODEI ID; hiding a navigation item is not access control.
+
+### Cross-platform modules
+
+| ID | Module | Frontend surfaces |
+|---|---|---|
+| OQ-01 | Quant Core | Workspace selector, module registry, platform health and configuration metadata |
+| OQ-02 | Identity & Access | Sign-in handoff, sessions, MFA state, roles and scoped credentials |
+| OQ-03 | Quant Administration | Users, institutions, accounts, provider metadata, policies and approvals |
+| OQ-04 | Compliance & Governance | Eligibility, jurisdiction, KYC/KYB references, cases and audit |
+| OQ-05 | Market Data Engine | Instruments, feeds, freshness, provenance and historical data |
+| OQ-06 | Market Intelligence | News, economic calendar, event classifications and source metadata |
+| OQ-07 | Technical Analysis | Charts, indicators, signals, formula versions and data quality |
+| OQ-08 | Quant Research Lab | Experiments, datasets, notebooks/jobs, metrics and reproducibility |
+| OQ-09 | AI Quant Engine | Assistant, evidence citations, model/version, evaluations and limitations |
+| OQ-10 | Strategy Studio | Visual/code strategy authoring, validation, version history and sandbox status |
+| OQ-11 | Algorithmic Trading Engine | Signal orchestration and gated execution status; no live activation by default |
+| OQ-12 | Arbitrage Engine | Cross-market opportunities, freshness, fees, latency and uncertainty |
+| OQ-13 | Backtesting Engine | Run configuration, fees/slippage assumptions, metrics and reproducible reports |
+| OQ-14 | Paper Trading | Simulated orders, virtual balances, fills and resettable synthetic scenarios |
+| OQ-15 | Order Management System | Order lifecycle, partial fills, rejects, cancellations and reconciliation |
+| OQ-16 | Exchange & Broker Gateway | Approved provider catalogue, sandbox connectivity and credential references |
+| OQ-17 | Portfolio Management | Positions, allocation, valuation timestamps, exposure and attribution |
+| OQ-18 | Risk Management Engine | Independent limits, pre/post-trade decisions, alerts and emergency stop state |
+| OQ-19 | Quant Ledger | Double-entry postings, fees, reversals and reconciliation evidence |
+| OQ-20 | Treasury & Settlement | Settlement states and approved external payment references |
+| OQ-21 | Strategy Marketplace | Reviewed strategy catalogue, versions, licensing and disclosures |
+| OQ-22 | Developer Platform | API documentation, scopes, keys metadata, webhooks, SDKs and sandbox |
+| OQ-23 | Subscription & Billing | Plans, entitlements, invoices, metering and payment references |
+| OQ-24 | Institutional & White Label | Institutional tenants, mandates, delegated approvals and branding |
+
+### MAC and MAD
+
+**MAD views:** platform overview; authoritative 24-module status table; per-module owner/dependencies/health/test evidence; environment synchronization; demo-data state; incidents; release readiness; audit evidence.
+
+**MAC domains:** platform settings; policy/feature flags; module registry administration; environment-variable catalogue; secret references; reviewed deployment mappings; privileged access; approval workflow; immutable administrative audit.
+
+**MAC demo-data lifecycle:** Turn ON, Turn OFF, Hide, Show, Seed, Reset and Remove. Each action needs scoped permission, explicit environment/tenant/dataset scope, confirmation, audit outcome and recovery semantics. The prototype only communicates these controls; it does not execute them.
+
+## Shared interaction patterns
+
+- Persistent workspace selector and global navigation.
+- Global search with clear scope and keyboard access.
+- Consistent page title, breadcrumb, contextual actions and freshness/source label.
+- Tables with filters, sorting, pagination, empty/loading/error states and export permissions.
+- Charts with timezone, units, source, freshness and uncertainty labels.
+- Confirmation dialogs for destructive or privileged actions; server-side authorization remains authoritative.
+- Explicit disabled, unavailable, stale, pending-approval and gated states.
+- Audit details linked to every privileged change and financial lifecycle event.
+- Mobile navigation prioritises monitoring, alerts, approvals, risk and emergency controls.
+
+## Design system direction
+
+- Professional, information-dense financial workspace; restrained dark and light themes.
+- Neutral surfaces, high-contrast typography, consistent spacing and a small semantic status palette.
+- Color is never the sole carrier of meaning; pair status colors with text and icons.
+- Use tabular numerals for financial and quantitative values.
+- Dense data tables remain usable at narrow widths with deliberate horizontal scrolling or responsive card treatment.
+- Avoid ornamental trading-terminal effects that reduce legibility or imply live data.
+
+The prototype uses local CSS variables and system fonts only. These tokens are exploratory, not a final brand approval.
+
+## Frontend delivery sequence
+
+1. Review this information architecture and approve product baseline / frontend scope.
+2. Record the frontend framework, runtime, package manager, test strategy, API client and deployment constraints in a separate ADR before introducing an application stack.
+3. Build the accessible application shell, routing, workspace boundaries, design tokens and component primitives.
+4. Implement read-only MAD module inventory and evidence views against a typed API contract.
+5. Implement MAC navigation, authorization-aware affordances, audit surfaces and safe environment/secret metadata.
+6. Implement market/research/strategy/backtesting/paper-trading experiences with clearly labelled synthetic fixtures until approved services exist.
+7. Implement risk, OMS, ledger, compliance and external integration screens with fail-closed states and independent control boundaries.
+8. Add accessibility, visual regression, component, integration, security and end-to-end tests.
+9. Only report a module Built after its complete approved acceptance criteria and evidence pass; frontend screens alone do not change the module count.
+
+## Prototype limitations
+
+The prototype contains no authentication, API, database, WebSocket, market feed, broker, payment, AI model, secret manager, Vercel integration, audit service or server-side authorization. It stores no user data and makes no network requests. All figures and sample states are synthetic presentation fixtures. Do not use it as an operational trading interface.
