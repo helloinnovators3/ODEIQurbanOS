@@ -28,6 +28,7 @@ ACCOUNTING_LABELS = {
     "built": ("Built", "Built"),
     "in_progress": ("In progress", "In progress"),
     "remaining": ("Remaining", "Remaining"),
+    "blocked": ("Blocked", "Blocked"),
 }
 
 
@@ -140,7 +141,7 @@ def validate_no_escaped_markdown_linebreaks(root: Path = ROOT) -> None:
 
 
 def validate_module_accounting(root: Path = ROOT) -> None:
-    """Ensure the roadmap and module register publish the same four module totals."""
+    """Derive module status totals and keep roadmap/register summaries synchronized."""
     roadmap = (root / "ROADMAP.md").read_text(encoding="utf-8")
     if "## Module accounting" not in roadmap:
         raise ValueError("module accounting section missing: ROADMAP.md")
@@ -162,6 +163,41 @@ def validate_module_accounting(root: Path = ROOT) -> None:
                 f"module accounting drift for {roadmap_label}: "
                 f"ROADMAP.md says {roadmap_value}, MODULE_REGISTER.md says {register_value}"
             )
+
+    rows = re.findall(
+        r"(?m)^\|\s*(OQ-\d{2})\s*\|[^|\n]*\|[^|\n]*\|[^|\n]*"
+        r"\|\s*(Not started|In progress|Built|Blocked|Deferred)\s*\|",
+        register,
+    )
+    expected_ids = [f"OQ-{number:02d}" for number in range(1, 25)]
+    if len(rows) != 24 or sorted(module_id for module_id, _ in rows) != expected_ids:
+        raise ValueError(
+            "module register must contain exactly one status row for each OQ-01 through OQ-24"
+        )
+
+    statuses = [status for _, status in rows]
+    derived = {
+        "total": 24,
+        "built": statuses.count("Built"),
+        "in_progress": statuses.count("In progress"),
+        "remaining": 24 - statuses.count("Built"),
+        "blocked": statuses.count("Blocked"),
+    }
+    for key, expected_value in derived.items():
+        roadmap_label, register_label = ACCOUNTING_LABELS[key]
+        for document, label in ((roadmap, roadmap_label), (register, register_label)):
+            pattern = (
+                rf"^- \*\*{re.escape(label)}:\*\*\s*(.+)$"
+                if document is roadmap
+                else rf"^\|\s*{re.escape(label)}\s*\|\s*([^|]+)\|"
+            )
+            actual = _accounting_value(document, pattern, label)
+            if actual != str(expected_value):
+                raise ValueError(
+                    f"module status drift for {label}: summary says {actual}, "
+                    f"24 module rows derive {expected_value}"
+                )
+
 
 
 def validate_module_acceptance_criteria(root: Path = ROOT) -> None:
