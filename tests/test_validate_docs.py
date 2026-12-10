@@ -138,6 +138,43 @@ class RepositoryValidationTests(unittest.TestCase):
                 validator.validate_no_escaped_markdown_linebreaks(root)
 
 
+
+    def make_built_module_evidence_doc(self, root, evidence):
+        docs = root / "docs"
+        docs.mkdir(parents=True, exist_ok=True)
+        register = (
+            "| ID | Module | Scope | Dependencies | Status | Evidence |\n"
+            "|---|---|---|---|---|---|\n"
+            f"| OQ-01 | Module | Scope | Dependencies | Built | {evidence} |\n"
+        )
+        (docs / "MODULE_REGISTER.md").write_text(register, encoding="utf-8")
+
+    def test_built_module_evidence_requires_commit_and_ci_run(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            evidence = (
+                "Merged commit SHA 0123456789abcdef0123456789abcdef01234567; "
+                "acceptance CI https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/12345"
+            )
+            self.make_built_module_evidence_doc(root, evidence)
+            validator.validate_built_module_evidence(root)
+
+    def test_built_module_evidence_rejects_missing_commit_sha(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            evidence = "acceptance CI https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/12345"
+            self.make_built_module_evidence_doc(root, evidence)
+            with self.assertRaisesRegex(ValueError, "full merged commit SHA"):
+                validator.validate_built_module_evidence(root)
+
+    def test_built_module_evidence_rejects_missing_ci_run(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            evidence = "Merged commit SHA 0123456789abcdef0123456789abcdef01234567"
+            self.make_built_module_evidence_doc(root, evidence)
+            with self.assertRaisesRegex(ValueError, "successful GitHub Actions run URL"):
+                validator.validate_built_module_evidence(root)
+
     def make_workstream_status_docs(self, root, workstream_status="Blocked", in_progress_module=None):
         docs = root / "docs"
         docs.mkdir(parents=True, exist_ok=True)

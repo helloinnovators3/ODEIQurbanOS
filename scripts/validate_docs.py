@@ -367,6 +367,29 @@ def validate_workflow_security(root: Path = ROOT) -> None:
 
 
 
+
+def validate_built_module_evidence(root: Path = ROOT) -> None:
+    """Require immutable source and successful CI evidence before a module is marked Built."""
+    register = (root / "docs/MODULE_REGISTER.md").read_text(encoding="utf-8")
+    rows = re.findall(
+        r"(?m)^\|\s*(OQ-\d{2})\s*\|[^|\n]*\|[^|\n]*\|[^|\n]*"
+        r"\|\s*Built\s*\|([^|\n]*)\|",
+        register,
+    )
+    for module_id, evidence in rows:
+        if not re.search(r"\b[0-9a-f]{40}\b", evidence, flags=re.IGNORECASE):
+            raise ValueError(
+                f"Built module lacks a full merged commit SHA in its evidence: {module_id}"
+            )
+        if not re.search(
+            r"https://github\.com/[^ )]+/actions/runs/\d+",
+            evidence,
+            flags=re.IGNORECASE,
+        ):
+            raise ValueError(
+                f"Built module lacks a successful GitHub Actions run URL in its evidence: {module_id}"
+            )
+
 def validate_acceptance_dependencies(root: Path = ROOT) -> None:
     """Require every proposed module prerequisite to reference a known, different module."""
     content = (root / "docs/MODULE_ACCEPTANCE_CRITERIA.md").read_text(encoding="utf-8")
@@ -422,12 +445,13 @@ def main() -> int:
         validate_demo_data_requirements()
         validate_module_accounting()
         validate_roadmap_workstream_status()
+        validate_built_module_evidence()
         validate_workflow_security()
     except (OSError, UnicodeError, ValueError) as error:
         fail(str(error))
     print(
         f"PASS: {len(REQUIRED)} required files exist; {links} local Markdown links resolve; "
-        "project identity, Markdown line integrity, synchronized module accounting, roadmap/workstream blocker alignment, 24-module acceptance coverage, MAC demo-data safety, and workflow supply-chain controls are present."
+        "project identity, Markdown line integrity, synchronized module accounting, roadmap/workstream blocker alignment, built-module evidence traceability, 24-module acceptance coverage, MAC demo-data safety, and workflow supply-chain controls are present."
     )
     return 0
 
