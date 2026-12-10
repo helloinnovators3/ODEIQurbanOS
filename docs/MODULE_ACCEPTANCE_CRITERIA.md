@@ -1,7 +1,7 @@
-# ODEI Quant — Draft Module Acceptance Criteria
+# ODEIQurbanOS — Draft Module Acceptance Criteria
 
 **Status:** Engineering decomposition draft; product-owner and architecture approval pending.  
-**Source:** ODEI Quant platform blueprints, Versions 1.0 and 2.0.  
+**Source:** ODEIQurbanOS platform blueprints, Versions 1.0 and 2.0.  
 **Baseline:** 24 modules (OQ-01–OQ-24).  
 **Implementation status:** No module is verified as built or in progress.
 

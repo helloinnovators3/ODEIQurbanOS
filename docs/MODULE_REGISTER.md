@@ -1,6 +1,6 @@
-# ODEI Quant Module Register
+# ODEIQurbanOS Module Register
 
-**Inventory source:** Supplied ODEI Quant Version 1.0/2.0 platform blueprints.  
+**Inventory source:** Supplied ODEIQurbanOS Version 1.0/2.0 platform blueprints.  
 **Register status:** 24 target modules transcribed; draft acceptance criteria and proposed dependencies are recorded separately; product-owner and architecture approval plus owner assignments remain pending.  
 **Last reconciled:** 2026-12-10.
 

@@ -4,8 +4,8 @@ These documents preserve the supplied source blueprints used to define requireme
 
 ## Source documents
 
-1. [ODEI Quant Complete Platform Blueprint — Version 1.0](ODEI_QUANT_PLATFORM_BLUEPRINT_V1.md) — the original product, architecture, module, security, regulatory, commercial and delivery baseline.
-2. [ODEI Quant Complete Platform Blueprint — Version 2.0 enhancements](ODEI_QUANT_PLATFORM_BLUEPRINT_V2.md) — mandatory platform-wide MAC, MAD, environment-variable governance, Vercel synchronization, demo-data and autonomous-testing requirements.
+1. [ODEIQurbanOS Complete Platform Blueprint — Version 1.0](ODEI_QUANT_PLATFORM_BLUEPRINT_V1.md) — the original product, architecture, module, security, regulatory, commercial and delivery baseline.
+2. [ODEIQurbanOS Complete Platform Blueprint — Version 2.0 enhancements](ODEI_QUANT_PLATFORM_BLUEPRINT_V2.md) — mandatory platform-wide MAC, MAD, environment-variable governance, Vercel synchronization, demo-data and autonomous-testing requirements.
 
 Version 2.0 is an enhancement to Version 1.0, not a replacement. All Version 1.0 requirements remain in force unless Version 2.0 explicitly extends them. The source documents describe a proposed target state; they are not evidence that the application or any module has been implemented.
 

@@ -1,6 +1,9 @@
-# ODEI Quant — Version 2.0 mandatory platform-wide enhancements
+# ODEIQurbanOS — Version 2.0 mandatory platform-wide enhancements
 
 **Source:** ODEI_Quant_Complete_Platform_Blueprint_v2.0.docx  
+
+> **Project identity correction (2026-12-10):** The canonical project and platform name is **ODEIQurbanOS**. The original source artifact filename/title is retained only for provenance and does not define a different project identity.
+
 **Owner:** Open Innovations Platforms and Technologies (OIPTECH)  
 **Date in source:** 3 December 2026  
 **Status in source:** Proposed target-state specification; not evidence that implementation is complete.
@@ -13,7 +16,7 @@ The core product baseline remains 24 modules, OQ-01 through OQ-24. MAC and MAD a
 
 ## 2. Master Admin Console (MAC) and Master Admin Dashboard (MAD)
 
-ODEI Quant must include two integrated first-class administration capabilities spanning all six functional divisions and all 24 modules.
+ODEIQurbanOS must include two integrated first-class administration capabilities spanning all six functional divisions and all 24 modules.
 
 | Capability | Responsibility |
 |---|---|
@@ -38,7 +41,7 @@ MAD must show overall module count, verified-built count, remaining count, compl
 
 ## 3. Environment-variable governance and Vercel synchronization
 
-All ODEI Quant environment variables must be centrally inventoried and managed through MAC. Each variable needs a canonical name, description, owner, classification/sensitivity, required/optional status, environment scope, target mapping, validation rule and rotation/retirement policy.
+All ODEIQurbanOS environment variables must be centrally inventoried and managed through MAC. Each variable needs a canonical name, description, owner, classification/sensitivity, required/optional status, environment scope, target mapping, validation rule and rotation/retirement policy.
 
 MAC is the configuration control plane. Secrets remain in an approved secret manager/KMS and are represented by references; plaintext values must not leak into logs, reports, source control or dashboard views.
 
@@ -81,9 +84,9 @@ A green UI or placeholder is not acceptance. Evidence must demonstrate functioni
 
 ## 7. Version 2.0 non-negotiable requirements
 
-1. The product name is **ODEI Quant** throughout product documentation, dashboards and deployment configuration.
+1. The product name is **ODEIQurbanOS** throughout product documentation, dashboards and deployment configuration.
 2. The ecosystem includes both Master Admin Console (MAC) and Master Admin Dashboard (MAD).
-3. All ODEI Quant environment variables are centrally inventoried and managed through MAC, with secure autonomous synchronization to mapped Vercel environments.
+3. All ODEIQurbanOS environment variables are centrally inventoried and managed through MAC, with secure autonomous synchronization to mapped Vercel environments.
 4. MAC is the configuration control plane; MAD is the operational visibility and module-status dashboard.
 5. MAD displays total modules, verified-built modules, remaining modules, completion percentage and full status for OQ-01 through OQ-24.
 6. MAC controls demo data: Turn ON, Turn OFF, Hide, Show, Seed, Reset and Remove, with scoped permissions and auditability.
