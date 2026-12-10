@@ -220,7 +220,7 @@ class RepositoryValidationTests(unittest.TestCase):
         docs.mkdir(parents=True, exist_ok=True)
         if content is None:
             rows = "".join(
-                f"| OQ-{number:02d} | Module | Draft criteria |\n"
+                f"| OQ-{number:02d} | Module | Draft prerequisites | Draft criteria |\n"
                 for number in range(1, 25)
             )
             content = "# Draft module acceptance criteria\n\n" + rows
@@ -236,7 +236,7 @@ class RepositoryValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             rows = "".join(
-                f"| OQ-{number:02d} | Module | Draft criteria |\n"
+                f"| OQ-{number:02d} | Module | Draft prerequisites | Draft criteria |\n"
                 for number in range(1, 24)
             )
             self.make_module_acceptance_doc(root, rows)
@@ -247,9 +247,9 @@ class RepositoryValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             rows = "".join(
-                f"| OQ-{number:02d} | Module | Draft criteria |\n"
+                f"| OQ-{number:02d} | Module | Draft prerequisites | Draft criteria |\n"
                 for number in range(1, 25)
-            ) + "| OQ-01 | Duplicate | Duplicate row |\n"
+            ) + "| OQ-01 | Duplicate | Duplicate prerequisites | Duplicate criteria |\n"
             self.make_module_acceptance_doc(root, rows)
             with self.assertRaisesRegex(ValueError, "exactly one row"):
                 validator.validate_module_acceptance_criteria(root)
@@ -614,6 +614,45 @@ class AcceptanceDependencyTests(unittest.TestCase):
         (docs / "MODULE_ACCEPTANCE_CRITERIA.md").write_text(
             "# Acceptance matrix\n\n" + "\n".join(rows) + "\n", encoding="utf-8"
         )
+
+    def test_acceptance_matrix_rejects_empty_module_name(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_acceptance_doc(root)
+            path = root / "docs/MODULE_ACCEPTANCE_CRITERIA.md"
+            content = path.read_text(encoding="utf-8").replace(
+                "| OQ-03 | Module | OQ-01 | Criteria |",
+                "| OQ-03 |  | OQ-01 | Criteria |",
+            )
+            path.write_text(content, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "empty module name"):
+                validator.validate_module_acceptance_criteria(root)
+
+    def test_acceptance_matrix_rejects_empty_dependency_field(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_acceptance_doc(root)
+            path = root / "docs/MODULE_ACCEPTANCE_CRITERIA.md"
+            content = path.read_text(encoding="utf-8").replace(
+                "| OQ-03 | Module | OQ-01 | Criteria |",
+                "| OQ-03 | Module |  | Criteria |",
+            )
+            path.write_text(content, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "empty draft prerequisite dependencies"):
+                validator.validate_module_acceptance_criteria(root)
+
+    def test_acceptance_matrix_rejects_empty_acceptance_criteria(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_acceptance_doc(root)
+            path = root / "docs/MODULE_ACCEPTANCE_CRITERIA.md"
+            content = path.read_text(encoding="utf-8").replace(
+                "| OQ-03 | Module | OQ-01 | Criteria |",
+                "| OQ-03 | Module | OQ-01 |  |",
+            )
+            path.write_text(content, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "empty draft acceptance criteria"):
+                validator.validate_module_acceptance_criteria(root)
 
     def test_acceptance_dependencies_accept_known_module_references(self):
         with tempfile.TemporaryDirectory() as directory:
