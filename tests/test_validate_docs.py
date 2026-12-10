@@ -413,6 +413,7 @@ class RepositoryValidationTests(unittest.TestCase):
         workflow = root / ".github/workflows/repository-docs.yml"
         workflow.parent.mkdir(parents=True, exist_ok=True)
         workflow.write_text(
+            "on:\n  pull_request:\n  push:\n    branches: [main]\n"
             "permissions:\n  contents: read\n"
             + (f"  {extra_permissions}\n" if extra_permissions else "")
             + "jobs:\n  docs:\n"
@@ -506,6 +507,36 @@ class RepositoryValidationTests(unittest.TestCase):
                 encoding="utf-8",
             )
             validator.validate_workflow_security(root)
+
+    def test_workflow_security_rejects_unapproved_schedule_trigger(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workflow_security_files(root)
+            workflow = root / ".github/workflows/repository-docs.yml"
+            workflow.write_text(
+                workflow.read_text(encoding="utf-8").replace(
+                    "on:\n  pull_request:",
+                    "on:\n  schedule:\n    - cron: '0 0 * * 1'\n  pull_request:",
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "limited to pull_request and push"):
+                validator.validate_workflow_security(root)
+
+    def test_workflow_security_rejects_push_to_non_main_branch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workflow_security_files(root)
+            workflow = root / ".github/workflows/repository-docs.yml"
+            workflow.write_text(
+                workflow.read_text(encoding="utf-8").replace(
+                    "branches: [main]",
+                    "branches: [develop]",
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "push trigger must be limited to main"):
+                validator.validate_workflow_security(root)
 
     def test_workflow_security_rejects_pull_request_target_trigger(self):
         with tempfile.TemporaryDirectory() as directory:
