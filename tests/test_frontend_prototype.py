@@ -2,6 +2,9 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import shutil
+import subprocess
+import tempfile
 import unittest
 
 
@@ -13,14 +16,26 @@ class DocumentParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.external_scripts = []
+        self.inline_scripts = []
+        self.in_script = False
         self.landmarks = set()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == "script" and attrs.get("src"):
-            self.external_scripts.append(attrs["src"])
+        if tag == "script":
+            self.in_script = True
+            if attrs.get("src"):
+                self.external_scripts.append(attrs["src"])
         if tag in {"main", "nav", "header", "aside"}:
             self.landmarks.add(tag)
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_script = False
+
+    def handle_data(self, data):
+        if self.in_script:
+            self.inline_scripts.append(data)
 
 
 class FrontendPrototypeTests(unittest.TestCase):
@@ -49,6 +64,26 @@ class FrontendPrototypeTests(unittest.TestCase):
     def test_no_external_scripts_or_network_clients_are_added(self):
         self.assertEqual(self.parser.external_scripts, [])
         self.assertNotRegex(self.html, r"\b(fetch|XMLHttpRequest|WebSocket)\s*\(")
+
+    def test_inline_javascript_parses_with_node_when_available(self):
+        node = shutil.which("node")
+        if node is None:
+            self.skipTest("Node.js is not installed in this test environment")
+        self.assertGreaterEqual(len(self.parser.inline_scripts), 2)
+        for index, script in enumerate(self.parser.inline_scripts):
+            with self.subTest(script=index):
+                with tempfile.NamedTemporaryFile(
+                    mode="w", suffix=".js", encoding="utf-8"
+                ) as source:
+                    source.write(script)
+                    source.flush()
+                    result = subprocess.run(
+                        [node, "--check", source.name],
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                    )
+                self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_responsive_accessible_and_reduced_motion_basics_exist(self):
         self.assertIn("@media(max-width:760px)", self.html)
