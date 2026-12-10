@@ -467,6 +467,46 @@ class RepositoryValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "permissions must be limited"):
                 validator.validate_workflow_security(root)
 
+    def test_workflow_security_rejects_job_level_permissions_override(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workflow_security_files(root)
+            workflow = root / ".github/workflows/repository-docs.yml"
+            workflow.write_text(
+                workflow.read_text(encoding="utf-8").replace(
+                    "jobs:\\n  docs:\\n",
+                    "jobs:\\n  docs:\\n    permissions:\\n      contents: write\\n",
+                ),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "job-level permissions overrides"):
+                validator.validate_workflow_security(root)
+
+    def test_workflow_security_rejects_unpinned_non_checkout_action(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workflow_security_files(root)
+            workflow = root / ".github/workflows/repository-docs.yml"
+            workflow.write_text(
+                workflow.read_text(encoding="utf-8")
+                + "      - uses: example/other-action@v1\\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "every remote GitHub Action"):
+                validator.validate_workflow_security(root)
+
+    def test_workflow_security_accepts_pinned_non_checkout_action(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_workflow_security_files(root)
+            workflow = root / ".github/workflows/repository-docs.yml"
+            workflow.write_text(
+                workflow.read_text(encoding="utf-8")
+                + "      - uses: example/other-action@0123456789abcdef0123456789abcdef01234567\\n",
+                encoding="utf-8",
+            )
+            validator.validate_workflow_security(root)
+
     def test_workflow_security_rejects_duplicate_permissions_blocks(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
