@@ -1,6 +1,9 @@
-# ODEI Quant — Complete Platform Blueprint (Version 1.0)
+# ODEIQurbanOS — Complete Platform Blueprint (Version 1.0)
 
 **Source:** ODEI_Quant_Complete_Platform_Blueprint.docx  
+
+> **Project identity correction (2026-12-10):** This repository and the platform documented here are named **ODEIQurbanOS**. The source artifact's historical title is retained only to identify the supplied source file; ODEIQurbanOS is the canonical project and product name.
+
 **Owner:** Open Innovations Platforms and Technologies (OIPTECH)  
 **Ecosystem:** ODEI Multi-Ecosystem  
 **Date in source:** 3 December 2026  
@@ -10,7 +13,7 @@
 
 ## 1. Vision, mission and strategic objectives
 
-ODEI Quant is an AI-powered quantitative finance, algorithmic trading, market intelligence and portfolio technology platform. It is intended for individual and professional traders, quantitative analysts, developers, institutions, financial institutions, brokers, exchanges, universities and enterprise clients.
+ODEIQurbanOS is an AI-powered quantitative finance, algorithmic trading, market intelligence and portfolio technology platform. It is intended for individual and professional traders, quantitative analysts, developers, institutions, financial institutions, brokers, exchanges, universities and enterprise clients.
 
 The platform is more than a trading bot. It separates market data, research, strategy development, simulation, AI intelligence, independent risk authorization, order management, execution, accounting, compliance and commercial services. AI recommendations remain subject to deterministic policy controls, permissions and independent risk validation.
 
@@ -22,13 +25,13 @@ Strategic objectives include proprietary algorithmic technology; multiple asset 
 |---|---|
 | OIPTECH | Product ownership, strategy and organisational oversight |
 | ODEI Multi-Ecosystem | Shared identity, governance, infrastructure and interoperability |
-| ODEI Quant | Market intelligence, research, strategies, orders, portfolios and trading records |
+| ODEIQurbanOS | Market intelligence, research, strategies, orders, portfolios and trading records |
 | ODELPay HUB | Authorised payments, wallet services, payment execution and settlement orchestration |
 | ODEI ID | Identity, authentication and access management |
 | ODEI CentCom | Cross-ecosystem governance and coordination |
-| ODEI Quant Ledger | Trading accounting, positions, fees and reconciliation |
+| ODEIQurbanOS Ledger | Trading accounting, positions, fees and reconciliation |
 
-Payment success must not be treated as proof that a broker credited a trading account. Customer payment funds, trading assets, broker-held assets and corporate funds must remain separate. ODEI Quant must not duplicate ODELPay HUB's payment or wallet ledger.
+Payment success must not be treated as proof that a broker credited a trading account. Customer payment funds, trading assets, broker-held assets and corporate funds must remain separate. ODEIQurbanOS must not duplicate ODELPay HUB's payment or wallet ledger.
 
 ## 3. Target users
 
@@ -139,4 +142,4 @@ The source identifies Product Director, Technical Architect, Backend Engineers, 
 - Never imply guaranteed returns or risk-free automated trading.
 - Do not claim a module or milestone complete without working functionality and acceptance evidence.
 
-Version 2.0 adds mandatory platform-wide requirements and takes precedence for MAC, MAD, environment-variable synchronization and demo-data governance; see [Version 2.0 enhancements](ODEI_QUANT_PLATFORM_BLUEPRINT_V2.md).
+Version 2.0 adds mandatory platform-wide requirements and takes precedence for MAC, MAD, environment-variable synchronization and demo-data governance; see [Version 2.0 enhancements](ODEIQurbanOS_PLATFORM_BLUEPRINT_V2.md).
