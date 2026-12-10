@@ -24,7 +24,7 @@ REQUIRED = [
 ]
 LINK_PATTERN = re.compile(r"!?(?:\[[^\]]*\])\((<[^>]+>|[^)]+)\)")
 REFERENCE_DEFINITION_PATTERN = re.compile(
-    r"(?m)^[ \\t]{0,3}\\[[^\\]]+\\]:[ \\t]*(?:<([^>\\n]+)>|(\\S+))"
+    r"(?m)^[ \t]{0,3}\[[^\]]+\]:[ \t]*(?:<([^>\n]+)>|(\S+))"
 )
 ACCOUNTING_LABELS = {
     "total": ("Total modules", "Total target modules"),
