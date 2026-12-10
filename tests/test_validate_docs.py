@@ -246,8 +246,8 @@ class RepositoryValidationTests(unittest.TestCase):
             f"- **Total modules:** 24\n"
             f"- **Built:** {roadmap_built} verified\n"
             "- **In progress:** 0\n"
-            f"- **Remaining:** {24 - int(roadmap_built)}\n"
-            f"- **Blocked:** {24 - int(roadmap_built)}\n",
+            f"- **Remaining:** {24 - built}\n"
+            f"- **Blocked:** {24 - built}\n",
             encoding="utf-8",
         )
         register = (
