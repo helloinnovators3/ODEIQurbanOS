@@ -28,6 +28,7 @@ ACCOUNTING_LABELS = {
     "built": ("Built", "Built"),
     "in_progress": ("In progress", "In progress"),
     "remaining": ("Remaining", "Remaining"),
+    "blocked": ("Blocked", "Blocked"),
 }
 
 
@@ -149,12 +150,12 @@ def validate_module_accounting(root: Path = ROOT) -> None:
     for _, (roadmap_label, register_label) in ACCOUNTING_LABELS.items():
         roadmap_value = _accounting_value(
             roadmap,
-            rf"^- \*\*{re.escape(roadmap_label)}:\*\*\s*(.+)$",
+            rf"^- \\*\\*{re.escape(roadmap_label)}:\\*\\*\\s*(.+)$",
             f"ROADMAP.md {roadmap_label}",
         )
         register_value = _accounting_value(
             register,
-            rf"^\|\s*{re.escape(register_label)}\s*\|\s*([^|]+)\|",
+            rf"^\\|\\s*{re.escape(register_label)}\\s*\\|\\s*([^|]+)\\|",
             f"docs/MODULE_REGISTER.md {register_label}",
         )
         if roadmap_value != register_value:
@@ -162,6 +163,41 @@ def validate_module_accounting(root: Path = ROOT) -> None:
                 f"module accounting drift for {roadmap_label}: "
                 f"ROADMAP.md says {roadmap_value}, MODULE_REGISTER.md says {register_value}"
             )
+
+    rows = re.findall(
+        r"(?m)^\\|\\s*(OQ-\\d{2})\\s*\\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*"
+        r"\\|\\s*(Not started|In progress|Built|Blocked|Deferred)\\s*\\|",
+        register,
+    )
+    expected_ids = [f"OQ-{number:02d}" for number in range(1, 25)]
+    if len(rows) != 24 or sorted(module_id for module_id, _ in rows) != expected_ids:
+        raise ValueError(
+            "module register must contain exactly one status row for each OQ-01 through OQ-24"
+        )
+
+    statuses = [status for _, status in rows]
+    derived = {
+        "total": 24,
+        "built": statuses.count("Built"),
+        "in_progress": statuses.count("In progress"),
+        "remaining": 24 - statuses.count("Built"),
+        "blocked": statuses.count("Blocked"),
+    }
+    for key, expected_value in derived.items():
+        roadmap_label, register_label = ACCOUNTING_LABELS[key]
+        for document, label in ((roadmap, roadmap_label), (register, register_label)):
+            pattern = (
+                rf"^- \\*\\*{re.escape(label)}:\\*\\*\\s*(.+)$"
+                if document is roadmap
+                else rf"^\\|\\s*{re.escape(label)}\\s*\\|\\s*([^|]+)\\|"
+            )
+            actual = _accounting_value(document, pattern, label)
+            if actual != str(expected_value):
+                raise ValueError(
+                    f"module status drift for {label}: summary says {actual}, "
+                    f"24 module rows derive {expected_value}"
+                )
+
 
 
 def validate_module_acceptance_criteria(root: Path = ROOT) -> None:
