@@ -311,7 +311,7 @@ def validate_workflow_security(root: Path = ROOT) -> None:
     """Keep the documentation workflow least-privileged and its action immutable."""
     workflow = (root / ".github/workflows/repository-docs.yml").read_text(encoding="utf-8")
     trigger_block = re.search(
-        r"(?ms)^on:[ \\t]*\\n((?:(?: {2,}[^\\n]*|)[ \\t]*\\n)*)",
+        r"(?ms)^on:[ \t]*\n((?:(?: {2,}[^\n]*|)[ \t]*\n)*)",
         workflow,
     )
     if not trigger_block:
@@ -322,7 +322,7 @@ def validate_workflow_security(root: Path = ROOT) -> None:
             "documentation workflow triggers must be limited to pull_request and push on main"
         )
     if not re.search(
-        r"(?m)^    branches:[ \\t]*\\[[ \\t]*main[ \\t]*\\][ \\t]*$",
+        r"(?m)^    branches:[ \t]*\[[ \t]*main[ \t]*\][ \t]*$",
         trigger_block.group(1),
     ):
         raise ValueError("documentation workflow push trigger must be limited to main")
