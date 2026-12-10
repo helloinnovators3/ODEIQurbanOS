@@ -133,7 +133,7 @@ class RepositoryValidationTests(unittest.TestCase):
     def test_markdown_validator_rejects_escaped_newline_before_table_row(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "ROADMAP.md").write_text("| first |\\n| second |", encoding="utf-8")
+            (root / "ROADMAP.md").write_text("| first |\n| second |", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "literal escaped newline"):
                 validator.validate_no_escaped_markdown_linebreaks(root)
 
@@ -513,7 +513,7 @@ class RepositoryValidationTests(unittest.TestCase):
             self.make_workflow_security_files(root)
             workflow = root / ".github/workflows/repository-docs.yml"
             workflow.write_text(
-                "on:\\n  pull_request_target:\\n"
+                "on:\n  pull_request_target:\n"
                 + workflow.read_text(encoding="utf-8"),
                 encoding="utf-8",
             )
@@ -526,7 +526,7 @@ class RepositoryValidationTests(unittest.TestCase):
             self.make_workflow_security_files(root)
             workflow = root / ".github/workflows/repository-docs.yml"
             workflow.write_text(
-                "on:\\n  workflow_run:\\n"
+                "on:\n  workflow_run:\n"
                 + workflow.read_text(encoding="utf-8"),
                 encoding="utf-8",
             )
