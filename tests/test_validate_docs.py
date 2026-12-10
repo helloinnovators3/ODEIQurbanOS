@@ -143,9 +143,9 @@ class RepositoryValidationTests(unittest.TestCase):
         docs = root / "docs"
         docs.mkdir(parents=True, exist_ok=True)
         register = (
-            "| ID | Module | Scope | Dependencies | Status | Evidence |\\n"
-            "|---|---|---|---|---|---|\\n"
-            f"| OQ-01 | Module | Scope | Dependencies | Built | {evidence} |\\n"
+            "| ID | Module | Scope | Dependencies | Status | Evidence |\n"
+            "|---|---|---|---|---|---|\n"
+            f"| OQ-01 | Module | Scope | Dependencies | Built | {evidence} |\n"
         )
         (docs / "MODULE_REGISTER.md").write_text(register, encoding="utf-8")
 
