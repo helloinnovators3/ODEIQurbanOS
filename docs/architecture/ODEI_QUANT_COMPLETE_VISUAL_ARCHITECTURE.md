@@ -555,7 +555,7 @@ The target MVP acceptance flow is identity/workspace → market data → strateg
 - Current legal/regulatory analysis for intended services and jurisdictions.
 - Deployment, resilience, availability, recovery, accessibility and operational targets.
 - Repository branch protection and merged-branch cleanup tracked in [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8).
-- Original supplied DOCX binaries have recorded hashes but are not yet committed to the repository; the Markdown transcriptions are committed. See [blueprint source provenance](blueprints/README.md).
+- Original supplied DOCX binaries have recorded hashes but are not yet committed to the repository; the Markdown transcriptions are committed. See [blueprint source provenance](../blueprints/README.md).
 
 ## 16. Required approvals and ordered implementation gates
 
@@ -571,15 +571,15 @@ The target MVP acceptance flow is identity/workspace → market data → strateg
 ## 17. Source-of-truth links
 
 - [Repository README](../../README.md)
-- [Version 1.0 blueprint](blueprints/ODEI_QUANT_PLATFORM_BLUEPRINT_V1.md)
-- [Version 2.0 mandatory enhancements](blueprints/ODEI_QUANT_PLATFORM_BLUEPRINT_V2.md)
-- [Blueprint index and original DOCX provenance](blueprints/README.md)
-- [Product requirements baseline](PRODUCT_REQUIREMENTS.md)
-- [24-module register](MODULE_REGISTER.md)
-- [Draft module acceptance criteria](MODULE_ACCEPTANCE_CRITERIA.md)
-- [MAC-managed demo-data requirements](DEMO_DATA_REQUIREMENTS.md)
-- [Execution roadmap](../ROADMAP.md)
-- [Architecture decision 0001 — requirements before stack selection](decisions/0001-requirements-before-stack.md)
+- [Version 1.0 blueprint](../blueprints/ODEI_QUANT_PLATFORM_BLUEPRINT_V1.md)
+- [Version 2.0 mandatory enhancements](../blueprints/ODEI_QUANT_PLATFORM_BLUEPRINT_V2.md)
+- [Blueprint index and original DOCX provenance](../blueprints/README.md)
+- [Product requirements baseline](../PRODUCT_REQUIREMENTS.md)
+- [24-module register](../MODULE_REGISTER.md)
+- [Draft module acceptance criteria](../MODULE_ACCEPTANCE_CRITERIA.md)
+- [MAC-managed demo-data requirements](../DEMO_DATA_REQUIREMENTS.md)
+- [Execution roadmap](../../ROADMAP.md)
+- [Architecture decision 0001 — requirements before stack selection](../decisions/0001-requirements-before-stack.md)
 - [Repository administration issue — protect main and clean merged branches](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8)
 
 ## 18. Change control and diagram maintenance
