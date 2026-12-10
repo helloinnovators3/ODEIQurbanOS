@@ -71,7 +71,7 @@ def validate_project_identity(root: Path = ROOT) -> None:
 def validate_canonical_project_identity(root: Path = ROOT) -> None:
     """Reject the retired product name in project-facing text, preserving source filenames."""
     extensions = {".md", ".yml", ".yaml", ".toml", ".json", ".txt"}
-    legacy_name = re.compile(r"\\bODEI[\\s_-]+Quant\\b", flags=re.IGNORECASE)
+    legacy_name = re.compile(r"\bODEI[\s_-]+Quant\b", flags=re.IGNORECASE)
     source_filenames = (
         "ODEI_Quant_Complete_Platform_Blueprint.docx",
         "ODEI_Quant_Complete_Platform_Blueprint_v2.0.docx",
