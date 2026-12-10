@@ -242,26 +242,26 @@ class RepositoryValidationTests(unittest.TestCase):
         built = int(register_built)
         blocked = 24 - built
         (root / "ROADMAP.md").write_text(
-            "## Module accounting\\n"
-            f"- **Total modules:** 24\\n"
-            f"- **Built:** {roadmap_built} verified\\n"
-            "- **In progress:** 0\\n"
-            f"- **Remaining:** {24 - int(roadmap_built)}\\n"
-            f"- **Blocked:** {24 - int(roadmap_built)}\\n",
+            "## Module accounting\n"
+            f"- **Total modules:** 24\n"
+            f"- **Built:** {roadmap_built} verified\n"
+            "- **In progress:** 0\n"
+            f"- **Remaining:** {24 - int(roadmap_built)}\n"
+            f"- **Blocked:** {24 - int(roadmap_built)}\n",
             encoding="utf-8",
         )
         register = (
-            "| Total target modules | 24 | baseline |\\n"
-            f"| Built | {register_built} | verified |\\n"
-            "| In progress | 0 | none |\\n"
-            f"| Remaining | {24 - built} | requires approved total |\\n"
-            f"| Blocked | {blocked} | approval gates |\\n\\n"
-            "| ID | Module | Scope | Dependencies | Status | Evidence |\\n"
-            "|---|---|---|---|---|---|\\n"
+            "| Total target modules | 24 | baseline |\n"
+            f"| Built | {register_built} | verified |\n"
+            "| In progress | 0 | none |\n"
+            f"| Remaining | {24 - built} | requires approved total |\n"
+            f"| Blocked | {blocked} | approval gates |\n\n"
+            "| ID | Module | Scope | Dependencies | Status | Evidence |\n"
+            "|---|---|---|---|---|---|\n"
         )
         for number in range(1, 25):
             status = "Built" if number <= built else "Blocked"
-            register += f"| OQ-{number:02d} | Module | Scope | Dependency | {status} | Evidence |\\n"
+            register += f"| OQ-{number:02d} | Module | Scope | Dependency | {status} | Evidence |\n"
         (docs / "MODULE_REGISTER.md").write_text(register, encoding="utf-8")
 
 
