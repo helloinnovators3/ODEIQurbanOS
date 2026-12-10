@@ -220,7 +220,7 @@ class RepositoryValidationTests(unittest.TestCase):
         docs.mkdir(parents=True, exist_ok=True)
         if content is None:
             rows = "".join(
-                f"| OQ-{number:02d} | Module | Draft criteria |\n"
+                f"| OQ-{number:02d} | Module | Draft prerequisites | Draft criteria |\n"
                 for number in range(1, 25)
             )
             content = "# Draft module acceptance criteria\n\n" + rows
@@ -236,7 +236,7 @@ class RepositoryValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             rows = "".join(
-                f"| OQ-{number:02d} | Module | Draft criteria |\n"
+                f"| OQ-{number:02d} | Module | Draft prerequisites | Draft criteria |\n"
                 for number in range(1, 24)
             )
             self.make_module_acceptance_doc(root, rows)
@@ -247,7 +247,7 @@ class RepositoryValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             rows = "".join(
-                f"| OQ-{number:02d} | Module | Draft criteria |\n"
+                f"| OQ-{number:02d} | Module | Draft prerequisites | Draft criteria |\n"
                 for number in range(1, 25)
             ) + "| OQ-01 | Duplicate | Duplicate row |\n"
             self.make_module_acceptance_doc(root, rows)
