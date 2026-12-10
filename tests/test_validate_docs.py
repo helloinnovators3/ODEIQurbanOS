@@ -249,7 +249,7 @@ class RepositoryValidationTests(unittest.TestCase):
             rows = "".join(
                 f"| OQ-{number:02d} | Module | Draft prerequisites | Draft criteria |\n"
                 for number in range(1, 25)
-            ) + "| OQ-01 | Duplicate | Duplicate row |\n"
+            ) + "| OQ-01 | Duplicate | Duplicate prerequisites | Duplicate criteria |\n"
             self.make_module_acceptance_doc(root, rows)
             with self.assertRaisesRegex(ValueError, "exactly one row"):
                 validator.validate_module_acceptance_criteria(root)
