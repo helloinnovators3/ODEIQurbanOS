@@ -2,7 +2,7 @@
 
 **Last audited:** 2026-12-10 (repository and governance review; see [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8) for the live administration audit)  
 **Product baseline:** Supplied Version 1.0 and Version 2.0 blueprints are now recorded in `docs/blueprints/`.  
-**Current phase:** Product-baseline review and architecture decomposition.  
+**Current phase:** Frontend information architecture and UX prototype established; production frontend stack and application implementation remain gated by requirements review and a separate architecture decision.  
 **Active repository-administration item:** [Issue #8 — protect `main` and clean up merged work branches](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8).
 
 ## Status definitions
@@ -23,6 +23,7 @@
 | 24-module registry | Built (inventory documentation) | OQ-01 through OQ-24 are registered in [MODULE_REGISTER.md](docs/MODULE_REGISTER.md). Draft acceptance criteria and proposed dependencies for all 24 modules are in [MODULE_ACCEPTANCE_CRITERIA.md](docs/MODULE_ACCEPTANCE_CRITERIA.md); product-owner, architecture and control-owner approval remains pending. |
 | Draft module acceptance decomposition | Built (draft documentation) | All 24 modules have draft acceptance criteria, proposed prerequisites and shared acceptance rules in [MODULE_ACCEPTANCE_CRITERIA.md](docs/MODULE_ACCEPTANCE_CRITERIA.md); product-owner, architecture and control-owner review, owner assignment and approval remain outstanding. |
 | Architecture and technology decisions | Blocked (approval gate) | [ADR 0001](docs/decisions/0001-requirements-before-stack.md) records the accepted decision not to select an application stack until product requirements and operating constraints are reviewed. Source-proposed MongoDB, specialised market-data storage, ODEI ID, Quant Ledger, versioned APIs and Vercel mappings remain subject to detailed ADRs and approval. |
+| Frontend UX foundation and visual prototype | Built (prototype only) | [Frontend foundation](docs/frontend/FRONTEND_FOUNDATION.md) defines the six workspace perspectives, navigation for all 24 modules, MAC/MAD surfaces, responsive/accessibility requirements and safety boundaries. [Browser prototype](prototypes/frontend/index.html) is self-contained and uses synthetic fixtures only. No application stack, backend or live service is selected or connected; no OQ module status changes. |
 | MAC and MAD | Blocked | Mandatory Version 2.0 capabilities; no application implementation verified. MAC is the configuration control plane; MAD is the evidence-derived operational dashboard. |
 | Environment-variable registry, secret management and Vercel sync | Blocked | Inventory, secret-manager/KMS integration, approved Vercel mappings, non-production sync worker, drift detection, recovery and production approval gates remain unimplemented. |
 | Demo-data manager | Blocked | MAC Turn ON, Turn OFF, Hide, Show, Seed, Reset and Remove; scoped authorization, deterministic fixtures, isolation, audit, retention and recovery remain requirements only. |
