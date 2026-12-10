@@ -36,7 +36,7 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertTrue({"main", "nav", "header", "aside"}.issubset(self.parser.landmarks))
 
     def test_all_24_module_identifiers_are_present_once_in_registry(self):
-        identifiers = re.findall(r'\\["(OQ-\\d{2})","', self.html)
+        identifiers = re.findall(r'\["(OQ-\d{2})","', self.html)
         self.assertEqual(len(identifiers), 24)
         self.assertEqual(set(identifiers), {f"OQ-{number:02d}" for number in range(1, 25)})
 
@@ -48,7 +48,7 @@ class FrontendPrototypeTests(unittest.TestCase):
 
     def test_no_external_scripts_or_network_clients_are_added(self):
         self.assertEqual(self.parser.external_scripts, [])
-        self.assertNotRegex(self.html, r"\\b(fetch|XMLHttpRequest|WebSocket)\\s*\\(")
+        self.assertNotRegex(self.html, r"\b(fetch|XMLHttpRequest|WebSocket)\s*\(")
 
     def test_responsive_accessible_and_reduced_motion_basics_exist(self):
         self.assertIn("@media(max-width:760px)", self.html)
