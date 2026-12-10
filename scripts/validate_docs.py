@@ -141,7 +141,7 @@ def validate_no_escaped_markdown_linebreaks(root: Path = ROOT) -> None:
 
 
 def validate_module_accounting(root: Path = ROOT) -> None:
-    """Ensure the roadmap and module register publish the same four module totals."""
+    """Derive module status totals and keep roadmap/register summaries synchronized."""
     roadmap = (root / "ROADMAP.md").read_text(encoding="utf-8")
     if "## Module accounting" not in roadmap:
         raise ValueError("module accounting section missing: ROADMAP.md")
