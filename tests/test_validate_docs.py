@@ -133,7 +133,7 @@ class RepositoryValidationTests(unittest.TestCase):
     def test_markdown_validator_rejects_escaped_newline_before_table_row(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "ROADMAP.md").write_text("| first |\n| second |", encoding="utf-8")
+            (root / "ROADMAP.md").write_text("| first |\\n| second |", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "literal escaped newline"):
                 validator.validate_no_escaped_markdown_linebreaks(root)
 
