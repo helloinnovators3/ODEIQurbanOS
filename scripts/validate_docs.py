@@ -310,6 +310,22 @@ def validate_demo_data_requirements(root: Path = ROOT) -> None:
 def validate_workflow_security(root: Path = ROOT) -> None:
     """Keep the documentation workflow least-privileged and its action immutable."""
     workflow = (root / ".github/workflows/repository-docs.yml").read_text(encoding="utf-8")
+    trigger_block = re.search(
+        r"(?ms)^on:[ \\t]*\\n((?:(?: {2,}[^\\n]*|)[ \\t]*\\n)*)",
+        workflow,
+    )
+    if not trigger_block:
+        raise ValueError("documentation workflow must declare explicit pull_request and main push triggers")
+    trigger_names = re.findall(r"(?m)^  ([A-Za-z_][A-Za-z0-9_-]*):", trigger_block.group(1))
+    if trigger_names != ["pull_request", "push"]:
+        raise ValueError(
+            "documentation workflow triggers must be limited to pull_request and push on main"
+        )
+    if not re.search(
+        r"(?m)^    branches:[ \\t]*\\[[ \\t]*main[ \\t]*\\][ \\t]*$",
+        trigger_block.group(1),
+    ):
+        raise ValueError("documentation workflow push trigger must be limited to main")
     forbidden_triggers = re.findall(
         r"(?m)^  (pull_request_target|workflow_run)\s*:",
         workflow,
