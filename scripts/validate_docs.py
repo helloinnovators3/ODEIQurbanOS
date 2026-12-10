@@ -326,6 +326,29 @@ def validate_acceptance_dependencies(root: Path = ROOT) -> None:
         if module_id in references:
             raise ValueError(f"module cannot depend on itself: {module_id}")
 
+    graph = {
+        module_id: set(re.findall(r"\\bOQ-\\d{2}\\b", dependencies))
+        for module_id, _name, dependencies, _criteria in rows
+    }
+    visiting: set[str] = set()
+    visited: set[str] = set()
+
+    def visit(module_id: str, trail: list[str]) -> None:
+        if module_id in visiting:
+            cycle_start = trail.index(module_id)
+            cycle = trail[cycle_start:] + [module_id]
+            raise ValueError("circular module prerequisites: " + " -> ".join(cycle))
+        if module_id in visited:
+            return
+        visiting.add(module_id)
+        for dependency in sorted(graph[module_id]):
+            visit(dependency, trail + [module_id])
+        visiting.remove(module_id)
+        visited.add(module_id)
+
+    for module_id in sorted(expected):
+        visit(module_id, [])
+
 
 def main() -> int:
     try:
