@@ -147,6 +147,7 @@ def validate_module_accounting(root: Path = ROOT) -> None:
         raise ValueError("module accounting section missing: ROADMAP.md")
     roadmap = roadmap.split("## Module accounting", 1)[1]
     register = (root / "docs/MODULE_REGISTER.md").read_text(encoding="utf-8")
+    readme = (root / "README.md").read_text(encoding="utf-8")
     for _, (roadmap_label, register_label) in ACCOUNTING_LABELS.items():
         roadmap_value = _accounting_value(
             roadmap,
@@ -183,6 +184,12 @@ def validate_module_accounting(root: Path = ROOT) -> None:
         "remaining": 24 - statuses.count("Built"),
         "blocked": statuses.count("Blocked"),
     }
+    readme_labels = {
+        "total": "Target modules in supplied blueprint",
+        "built": "Verified built",
+        "in_progress": "In progress",
+        "remaining": "Remaining",
+    }
     for key, expected_value in derived.items():
         roadmap_label, register_label = ACCOUNTING_LABELS[key]
         for document, label in ((roadmap, roadmap_label), (register, register_label)):
@@ -195,6 +202,19 @@ def validate_module_accounting(root: Path = ROOT) -> None:
             if actual != str(expected_value):
                 raise ValueError(
                     f"module status drift for {label}: summary says {actual}, "
+                    f"24 module rows derive {expected_value}"
+                )
+
+        if key in readme_labels:
+            label = readme_labels[key]
+            actual = _accounting_value(
+                readme,
+                rf"^\|\s*{re.escape(label)}\s*\|\s*([^|]+)\|",
+                f"README.md {label}",
+            )
+            if actual != str(expected_value):
+                raise ValueError(
+                    f"module accounting drift for {label}: README.md says {actual}, "
                     f"24 module rows derive {expected_value}"
                 )
 
