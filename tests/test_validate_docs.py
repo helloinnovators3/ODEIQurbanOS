@@ -263,6 +263,14 @@ class RepositoryValidationTests(unittest.TestCase):
             status = "Built" if number <= built else "Blocked"
             register += f"| OQ-{number:02d} | Module | Scope | Dependency | {status} | Evidence |\n"
         (docs / "MODULE_REGISTER.md").write_text(register, encoding="utf-8")
+        (root / "README.md").write_text(
+            "| Metric | Count |\n|---|---:|\n"
+            "| Target modules in supplied blueprint | 24 |\n"
+            f"| Verified built | {built} |\n"
+            "| In progress | 0 |\n"
+            f"| Remaining | {24 - built} |\n",
+            encoding="utf-8",
+        )
 
 
     def test_module_accounting_accepts_matching_counts(self):
@@ -451,12 +459,44 @@ class RepositoryValidationTests(unittest.TestCase):
             register += f"| OQ-{number:02d} | Module | Scope | Dependency | {status} | Evidence |\n"
         (root / "ROADMAP.md").write_text(roadmap, encoding="utf-8")
         (docs / "MODULE_REGISTER.md").write_text(register, encoding="utf-8")
+        (root / "README.md").write_text(
+            "| Metric | Count |\n|---|---:|\n"
+            "| Target modules in supplied blueprint | 24 |\n"
+            f"| Verified built | {statuses.count('Built')} |\n"
+            f"| In progress | {statuses.count('In progress')} |\n"
+            f"| Remaining | {24 - statuses.count('Built')} |\n",
+            encoding="utf-8",
+        )
 
     def test_module_status_accounting_accepts_24_blocked_modules(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.make_status_accounting_docs(root)
             validator.validate_module_accounting(root)
+
+    def test_module_status_accounting_rejects_readme_built_drift(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_status_accounting_docs(root)
+            readme = root / "README.md"
+            readme.write_text(
+                readme.read_text(encoding="utf-8").replace("Verified built | 0", "Verified built | 1"),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "README.md Verified built"):
+                validator.validate_module_accounting(root)
+
+    def test_module_status_accounting_rejects_readme_remaining_drift(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.make_status_accounting_docs(root)
+            readme = root / "README.md"
+            readme.write_text(
+                readme.read_text(encoding="utf-8").replace("Remaining | 24", "Remaining | 23"),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "README.md Remaining"):
+                validator.validate_module_accounting(root)
 
     def test_module_status_accounting_rejects_summary_drift(self):
         with tempfile.TemporaryDirectory() as directory:
