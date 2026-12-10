@@ -134,7 +134,7 @@ def validate_no_escaped_markdown_linebreaks(root: Path = ROOT) -> None:
         if ".git" in source.parts:
             continue
         content = source.read_text(encoding="utf-8")
-        if re.search(r"\\\\n(?=\\s*\\|)", content):
+        if "\\n|" in content:
             relative = source.relative_to(root)
             raise ValueError(f"literal escaped newline before Markdown table row in {relative}")
 
