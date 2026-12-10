@@ -310,14 +310,14 @@ def validate_acceptance_dependencies(root: Path = ROOT) -> None:
     """Require every proposed module prerequisite to reference a known, different module."""
     content = (root / "docs/MODULE_ACCEPTANCE_CRITERIA.md").read_text(encoding="utf-8")
     rows = re.findall(
-        r"(?m)^\\|\\s*(OQ-\\d{2})\\s*\\|([^|\\n]*)\\|([^|\\n]*)\\|([^|\\n]*)\\|",
+        r"(?m)^\|\s*(OQ-\d{2})\s*\|([^|\n]*)\|([^|\n]*)\|([^|\n]*)\|",
         content,
     )
     expected = {f"OQ-{number:02d}" for number in range(1, 25)}
     if len(rows) != 24 or {module_id for module_id, *_ in rows} != expected:
         raise ValueError("module prerequisite matrix must contain exactly one row for each OQ-01 through OQ-24")
     for module_id, _name, dependencies, _criteria in rows:
-        references = re.findall(r"\\bOQ-\\d{2}\\b", dependencies)
+        references = re.findall(r"\bOQ-\d{2}\b", dependencies)
         unknown = sorted(set(references) - expected)
         if unknown:
             raise ValueError(
@@ -334,6 +334,7 @@ def main() -> int:
         links = validate_markdown_links()
         validate_no_escaped_markdown_linebreaks()
         validate_module_acceptance_criteria()
+        validate_acceptance_dependencies()
         validate_acceptance_dependencies()
         validate_demo_data_requirements()
         validate_module_accounting()
