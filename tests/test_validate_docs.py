@@ -151,8 +151,8 @@ class RepositoryValidationTests(unittest.TestCase):
         (docs / "MODULE_REGISTER.md").write_text(register, encoding="utf-8")
         rows = [
             ("Market data, research, strategy, backtesting and paper trading", workstream_status),
-            ("Risk, portfolio, ledger and compliance", workstream_status),
-            ("Marketplace, billing, developer and institutional capabilities", workstream_status),
+            ("Risk, portfolio, ledger and compliance", "Blocked"),
+            ("Marketplace, billing, developer and institutional capabilities", "Blocked"),
         ]
         roadmap = "| Workstream | Status | Evidence |\\n|---|---|---|\\n"
         for name, status in rows:
