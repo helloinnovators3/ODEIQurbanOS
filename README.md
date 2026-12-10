@@ -8,6 +8,7 @@
 
 ## Start here
 
+- [Complete visual architecture and project map](docs/architecture/ODEIQurbanOS_COMPLETE_VISUAL_ARCHITECTURE.md)
 - [Platform blueprint index](docs/blueprints/README.md)
 - [Complete platform blueprint — Version 1.0](docs/blueprints/ODEIQurbanOS_PLATFORM_BLUEPRINT_V1.md)
 - [Mandatory platform-wide enhancements — Version 2.0](docs/blueprints/ODEIQurbanOS_PLATFORM_BLUEPRINT_V2.md)
