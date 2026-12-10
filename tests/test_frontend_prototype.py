@@ -85,6 +85,22 @@ class FrontendPrototypeTests(unittest.TestCase):
                     )
                 self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_skip_link_navigation_and_mobile_menu_accessibility(self):
+        self.assertIn('class="skip-link" href="#pageRoot"', self.html)
+        self.assertIn('id="pageRoot" tabindex="-1"', self.html)
+        self.assertIn('aria-controls="sidebar" aria-expanded="false"', self.html)
+        self.assertIn("event.key==='Escape'&&sidebar.classList.contains('open')", self.html)
+        self.assertIn("menuButton.focus()", self.html)
+        self.assertIn("aria-current','page'", self.html)
+
+    def test_global_search_covers_all_modules_from_every_workspace(self):
+        self.assertIn('aria-controls="globalSearchResults"', self.html)
+        self.assertIn('role="listbox"', self.html)
+        self.assertIn("modules.filter(module=>module.join(' ').toLowerCase().includes(query))", self.html)
+        self.assertIn("option.dataset.page=module[1]", self.html)
+        self.assertIn("event.key==='ArrowDown'", self.html)
+        self.assertIn("event.key==='Escape'", self.html)
+
     def test_responsive_accessible_and_reduced_motion_basics_exist(self):
         self.assertIn("@media(max-width:760px)", self.html)
         self.assertIn(":focus-visible", self.html)
