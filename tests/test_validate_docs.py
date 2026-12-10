@@ -498,7 +498,7 @@ class AcceptanceDependencyTests(unittest.TestCase):
                 dependency = dependency_override[1]
             rows.append(f"| {module_id} | Module | {dependency} | Criteria |")
         (docs / "MODULE_ACCEPTANCE_CRITERIA.md").write_text(
-            "# Acceptance matrix\\n\\n" + "\\n".join(rows) + "\\n", encoding="utf-8"
+            "# Acceptance matrix\n\n" + "\n".join(rows) + "\n", encoding="utf-8"
         )
 
     def test_acceptance_dependencies_accept_known_module_references(self):
@@ -526,6 +526,6 @@ class AcceptanceDependencyTests(unittest.TestCase):
             root = Path(directory)
             self.make_acceptance_doc(root)
             path = root / "docs/MODULE_ACCEPTANCE_CRITERIA.md"
-            path.write_text("\\n".join(path.read_text(encoding="utf-8").splitlines()[:-1]), encoding="utf-8")
+            path.write_text("\n".join(path.read_text(encoding="utf-8").splitlines()[:-1]), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "exactly one row"):
                 validator.validate_acceptance_dependencies(root)
