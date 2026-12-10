@@ -23,7 +23,7 @@ A module is **Built** only when its approved scope is implemented, merged to `ma
 
 | ID | Module | Draft prerequisite dependencies | Draft acceptance criteria |
 |---|---|---|---|
-| OQ-01 | Quant Core | Approved architecture; OQ-02 identity boundary | Tenant/workspace lifecycle is isolated; module registry enforces unique IDs and declared states; configuration is environment-scoped and versioned; events are traceable and idempotent; health and audit data are queryable; failure recovery and tenant-boundary tests pass. |
+| OQ-01 | Quant Core | Approved architecture | Tenant/workspace lifecycle is isolated; module registry enforces unique IDs and declared states; configuration is environment-scoped and versioned; events are traceable and idempotent; health and audit data are queryable; failure recovery and tenant-boundary tests pass. |
 | OQ-02 | Identity & Access | ODEI ID integration contract; OQ-01 tenant model | Authentication delegates to the approved ODEI ID boundary; MFA/session lifecycle is enforced; RBAC and ABAC decisions are server-side; privileged actions and API credentials are scoped, revocable and audited; cross-tenant authorization tests pass. |
 | OQ-03 | Quant Administration | OQ-01, OQ-02 | Authorized administrators can manage users, accounts, provider metadata, policies and approvals; every privileged mutation records actor, scope, timestamp and outcome; separation of duties and unauthorized-action tests pass. |
 | OQ-04 | Compliance & Governance | OQ-01, OQ-02; approved jurisdiction rules | Customer eligibility and KYC/KYB references are evaluated against approved policies; AML and jurisdiction restrictions produce explainable allow/deny/escalate outcomes; policy versions and evidence are retained; restricted users cannot bypass controls; legal rules are reviewed by qualified authorities. |
@@ -64,7 +64,7 @@ MAC and MAD are mandatory platform-wide capabilities, not additional OQ module I
 4. Controlled order and portfolio simulation: OQ-15, OQ-17, OQ-18, OQ-19, OQ-11, OQ-12.
 5. External and commercial integrations: OQ-16, OQ-20, OQ-21, OQ-22, OQ-23, OQ-24 after separate approvals.
 
-This is a proposed sequence, not a final dependency graph. Architecture review must resolve circular prerequisites and confirm sequencing before implementation.
+The proposed prerequisite graph is checked for unknown references, self-dependencies and cycles. The OQ-01/OQ-02 circular prerequisite was removed from this draft by treating Quant Core's tenant/workspace foundation as a prerequisite to Identity & Access. The complete graph and sequence still require architecture approval before implementation.
 
 ## Approval checklist
 
