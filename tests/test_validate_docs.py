@@ -118,6 +118,26 @@ class RepositoryValidationTests(unittest.TestCase):
             validator.validate_canonical_project_identity(root)
 
 
+    def test_canonical_identity_scans_all_supported_project_text_formats(self):
+        for extension in (".md", ".yml", ".yaml", ".toml", ".json", ".txt"):
+            with self.subTest(extension=extension), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                docs = root / "docs"
+                docs.mkdir()
+                (docs / ("config" + extension)).write_text(
+                    "project label: ODEI-Quant", encoding="utf-8"
+                )
+                with self.assertRaisesRegex(ValueError, "non-canonical project identity"):
+                    validator.validate_canonical_project_identity(root)
+
+    def test_canonical_identity_matching_is_case_insensitive_and_accepts_separators(self):
+        for legacy_name in ("odei quant", "ODEI_Quant", "Odei-Quant"):
+            with self.subTest(legacy_name=legacy_name), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / "guide.md").write_text(legacy_name, encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "non-canonical project identity"):
+                    validator.validate_canonical_project_identity(root)
+
     def test_markdown_links_count_existing_local_targets(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
