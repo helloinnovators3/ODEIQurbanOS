@@ -150,12 +150,12 @@ def validate_module_accounting(root: Path = ROOT) -> None:
     for _, (roadmap_label, register_label) in ACCOUNTING_LABELS.items():
         roadmap_value = _accounting_value(
             roadmap,
-            rf"^- \\*\\*{re.escape(roadmap_label)}:\\*\\*\\s*(.+)$",
+            rf"^- \*\*{re.escape(roadmap_label)}:\*\*\s*(.+)$",
             f"ROADMAP.md {roadmap_label}",
         )
         register_value = _accounting_value(
             register,
-            rf"^\\|\\s*{re.escape(register_label)}\\s*\\|\\s*([^|]+)\\|",
+            rf"^\|\s*{re.escape(register_label)}\s*\|\s*([^|]+)\|",
             f"docs/MODULE_REGISTER.md {register_label}",
         )
         if roadmap_value != register_value:
@@ -165,8 +165,8 @@ def validate_module_accounting(root: Path = ROOT) -> None:
             )
 
     rows = re.findall(
-        r"(?m)^\\|\\s*(OQ-\\d{2})\\s*\\|[^|\\n]*\\|[^|\\n]*\\|[^|\\n]*"
-        r"\\|\\s*(Not started|In progress|Built|Blocked|Deferred)\\s*\\|",
+        r"(?m)^\|\s*(OQ-\d{2})\s*\|[^|\n]*\|[^|\n]*\|[^|\n]*"
+        r"\|\s*(Not started|In progress|Built|Blocked|Deferred)\s*\|",
         register,
     )
     expected_ids = [f"OQ-{number:02d}" for number in range(1, 25)]
@@ -187,9 +187,9 @@ def validate_module_accounting(root: Path = ROOT) -> None:
         roadmap_label, register_label = ACCOUNTING_LABELS[key]
         for document, label in ((roadmap, roadmap_label), (register, register_label)):
             pattern = (
-                rf"^- \\*\\*{re.escape(label)}:\\*\\*\\s*(.+)$"
+                rf"^- \*\*{re.escape(label)}:\*\*\s*(.+)$"
                 if document is roadmap
-                else rf"^\\|\\s*{re.escape(label)}\\s*\\|\\s*([^|]+)\\|"
+                else rf"^\|\s*{re.escape(label)}\s*\|\s*([^|]+)\|"
             )
             actual = _accounting_value(document, pattern, label)
             if actual != str(expected_value):
