@@ -136,3 +136,16 @@ Six workspace perspectives can be selected to navigate to their starting views. 
 The prototype now provides a named drill-down surface for every registered module OQ-01 through OQ-24. Each view presents its module-specific domain objects, required control boundaries, unavailable integrations and acceptance evidence expectations. Where multiple module records share a common workspace (for example, Portfolio Management and Portfolio, or Backtesting Engine and Backtesting), the module drill-down reuses the relevant workspace experience while retaining the module-specific heading.
 
 These drill-downs are information architecture and UX review artifacts only. They do not change the module register, establish owners, approve dependencies, provide live data, or satisfy any module acceptance criterion. MAD must continue to derive status from authoritative implementation and test evidence.
+
+
+## Accessible navigation iteration (2026-12-10)
+
+The browser prototype includes the following implemented navigation behaviors, covered by structural regression tests and the inline-JavaScript syntax check:
+
+- A visible-on-focus skip link moves keyboard users to the main content region.
+- The active navigation item exposes `aria-current="page"`; page headings are programmatically focusable after navigation.
+- The mobile navigation button exposes `aria-controls` and `aria-expanded`, moves focus into the opened navigation, and closes on Escape while restoring focus to the trigger.
+- Global search indexes all 24 registered module IDs, names and descriptions regardless of the current workspace. Search results are keyboard-operable, support arrow-key movement and Escape, and navigate to the selected module surface.
+- Empty search results are communicated without changing module status or implying that any service is connected.
+
+These behaviors improve prototype accessibility and discoverability only. They do not implement authentication, authorization, production routing, backend search or application-module acceptance.
