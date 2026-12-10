@@ -335,7 +335,6 @@ def main() -> int:
         validate_no_escaped_markdown_linebreaks()
         validate_module_acceptance_criteria()
         validate_acceptance_dependencies()
-        validate_acceptance_dependencies()
         validate_demo_data_requirements()
         validate_module_accounting()
         validate_workflow_security()
