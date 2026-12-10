@@ -68,6 +68,30 @@ def validate_project_identity(root: Path = ROOT) -> None:
         raise ValueError("README does not identify this repository's project")
 
 
+def validate_canonical_project_identity(root: Path = ROOT) -> None:
+    """Reject the retired product name in project-facing text, preserving source filenames."""
+    extensions = {".md", ".yml", ".yaml", ".toml", ".json", ".txt"}
+    legacy_name = re.compile(r"\bODEI[\s_-]+Quant\b", flags=re.IGNORECASE)
+    source_filenames = (
+        "ODEI_Quant_Complete_Platform_Blueprint.docx",
+        "ODEI_Quant_Complete_Platform_Blueprint_v2.0.docx",
+    )
+    for source in sorted(root.rglob("*")):
+        if not source.is_file() or source.suffix.lower() not in extensions:
+            continue
+        if ".git" in source.parts:
+            continue
+        content = source.read_text(encoding="utf-8")
+        for filename in source_filenames:
+            content = content.replace(filename, "")
+        if legacy_name.search(content):
+            relative = source.relative_to(root)
+            raise ValueError(
+                f"non-canonical project identity found in {relative}; "
+                "use ODEIQurbanOS (original source filenames are exempt)"
+            )
+
+
 def without_code_examples(content: str) -> str:
     """Remove fenced and inline code so example syntax is not treated as live Markdown."""
     visible = []
@@ -498,6 +522,7 @@ def main() -> int:
     try:
         validate_required_files()
         validate_project_identity()
+        validate_canonical_project_identity()
         links = validate_markdown_links()
         validate_no_escaped_markdown_linebreaks()
         validate_module_acceptance_criteria()
@@ -511,7 +536,7 @@ def main() -> int:
         fail(str(error))
     print(
         f"PASS: {len(REQUIRED)} required files exist; {links} local Markdown links resolve; "
-        "project identity, Markdown line integrity, synchronized module accounting, roadmap/workstream blocker alignment, built-module evidence traceability, 24-module acceptance coverage, MAC demo-data safety, and workflow supply-chain controls are present."
+        "canonical project identity, Markdown line integrity, synchronized module accounting, roadmap/workstream blocker alignment, built-module evidence traceability, 24-module acceptance coverage, MAC demo-data safety, and workflow supply-chain controls are present."
     )
     return 0
 

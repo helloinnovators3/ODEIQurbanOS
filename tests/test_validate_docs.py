@@ -94,6 +94,30 @@ class RepositoryValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "does not identify"):
                 validator.validate_project_identity(root)
 
+    def test_canonical_identity_rejects_legacy_name_in_any_project_document(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "README.md").write_text("# ODEIQurbanOS", encoding="utf-8")
+            (root / "docs").mkdir()
+            (root / "docs" / "guide.md").write_text(
+                "This still refers to ODEI Quant.", encoding="utf-8"
+            )
+            with self.assertRaisesRegex(ValueError, "non-canonical project identity"):
+                validator.validate_canonical_project_identity(root)
+
+    def test_canonical_identity_allows_original_source_filenames(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs = root / "docs"
+            docs.mkdir()
+            (docs / "README.md").write_text(
+                "`ODEI_Quant_Complete_Platform_Blueprint.docx` and "
+                "`ODEI_Quant_Complete_Platform_Blueprint_v2.0.docx`",
+                encoding="utf-8",
+            )
+            validator.validate_canonical_project_identity(root)
+
+
     def test_markdown_links_count_existing_local_targets(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
