@@ -23,6 +23,9 @@ REQUIRED = [
     "tests/test_validate_docs.py",
 ]
 LINK_PATTERN = re.compile(r"!?(?:\[[^\]]*\])\((<[^>]+>|[^)]+)\)")
+REFERENCE_DEFINITION_PATTERN = re.compile(
+    r"(?m)^[ \\t]{0,3}\\[[^\\]]+\\]:[ \\t]*(?:<([^>\\n]+)>|(\\S+))"
+)
 ACCOUNTING_LABELS = {
     "total": ("Total modules", "Total target modules"),
     "built": ("Built", "Built"),
@@ -123,7 +126,12 @@ def validate_markdown_links(root: Path = ROOT) -> int:
         if ".git" in source.parts:
             continue
         content = without_code_examples(source.read_text(encoding="utf-8"))
-        for raw_target in LINK_PATTERN.findall(content):
+        raw_targets = LINK_PATTERN.findall(content)
+        raw_targets.extend(
+            first or second
+            for first, second in REFERENCE_DEFINITION_PATTERN.findall(content)
+        )
+        for raw_target in raw_targets:
             target = local_target(source, raw_target, root)
             if target is None:
                 continue
