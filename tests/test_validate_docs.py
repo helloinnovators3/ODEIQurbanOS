@@ -133,7 +133,7 @@ class RepositoryValidationTests(unittest.TestCase):
     def test_markdown_validator_rejects_escaped_newline_before_table_row(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "ROADMAP.md").write_text("| first |\\n| second |", encoding="utf-8")
+            (root / "ROADMAP.md").write_text("| first |\n| second |", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "literal escaped newline"):
                 validator.validate_no_escaped_markdown_linebreaks(root)
 
@@ -474,8 +474,8 @@ class RepositoryValidationTests(unittest.TestCase):
             workflow = root / ".github/workflows/repository-docs.yml"
             workflow.write_text(
                 workflow.read_text(encoding="utf-8").replace(
-                    "jobs:\\n  docs:\\n",
-                    "jobs:\\n  docs:\\n    permissions:\\n      contents: write\\n",
+                    "jobs:\n  docs:\n",
+                    "jobs:\n  docs:\n    permissions:\n      contents: write\n",
                 ),
                 encoding="utf-8",
             )
@@ -489,7 +489,7 @@ class RepositoryValidationTests(unittest.TestCase):
             workflow = root / ".github/workflows/repository-docs.yml"
             workflow.write_text(
                 workflow.read_text(encoding="utf-8")
-                + "      - uses: example/other-action@v1\\n",
+                + "      - uses: example/other-action@v1\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "every remote GitHub Action"):
@@ -502,7 +502,7 @@ class RepositoryValidationTests(unittest.TestCase):
             workflow = root / ".github/workflows/repository-docs.yml"
             workflow.write_text(
                 workflow.read_text(encoding="utf-8")
-                + "      - uses: example/other-action@0123456789abcdef0123456789abcdef01234567\\n",
+                + "      - uses: example/other-action@0123456789abcdef0123456789abcdef01234567\n",
                 encoding="utf-8",
             )
             validator.validate_workflow_security(root)
