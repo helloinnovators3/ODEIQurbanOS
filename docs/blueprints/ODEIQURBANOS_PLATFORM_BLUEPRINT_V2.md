@@ -100,4 +100,4 @@ Version 2.0 target-state acceptance requires verified MAC and MAD capabilities, 
 
 The blueprint is a strategic and technical planning document. It does not establish regulatory authorisation, guarantee trading outcomes or approve live-money execution. Regulatory and legal requirements must be verified with current official sources and qualified counsel before launch.
 
-See [Version 1.0 platform blueprint](ODEI_QUANT_PLATFORM_BLUEPRINT_V1.md) for all retained original platform requirements.
+See [Version 1.0 platform blueprint](ODEIQURBANOS_PLATFORM_BLUEPRINT_V1.md) for all retained original platform requirements.
