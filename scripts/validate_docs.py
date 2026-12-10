@@ -127,6 +127,18 @@ def _accounting_value(document: str, pattern: str, description: str) -> str:
     return value.group(1).lower()
 
 
+
+def validate_no_escaped_markdown_linebreaks(root: Path = ROOT) -> None:
+    """Reject literal backslash-n sequences that accidentally join Markdown lines."""
+    for source in sorted(root.rglob("*.md")):
+        if ".git" in source.parts:
+            continue
+        content = source.read_text(encoding="utf-8")
+        if re.search(r"\\\\n(?=\\s*\\|)", content):
+            relative = source.relative_to(root)
+            raise ValueError(f"literal escaped newline before Markdown table row in {relative}")
+
+
 def validate_module_accounting(root: Path = ROOT) -> None:
     """Ensure the roadmap and module register publish the same four module totals."""
     roadmap = (root / "ROADMAP.md").read_text(encoding="utf-8")
@@ -262,6 +274,7 @@ def main() -> int:
         validate_required_files()
         validate_project_identity()
         links = validate_markdown_links()
+        validate_no_escaped_markdown_linebreaks()
         validate_module_acceptance_criteria()
         validate_demo_data_requirements()
         validate_module_accounting()
@@ -270,7 +283,7 @@ def main() -> int:
         fail(str(error))
     print(
         f"PASS: {len(REQUIRED)} required files exist; {links} local Markdown links resolve; "
-        "project identity, synchronized module accounting, 24-module acceptance coverage, MAC demo-data safety, and workflow supply-chain controls are present."
+        "project identity, Markdown line integrity, synchronized module accounting, 24-module acceptance coverage, MAC demo-data safety, and workflow supply-chain controls are present."
     )
     return 0
 
