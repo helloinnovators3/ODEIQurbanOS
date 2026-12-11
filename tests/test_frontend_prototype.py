@@ -231,8 +231,8 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn('aria-pressed="false"', self.html)
         self.assertIn('window.matchMedia?.("(prefers-color-scheme: light)")', self.html)
         self.assertIn("function applyTheme(theme)", self.html)
-        self.assertIn("themeButton.setAttribute('aria-pressed',String(selected==='light'))", self.html)
-        self.assertIn("themeButton.setAttribute('aria-label',nextLabel)", self.html)
+        self.assertIn('themeButton.setAttribute("aria-pressed",String(selected==="light"))', self.html)
+        self.assertIn('themeButton.setAttribute("aria-label",nextLabel)', self.html)
         self.assertIn("themeButton.addEventListener('click'", self.html)
 
     def test_responsive_accessible_and_reduced_motion_basics_exist(self):
