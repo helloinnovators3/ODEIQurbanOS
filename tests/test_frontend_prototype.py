@@ -198,6 +198,18 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn("menuButton.focus()", self.html)
         self.assertIn("aria-current','page'", self.html)
 
+    def test_global_search_uses_accessible_combobox_keyboard_semantics(self):
+        self.assertIn('role="combobox"', self.html)
+        self.assertIn('aria-haspopup="listbox"', self.html)
+        self.assertIn('role="listbox"', self.html)
+        self.assertIn("function focusSearchOption(index)", self.html)
+        self.assertIn("aria-selected", self.html)
+        self.assertIn("event.key==='Home'", self.html)
+        self.assertIn("event.key==='End'", self.html)
+        self.assertIn("event.key==='ArrowUp'&&index<=0", self.html)
+        self.assertIn("document.addEventListener('focusin'", self.html)
+        self.assertIn("empty.setAttribute('role','status')", self.html)
+
     def test_global_search_covers_all_modules_from_every_workspace(self):
         self.assertIn('aria-controls="globalSearchResults"', self.html)
         self.assertIn('role="listbox"', self.html)

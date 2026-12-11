@@ -85,3 +85,6 @@ Update this roadmap and module register together whenever status changes. A modu
 
 
 - [x] Harden the mobile navigation drawer with explicit close/backdrop controls, keyboard focus trapping, Escape dismissal, focus restoration and background-scroll locking. Production assistive-technology validation remains outstanding.
+
+
+- [x] Improve prototype global search with combobox/listbox semantics, announced empty results, tracked option focus, Arrow/Home/End keyboard navigation and focus-leave dismissal. Backend search and production accessibility validation remain outstanding.

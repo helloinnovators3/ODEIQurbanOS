@@ -174,3 +174,8 @@ Returning to Overview restores the original overview markup in place rather than
 ## Mobile navigation drawer hardening
 
 The responsive navigation drawer includes a dedicated close control, a dismissible backdrop, Escape-to-close behavior, keyboard focus trapping while open, focus restoration to the menu trigger, and background-scroll locking. Selecting a page or returning to a desktop viewport normalizes the drawer state. These behaviors remain client-side prototype navigation and do not provide authorization or production routing.
+
+
+## Accessible global-search interaction
+
+The global module search exposes combobox/listbox semantics, announces empty-result status, tracks the focused option, supports Arrow Up/Down and Home/End navigation, returns focus to the input at the start of the result list, and closes when keyboard focus leaves the search controls. Search remains local to the static 24-module prototype registry; it is not a backend search service.
