@@ -189,3 +189,8 @@ Initial URL deep links are applied only after the mobile navigation controls and
 ## System theme and accessible theme toggle
 
 The prototype initializes its color scheme from the browser's `prefers-color-scheme` setting and allows an explicit in-session light/dark toggle. The control exposes its selected state with `aria-pressed` and updates its accessible name and tooltip to describe the next available theme. This preference is not persisted and does not affect authentication or account settings.
+
+
+## Route input validation
+
+The prototype maintains an allowlist of known navigation destinations and registered module IDs/names. Both URL-fragment parsing and the public page-navigation function reject unknown values before rendering. This prevents arbitrary route strings from being inserted into dynamically rendered headings and avoids unsupported navigation states. Production routing must additionally enforce authorization on trusted services.
