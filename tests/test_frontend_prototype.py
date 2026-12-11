@@ -226,6 +226,15 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn("event.key==='ArrowDown'", self.html)
         self.assertIn("event.key==='Escape'", self.html)
 
+    def test_theme_respects_system_preference_and_exposes_toggle_state(self):
+        self.assertIn('id="themeBtn"', self.html)
+        self.assertIn('aria-pressed="false"', self.html)
+        self.assertIn('window.matchMedia?.("(prefers-color-scheme: light)")', self.html)
+        self.assertIn("function applyTheme(theme)", self.html)
+        self.assertIn('themeButton.setAttribute("aria-pressed",String(selected==="light"))', self.html)
+        self.assertIn('themeButton.setAttribute("aria-label",nextLabel)', self.html)
+        self.assertIn('themeButton.addEventListener("click"', self.html)
+
     def test_responsive_accessible_and_reduced_motion_basics_exist(self):
         self.assertIn("@media(max-width:760px)", self.html)
         self.assertIn(":focus-visible", self.html)

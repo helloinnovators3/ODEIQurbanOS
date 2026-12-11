@@ -101,3 +101,6 @@ Update this roadmap and module register together whenever status changes. A modu
 
 
 - [x] Fix deep-link startup ordering so valid initial `#page=` routes cannot invoke mobile-drawer cleanup before its controls are initialized; add regression coverage. Browser-driven end-to-end testing remains a separate validation layer.
+
+
+- [x] Respect the browser's system color-scheme preference and expose the light/dark theme toggle state and next action to assistive technology; add regression coverage. Theme selection remains in-session and is not account-persisted.
