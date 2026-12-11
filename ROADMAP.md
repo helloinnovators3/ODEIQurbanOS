@@ -137,3 +137,6 @@ Update this roadmap and module register together whenever status changes. A modu
 
 
 - [x] Correct the frontend HTML test parser's treatment of void elements and add a focused regression test, preventing following page text from being misattributed to empty element IDs during `aria-labelledby` checks. This is structural test hardening, not browser conformance evidence.
+
+
+- [x] Extend canonical project-identity regression coverage to frontend source formats (HTML, CSS, JavaScript, SVG and XML), so legacy naming cannot silently re-enter application-facing assets. Original source filenames remain exempt; project-facing text must use ODEIQurbanOS.
