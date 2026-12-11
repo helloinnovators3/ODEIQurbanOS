@@ -144,3 +144,5 @@ Update this roadmap and module register together whenever status changes. A modu
 - [x] Expand canonical identity validation to TypeScript/TSX/JSX, Vue/Svelte, SQL, shell, PowerShell, INI/CFG/properties and Terraform/HCL source/configuration files, with per-format regression coverage.
 
 - [x] Extend canonical project-identity scanning to Python, Java/Kotlin, Go, Rust, Ruby, PHP, C/C++, C#, Swift, Dart, Scala/Groovy, Elixir/Erlang, Clojure, Lua, Perl, R, Objective-C, Astro and Dockerfile sources/configuration, with regression coverage and self-test fixtures constructed without embedding the retired name literally.
+
+- [x] Include extensionless Dockerfile, Containerfile and Makefile sources in canonical-identity checks, and skip symlinks so repository validation cannot unexpectedly read files outside the checkout; regression tests cover both behaviors.
