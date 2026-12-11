@@ -85,7 +85,17 @@ class RepositoryValidationTests(unittest.TestCase):
             external.write_text("external content", encoding="utf-8")
             (root / "README.md").unlink()
             (root / "README.md").symlink_to(external)
-            with self.assertRaisesRegex(ValueError, "symlinked"):
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                validator.validate_required_files(root)
+
+    def test_required_files_reject_parent_directory_symlink_escape(self):
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
+            root = Path(directory)
+            self.make_required_tree(root)
+            external_docs = Path(outside) / "docs"
+            (root / "docs").rename(external_docs)
+            (root / "docs").symlink_to(external_docs, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "symlink escapes"):
                 validator.validate_required_files(root)
 
     def test_required_files_include_validator_and_test_suite(self):

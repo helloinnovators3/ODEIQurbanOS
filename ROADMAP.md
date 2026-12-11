@@ -148,3 +148,5 @@ Update this roadmap and module register together whenever status changes. A modu
 - [x] Include extensionless Dockerfile, Containerfile and Makefile sources in canonical-identity checks, and skip symlinks so repository validation cannot unexpectedly read files outside the checkout; regression tests cover both behaviors.
 
 - [x] Harden required-document, project-identity and Markdown scanning against symlinked source files; add regression tests to ensure validators never trust external content through required-file or Markdown symlinks.
+
+- [x] Reject required-document paths whose resolved parent-directory chain escapes the repository root through a symlink; add a regression test for a symlinked `docs/` directory.
