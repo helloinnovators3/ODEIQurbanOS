@@ -80,3 +80,5 @@ Update this roadmap and module register together whenever status changes. A modu
 - [x] Add structural regression checks for accessible names on prototype buttons and input controls; production accessibility conformance and assistive-technology validation remain outstanding.
 
 - [x] Add URL-addressable prototype screens and browser Back/Forward restoration; production routing and authorization-aware route guards remain outstanding.
+
+- [x] Restore the Overview screen in place during browser Back/Forward navigation and make dynamically rendered workspace headings focusable.
