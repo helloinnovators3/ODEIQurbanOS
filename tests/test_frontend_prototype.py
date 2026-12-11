@@ -105,6 +105,36 @@ class FrontendPrototypeTests(unittest.TestCase):
             with self.subTest(fragment=target):
                 self.assertIn(target, identifiers)
 
+
+    def test_buttons_and_inputs_have_accessible_names(self):
+        buttons = re.findall(
+            r'<button\\b([^>]*)>([\\s\\S]*?)</button>',
+            self.html,
+            flags=re.IGNORECASE,
+        )
+        self.assertTrue(buttons)
+        for index, (attributes, content) in enumerate(buttons):
+            visible_text = re.sub(r"<[^>]*>", " ", content)
+            visible_text = re.sub(r"\\s+", " ", visible_text).strip()
+            has_accessible_attribute = re.search(
+                r'\\b(aria-label|aria-labelledby|title)\\s*=',
+                attributes,
+                flags=re.IGNORECASE,
+            )
+            with self.subTest(control="button", index=index):
+                self.assertTrue(
+                    visible_text or has_accessible_attribute,
+                    "Every button must expose a non-empty accessible name",
+                )
+
+        inputs = re.findall(r'<input\\b([^>]*)>', self.html, flags=re.IGNORECASE)
+        for index, attributes in enumerate(inputs):
+            with self.subTest(control="input", index=index):
+                self.assertRegex(
+                    attributes,
+                    r'\\b(aria-label|aria-labelledby)\\s*=',
+                )
+
     def test_skip_link_navigation_and_mobile_menu_accessibility(self):
         self.assertIn('class="skip-link" href="#pageRoot"', self.html)
         self.assertIn('id="pageRoot" tabindex="-1"', self.html)
