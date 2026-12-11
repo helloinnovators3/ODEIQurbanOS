@@ -153,6 +153,28 @@ class FrontendPrototypeTests(unittest.TestCase):
                 )
 
 
+
+    def test_accessibility_id_references_and_explicit_names_are_valid(self):
+        identifiers = set(re.findall(r"\\bid=['\\\"]([^'\\\"]+)['\\\"]", self.html))
+        for index, value in enumerate(re.findall(r"\\baria-label=['\\\"]([^'\\\"]*)['\\\"]", self.html)):
+            with self.subTest(attribute="aria-label", index=index):
+                self.assertTrue(value.strip(), "aria-label must not be empty")
+
+        for attribute in ("aria-labelledby", "aria-controls", "aria-describedby"):
+            values = re.findall(
+                rf"\\b{attribute}=['\\\"]([^'\\\"]*)['\\\"]",
+                self.html,
+            )
+            for index, value in enumerate(values):
+                for reference in value.split():
+                    with self.subTest(attribute=attribute, index=index, reference=reference):
+                        self.assertIn(reference, identifiers, f"{attribute} must reference an existing ID")
+
+        label_targets = re.findall(r"\\bfor=['\\\"]([^'\\\"]+)['\\\"]", self.html)
+        for target in label_targets:
+            with self.subTest(label_for=target):
+                self.assertIn(target, identifiers, "Every explicit label target must exist")
+
     def test_skip_link_navigation_and_mobile_menu_accessibility(self):
         self.assertIn('class="skip-link" href="#pageRoot"', self.html)
         self.assertIn('id="pageRoot" tabindex="-1"', self.html)
