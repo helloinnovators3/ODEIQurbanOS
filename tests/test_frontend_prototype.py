@@ -236,11 +236,14 @@ class FrontendPrototypeTests(unittest.TestCase):
     def test_theme_respects_system_preference_and_exposes_toggle_state(self):
         self.assertIn('id="themeBtn"', self.html)
         self.assertIn('aria-pressed="false"', self.html)
-        self.assertIn('window.matchMedia?.("(prefers-color-scheme: light)")', self.html)
+        self.assertIn('const systemTheme=window.matchMedia?.("(prefers-color-scheme: light)")', self.html)
         self.assertIn("function applyTheme(theme)", self.html)
         self.assertIn('themeButton.setAttribute("aria-pressed",String(selected==="light"))', self.html)
         self.assertIn('themeButton.setAttribute("aria-label",nextLabel)', self.html)
         self.assertIn('themeButton.addEventListener("click"', self.html)
+        self.assertIn("systemTheme?.addEventListener('change'", self.html)
+        self.assertIn("if(!themeOverridden)applyTheme(event.matches?", self.html)
+        self.assertIn("themeOverridden=true", self.html)
 
     def test_responsive_accessible_and_reduced_motion_basics_exist(self):
         self.assertIn("@media(max-width:760px)", self.html)
