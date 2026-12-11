@@ -213,16 +213,21 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn("menuButton.focus()", self.html)
         self.assertIn("aria-current','page'", self.html)
 
-    def test_global_search_uses_accessible_combobox_keyboard_semantics(self):
+    def test_global_search_uses_accessible_combobox_active_descendant_pattern(self):
         self.assertIn('role="combobox"', self.html)
         self.assertIn('aria-haspopup="listbox"', self.html)
         self.assertIn('role="listbox"', self.html)
-        self.assertIn("function focusSearchOption(index)", self.html)
-        self.assertIn("aria-selected", self.html)
+        self.assertIn("function setActiveSearchOption(index)", self.html)
+        self.assertIn("aria-activedescendant", self.html)
+        self.assertIn("searchInput.setAttribute('aria-activedescendant',active.id)", self.html)
+        self.assertIn("option.setAttribute('aria-selected','false')", self.html)
         self.assertIn("event.key==='Home'", self.html)
         self.assertIn("event.key==='End'", self.html)
-        self.assertIn("event.key==='ArrowUp'&&index<=0", self.html)
-        self.assertIn("document.addEventListener('focusin'", self.html)
+        self.assertIn("event.key==='ArrowDown'", self.html)
+        self.assertIn("event.key==='ArrowUp'", self.html)
+        self.assertNotIn("function focusSearchOption(index)", self.html)
+        self.assertNotIn("option.setAttribute('role','option');option.type='button'", self.html)
+        self.assertIn("searchResults.addEventListener('click'", self.html)
         self.assertIn("empty.setAttribute('role','status')", self.html)
 
     def test_global_search_covers_all_modules_from_every_workspace(self):
