@@ -226,4 +226,4 @@ The Overview root is a programmatic focus target for skip navigation and history
 
 ## MAC demo-data control fail-closed regression
 
-The seven prototype demo-data lifecycle controls (Turn ON, Turn OFF, Hide, Show, Seed, Reset and Remove) are generated from one explicit action registry. Regression coverage verifies the complete action list and the exact disabled button template, including its unavailable-backend explanation. A generic disabled button elsewhere in the document is not sufficient evidence that these privileged controls remain disabled. No client-side action is wired to change demo-data state.
+The seven prototype demo-data lifecycle controls (Turn ON, Turn OFF, Hide, Show, Seed, Reset and Remove) are generated from the explicit action registries used by both MAC demo-data surfaces. Regression coverage verifies both surfaces independently, including the complete action list and exact disabled button template, including its unavailable-backend explanation. A generic disabled button elsewhere in the document is not sufficient evidence that these privileged controls remain disabled. No client-side action is wired to change demo-data state.
