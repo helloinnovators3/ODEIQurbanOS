@@ -194,3 +194,8 @@ The prototype initializes its color scheme from the browser's `prefers-color-sch
 ## Route input validation
 
 The prototype maintains an allowlist of known navigation destinations and registered module IDs/names. Both URL-fragment parsing and the public page-navigation function reject unknown values before rendering. This prevents arbitrary route strings from being inserted into dynamically rendered headings and avoids unsupported navigation states. Production routing must additionally enforce authorization on trusted services.
+
+
+### Live operating-system theme changes
+
+While the user has not manually selected a theme, the prototype listens for changes to the browser's `prefers-color-scheme` media query and updates the interface accordingly. A manual toggle takes precedence for the remainder of the page session, so later operating-system changes do not override the user's explicit choice. No preference is persisted to storage.

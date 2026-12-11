@@ -107,3 +107,6 @@ Update this roadmap and module register together whenever status changes. A modu
 
 
 - [x] Validate programmatic and URL-based navigation against the registered page/module allowlist; reject unknown route values before rendering and add regression coverage. Production authorization remains a server-side responsibility.
+
+
+- [x] Keep the prototype theme synchronized with live operating-system color-scheme changes until the user explicitly toggles it; manual choice wins for the current page session. Add regression coverage; no preference is stored.
