@@ -122,3 +122,6 @@ Update this roadmap and module register together whenever status changes. A modu
 
 
 - [x] Add a measured WCAG AA contrast regression test for primary action foreground/background tokens in both color themes (minimum 4.5:1).
+
+
+- [x] Preserve a visible focus indicator on the page heading when focus is moved to the content root by skip navigation/history restoration or directly to a destination heading; add regression coverage.

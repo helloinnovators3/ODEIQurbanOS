@@ -207,6 +207,11 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn("document.body.style.overflow=''", self.html)
         self.assertIn("menuButton.focus()", self.html)
 
+    def test_skip_link_and_programmatic_navigation_keep_a_visible_focus_indicator(self):
+        self.assertIn("#pageRoot:focus .page-head h1", self.html)
+        self.assertIn(".page-head h1:focus{outline:3px solid var(--accent)", self.html)
+        self.assertIn("outline-offset:4px", self.html)
+
     def test_skip_link_navigation_and_mobile_menu_accessibility(self):
         self.assertIn('class="skip-link" href="#pageRoot"', self.html)
         self.assertIn('id="pageRoot" tabindex="-1"', self.html)
