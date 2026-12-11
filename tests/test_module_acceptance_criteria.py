@@ -12,7 +12,7 @@ ARCHITECTURE = ROOT / "docs" / "architecture" / "ODEIQURBANOS_COMPLETE_VISUAL_AR
 def module_rows(path):
     rows = {}
     for line in path.read_text(encoding="utf-8").splitlines():
-        if not re.match(r"^\\|\\s*OQ-\\d{2}\\s*\\|", line):
+        if not re.match(r"^\|\s*OQ-\d{2}\s*\|", line):
             continue
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
         if len(cells) >= 4:
