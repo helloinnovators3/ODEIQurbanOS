@@ -232,3 +232,8 @@ The seven prototype demo-data lifecycle controls (Turn ON, Turn OFF, Hide, Show,
 ## Accessible-name fallback integrity
 
 Structural regression tests now reject empty `title` naming/description values and require every `aria-labelledby` reference to resolve to an element containing text. These checks complement the existing button/input naming and ARIA ID-reference checks; they do not replace browser or assistive-technology testing.
+
+
+## HTML parser correctness for accessibility checks
+
+The structural test parser treats HTML void elements (for example `input`, `img`, `meta` and `br`) as elements without end tags. This prevents subsequent document text from being incorrectly attributed to an empty element ID when validating `aria-labelledby` targets. A focused parser regression test locks down this behavior. This remains source-level structural validation, not a browser accessibility audit.
