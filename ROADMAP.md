@@ -82,3 +82,6 @@ Update this roadmap and module register together whenever status changes. A modu
 - [x] Add URL-addressable prototype screens and browser Back/Forward restoration; production routing and authorization-aware route guards remain outstanding.
 
 - [x] Restore the Overview screen in place during browser Back/Forward navigation and make dynamically rendered workspace headings focusable.
+
+
+- [x] Harden the mobile navigation drawer with explicit close/backdrop controls, keyboard focus trapping, Escape dismissal, focus restoration and background-scroll locking. Production assistive-technology validation remains outstanding.

@@ -169,3 +169,8 @@ The prototype supports URL-addressable module/workspace screens using a `#page=`
 ## Navigation restoration and focus management
 
 Returning to Overview restores the original overview markup in place rather than forcing a document reload. This preserves client-side browser history behavior. Dynamically rendered workspace headings are programmatically focusable so keyboard and assistive-technology users can follow page changes. This remains prototype-level navigation and focus management, not a production router.
+
+
+## Mobile navigation drawer hardening
+
+The responsive navigation drawer includes a dedicated close control, a dismissible backdrop, Escape-to-close behavior, keyboard focus trapping while open, focus restoration to the menu trigger, and background-scroll locking. Selecting a page or returning to a desktop viewport normalizes the drawer state. These behaviors remain client-side prototype navigation and do not provide authorization or production routing.
