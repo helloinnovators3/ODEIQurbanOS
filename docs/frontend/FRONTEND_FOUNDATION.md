@@ -184,3 +184,8 @@ The global module search exposes combobox/listbox semantics, announces empty-res
 ## Initialization-order regression guard
 
 Initial URL deep links are applied only after the mobile navigation controls and drawer helpers are initialized. This prevents a valid `#page=` deep link from calling drawer cleanup while its control references are still in the JavaScript temporal dead zone. A regression test locks down the initialization order.
+
+
+## System theme and accessible theme toggle
+
+The prototype initializes its color scheme from the browser's `prefers-color-scheme` setting and allows an explicit in-session light/dark toggle. The control exposes its selected state with `aria-pressed` and updates its accessible name and tooltip to describe the next available theme. This preference is not persisted and does not affect authentication or account settings.
