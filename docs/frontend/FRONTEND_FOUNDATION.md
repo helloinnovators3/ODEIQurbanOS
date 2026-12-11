@@ -159,3 +159,8 @@ All interactive buttons explicitly declare `type="button"`, and all inputs decla
 ## Accessible control naming
 
 The prototype's structural test suite also checks that every button has visible text or an explicit accessible naming attribute, and every input has an accessible label reference. This is a lightweight regression guard; manual assistive-technology testing remains necessary before production release.
+
+
+## Deep-link and browser-history navigation
+
+The prototype supports URL-addressable module/workspace screens using a `#page=` fragment. Selecting a page updates browser history; Back/Forward restores the prior screen; a valid initial fragment opens the requested page on load. Unknown fragments are ignored safely. This remains client-side prototype navigation, not a production router or authorization boundary.
