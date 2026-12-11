@@ -118,7 +118,6 @@ class FrontendPrototypeTests(unittest.TestCase):
             visible_text = re.sub(r"\s+", " ", visible_text).strip()
             has_accessible_attribute = re.search(
                 r'\b(aria-label|aria-labelledby|title)\s*=',
-
                 attributes,
                 flags=re.IGNORECASE,
             )
@@ -133,9 +132,9 @@ class FrontendPrototypeTests(unittest.TestCase):
             with self.subTest(control="input", index=index):
                 self.assertRegex(
                     attributes,
-                r'\b(aria-label|aria-labelledby|title)\s*=',
-
+                    r'\b(aria-label|aria-labelledby)\s*=',
                 )
+
 
     def test_skip_link_navigation_and_mobile_menu_accessibility(self):
         self.assertIn('class="skip-link" href="#pageRoot"', self.html)
