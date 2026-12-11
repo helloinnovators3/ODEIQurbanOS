@@ -199,3 +199,8 @@ The prototype maintains an allowlist of known navigation destinations and regist
 ### Live operating-system theme changes
 
 While the user has not manually selected a theme, the prototype listens for changes to the browser's `prefers-color-scheme` media query and updates the interface accordingly. A manual toggle takes precedence for the remainder of the page session, so later operating-system changes do not override the user's explicit choice. No preference is persisted to storage.
+
+
+## Global search focus model
+
+Global module search follows the combobox/listbox active-descendant pattern: DOM focus remains on the search input while the active option is exposed with `aria-activedescendant` and `aria-selected`. Arrow Up/Down and Home/End update the active option; Enter activates it; Escape closes the popup. Listbox options are non-interactive option elements rather than nested buttons, and pointer selection remains supported. This avoids moving DOM focus into listbox descendants and keeps keyboard and assistive-technology state aligned.
