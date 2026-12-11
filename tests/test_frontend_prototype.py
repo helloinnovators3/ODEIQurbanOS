@@ -210,11 +210,11 @@ class FrontendPrototypeTests(unittest.TestCase):
                 self.assertIn(target, identifiers, "Every explicit label target must exist")
 
     def test_accessible_name_fallbacks_are_nonempty_and_resolve_to_text(self):
-        for index, value in enumerate(re.findall(r'\\btitle=[\'\"]([^\'\"]*)[\'\"]', self.html)):
+        for index, value in enumerate(re.findall(r'\btitle=[\'\"]([^\'\"]*)[\'\"]', self.html)):
             with self.subTest(attribute="title", index=index):
                 self.assertTrue(value.strip(), "title must not be empty when used as a name or description")
 
-        for index, value in enumerate(re.findall(r'\\baria-labelledby=[\'\"]([^\'\"]*)[\'\"]', self.html)):
+        for index, value in enumerate(re.findall(r'\baria-labelledby=[\'\"]([^\'\"]*)[\'\"]', self.html)):
             self.assertTrue(value.strip(), "aria-labelledby must not be empty")
             for reference in value.split():
                 with self.subTest(attribute="aria-labelledby", index=index, reference=reference):
