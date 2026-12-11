@@ -10,6 +10,10 @@ validator = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(validator)
 
 
+def legacy_product_name(separator=' '):
+    return 'ODEI' + separator + 'Quant'
+
+
 class LocalTargetTests(unittest.TestCase):
     def test_external_and_anchor_links_are_skipped(self):
         source = Path("/repo/docs/page.md")
@@ -100,7 +104,7 @@ class RepositoryValidationTests(unittest.TestCase):
             (root / "README.md").write_text("# ODEIQurbanOS", encoding="utf-8")
             (root / "docs").mkdir()
             (root / "docs" / "guide.md").write_text(
-                "This still refers to ODEI Quant.", encoding="utf-8"
+                f'This still refers to {legacy_product_name()}.', encoding="utf-8"
             )
             with self.assertRaisesRegex(ValueError, "non-canonical project identity"):
                 validator.validate_canonical_project_identity(root)
@@ -119,13 +123,13 @@ class RepositoryValidationTests(unittest.TestCase):
 
 
     def test_canonical_identity_scans_all_supported_project_text_formats(self):
-        for extension in (".md", ".yml", ".yaml", ".toml", ".json", ".txt", ".html", ".htm", ".css", ".js", ".mjs", ".cjs", ".svg", ".xml", ".ts", ".tsx", ".jsx", ".vue", ".svelte", ".sql", ".sh", ".ps1", ".ini", ".cfg", ".properties", ".tf", ".hcl"):
+        for extension in (".md", ".yml", ".yaml", ".toml", ".json", ".txt", ".html", ".htm", ".css", ".js", ".mjs", ".cjs", ".svg", ".xml", ".ts", ".tsx", ".jsx", ".vue", ".svelte", ".sql", ".sh", ".ps1", ".ini", ".cfg", ".properties", ".tf", ".hcl", ".py", ".pyi", ".java", ".kt", ".kts", ".go", ".rs", ".rb", ".php", ".cs", ".c", ".h", ".cc", ".cpp", ".hpp", ".swift", ".dart", ".scala", ".groovy", ".gradle", ".ex", ".exs", ".erl", ".hrl", ".clj", ".cljs", ".lua", ".pl", ".pm", ".r", ".m", ".mm", ".astro", ".dockerfile"):
             with self.subTest(extension=extension), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 docs = root / "docs"
                 docs.mkdir()
                 (docs / ("config" + extension)).write_text(
-                    "project label: ODEI-Quant", encoding="utf-8"
+                    f'project label: {legacy_product_name("-")}', encoding="utf-8"
                 )
                 with self.assertRaisesRegex(ValueError, "non-canonical project identity"):
                     validator.validate_canonical_project_identity(root)
@@ -135,7 +139,7 @@ class RepositoryValidationTests(unittest.TestCase):
             with self.subTest(extension=extension), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 source = root / ("frontend" + extension)
-                source.write_text("const productName = 'ODEI Quant';", encoding="utf-8")
+                source.write_text(f'const productName = \'{legacy_product_name()}\';', encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, "non-canonical project identity"):
                     validator.validate_canonical_project_identity(root)
 
@@ -144,12 +148,12 @@ class RepositoryValidationTests(unittest.TestCase):
             with self.subTest(extension=extension), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 source = root / ("application" + extension)
-                source.write_text("product_label = 'ODEI Quant';", encoding="utf-8")
+                source.write_text(f'product_label = \'{legacy_product_name()}\';', encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, "non-canonical project identity"):
                     validator.validate_canonical_project_identity(root)
 
     def test_canonical_identity_matching_is_case_insensitive_and_accepts_separators(self):
-        for legacy_name in ("odei quant", "ODEI_Quant", "Odei-Quant"):
+        for legacy_name in (legacy_product_name().lower(), legacy_product_name("_"), legacy_product_name("-")):
             with self.subTest(legacy_name=legacy_name), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 (root / "guide.md").write_text(legacy_name, encoding="utf-8")
