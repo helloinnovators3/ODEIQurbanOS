@@ -80,7 +80,9 @@ def validate_canonical_project_identity(root: Path = ROOT) -> None:
         "ODEI_Quant_Complete_Platform_Blueprint_v2.0.docx",
     )
     for source in sorted(root.rglob("*")):
-        if not source.is_file() or source.suffix.lower() not in extensions:
+        if source.is_symlink() or not source.is_file():
+            continue
+        if source.suffix.lower() not in extensions and source.name.lower() not in {"dockerfile", "containerfile", "makefile"}:
             continue
         if ".git" in source.parts:
             continue
