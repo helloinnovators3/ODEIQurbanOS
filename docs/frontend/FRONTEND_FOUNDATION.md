@@ -164,3 +164,8 @@ The prototype's structural test suite also checks that every button has visible 
 ## Deep-link and browser-history navigation
 
 The prototype supports URL-addressable module/workspace screens using a `#page=` fragment. Selecting a page updates browser history; Back/Forward restores the prior screen; a valid initial fragment opens the requested page on load. Unknown fragments are ignored safely. This remains client-side prototype navigation, not a production router or authorization boundary.
+
+ 
+## Navigation restoration and focus management
+
+Returning to Overview restores the original overview markup in place rather than forcing a document reload. This preserves client-side browser history behavior. Dynamically rendered workspace headings are programmatically focusable so keyboard and assistive-technology users can follow page changes. This remains prototype-level navigation and focus management, not a production router.
