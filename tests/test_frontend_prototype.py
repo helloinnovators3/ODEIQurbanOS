@@ -93,10 +93,10 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertTrue(inputs)
         for index, attributes in enumerate(buttons):
             with self.subTest(element="button", index=index):
-                self.assertRegex(attributes, r"\\btype\\s*=\\s*['\\\"]button['\\\"]")
+                self.assertRegex(attributes, r"\btype\s*=\s*['\"]button['\"]")
         for index, attributes in enumerate(inputs):
             with self.subTest(element="input", index=index):
-                self.assertRegex(attributes, r"\\btype\\s*=\\s*['\\\"](text|search)['\\\"]")
+                self.assertRegex(attributes, r"\btype\s*=\s*['\"](text|search)['\"]")
 
         identifiers = re.findall(r"\bid=['\"]([^'\"]+)['\"]", self.html)
         self.assertEqual(len(identifiers), len(set(identifiers)), "HTML IDs must be unique")
