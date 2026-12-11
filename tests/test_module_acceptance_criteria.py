@@ -15,7 +15,7 @@ def module_rows(path):
         if not re.match(r"^\|\s*OQ-\d{2}\s*\|", line):
             continue
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if len(cells) >= 4:
+        if len(cells) >= 3:
             rows[cells[0]] = cells[1:]
     return rows
 
