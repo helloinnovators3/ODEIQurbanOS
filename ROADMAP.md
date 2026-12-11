@@ -98,3 +98,6 @@ Update this roadmap and module register together whenever status changes. A modu
 - Merged [PR #83](https://github.com/helloinnovators3/ODEIQurbanOS/pull/83) to refresh roadmap audit metadata. PR CI [run #209](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/48736891414) and post-merge main CI [run #210](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/48736941330) passed.
 - Current verified module accounting remains **0 built / 0 in progress / 24 remaining / 24 blocked**. The browser-only prototype is not a production frontend.
 - Repository administration audit refreshed in [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8) after PR #83; consult that live issue for current branch, pull-request, protection and ruleset counts. Branch protection and merged-branch cleanup remain blocked by missing connected-tool administrative write operations.
+
+
+- [x] Fix deep-link startup ordering so valid initial `#page=` routes cannot invoke mobile-drawer cleanup before its controls are initialized; add regression coverage. Browser-driven end-to-end testing remains a separate validation layer.
