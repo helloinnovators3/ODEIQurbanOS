@@ -291,13 +291,19 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn('aria-live="polite"', self.html)
 
     def test_mac_demo_data_actions_are_present_but_disabled(self):
-        actions = '["Turn ON","Turn OFF","Hide","Show","Seed","Reset","Remove"]'
+        action_lists = (
+            '["Turn ON","Turn OFF","Hide","Show","Seed","Reset","Remove"]',
+            "['Turn ON','Turn OFF','Hide','Show','Seed','Reset','Remove']",
+        )
         disabled_button_template = '<button type="button" class="btn" disabled title="Not connected to an authorized backend">'
-        self.assertIn(actions + '.map(x=>', self.html)
-        self.assertIn(disabled_button_template + "'+x+'</button>'", self.html)
-        self.assertEqual(self.html.count('class="demo-controls"'), 1)
-        for action in ("Turn ON", "Turn OFF", "Hide", "Show", "Seed", "Reset", "Remove"):
-            self.assertIn(action, self.html)
+        controls = re.findall(r'<div class="demo-controls">(.+?)</div>', self.html)
+        self.assertEqual(len(controls), 2, "Both MAC demo-data surfaces must expose their own lifecycle controls")
+        for segment in controls:
+            with self.subTest(segment=segment[:80]):
+                self.assertTrue(any(actions + ".map(x=>" in segment for actions in action_lists))
+                self.assertIn(disabled_button_template + "'+x+'</button>'", segment)
+                for action in ("Turn ON", "Turn OFF", "Hide", "Show", "Seed", "Reset", "Remove"):
+                    self.assertIn(action, segment)
 
     def test_workspace_perspectives_are_selectable_without_claiming_authorization(self):
         for perspective in (
