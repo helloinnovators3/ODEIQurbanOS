@@ -215,6 +215,22 @@ document.getElementById('sidebar').classList.remove('open');document.getElementB
 };
 
 const renderPageWithoutHistory=window.setPage;
+const overviewMarkup=document.getElementById('pageRoot').innerHTML;
+function renderOverview(){
+ const root=document.getElementById('pageRoot');
+ root.innerHTML=overviewMarkup;
+ document.getElementById('crumb').textContent='Overview';
+ document.querySelectorAll('.nav button').forEach(button=>{
+  const current=button.dataset.page==='Overview';
+  button.classList.toggle('active',current);
+  if(current)button.setAttribute('aria-current','page');
+  else button.removeAttribute('aria-current');
+ });
+ document.getElementById('sidebar').classList.remove('open');
+ document.getElementById('menuBtn').setAttribute('aria-expanded','false');
+ root.focus();
+}
+
 function pageFromLocation(){
  const params=new URLSearchParams(location.hash.slice(1));
  const requested=params.get('page');
@@ -224,7 +240,8 @@ function pageFromLocation(){
 }
 window.setPage=function(name,options={}){
  const updateHistory=options.updateHistory!==false;
- renderPageWithoutHistory(name);
+ if(name==='Overview')renderOverview();
+ else renderPageWithoutHistory(name);
  if(updateHistory){
   const nextHash=name==='Overview'?'':'#page='+encodeURIComponent(name);
   if(location.hash!==nextHash)history.pushState({page:name},'',nextHash||location.pathname+location.search);
@@ -233,7 +250,7 @@ window.setPage=function(name,options={}){
 window.addEventListener('popstate',()=>{
  const page=pageFromLocation();
  if(page)window.setPage(page,{updateHistory:false});
- else if(!location.hash)renderPageWithoutHistory('Overview');
+ else if(!location.hash)renderOverview();
 });
 const initialPage=pageFromLocation();
 if(initialPage)window.setPage(initialPage,{updateHistory:false});
