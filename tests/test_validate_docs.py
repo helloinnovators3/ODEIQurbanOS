@@ -119,7 +119,7 @@ class RepositoryValidationTests(unittest.TestCase):
 
 
     def test_canonical_identity_scans_all_supported_project_text_formats(self):
-        for extension in (".md", ".yml", ".yaml", ".toml", ".json", ".txt", ".html", ".htm", ".css", ".js", ".mjs", ".cjs", ".svg", ".xml"):
+        for extension in (".md", ".yml", ".yaml", ".toml", ".json", ".txt", ".html", ".htm", ".css", ".js", ".mjs", ".cjs", ".svg", ".xml", ".ts", ".tsx", ".jsx", ".vue", ".svelte", ".sql", ".sh", ".ps1", ".ini", ".cfg", ".properties", ".tf", ".hcl"):
             with self.subTest(extension=extension), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 docs = root / "docs"
@@ -136,6 +136,15 @@ class RepositoryValidationTests(unittest.TestCase):
                 root = Path(directory)
                 source = root / ("frontend" + extension)
                 source.write_text("const productName = 'ODEI Quant';", encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "non-canonical project identity"):
+                    validator.validate_canonical_project_identity(root)
+
+    def test_canonical_identity_scans_additional_application_source_formats(self):
+        for extension in (".ts", ".tsx", ".jsx", ".vue", ".svelte", ".sql", ".sh", ".ps1", ".ini", ".cfg", ".properties", ".tf", ".hcl"):
+            with self.subTest(extension=extension), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                source = root / ("application" + extension)
+                source.write_text("product_label = 'ODEI Quant';", encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, "non-canonical project identity"):
                     validator.validate_canonical_project_identity(root)
 
