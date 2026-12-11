@@ -51,7 +51,7 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertTrue({"main", "nav", "header", "aside"}.issubset(self.parser.landmarks))
 
     def test_all_24_module_identifiers_are_present_once_in_registry(self):
-        identifiers = re.findall(r"\bid=['\"]([^'\"]+)['\"]", self.html)
+        identifiers = re.findall(r'\["(OQ-\d{2})","', self.html)
         self.assertEqual(len(identifiers), 24)
         self.assertEqual(set(identifiers), {f"OQ-{number:02d}" for number in range(1, 25)})
 
