@@ -207,7 +207,7 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn("event.key==='Home'", self.html)
         self.assertIn("event.key==='End'", self.html)
         self.assertIn("event.key==='ArrowUp'&&index<=0", self.html)
-        self.assertIn("topActions.addEventListener('focusout'", self.html)
+        self.assertIn("document.addEventListener('focusin'", self.html)
         self.assertIn("empty.setAttribute('role','status')", self.html)
 
     def test_global_search_covers_all_modules_from_every_workspace(self):
