@@ -110,3 +110,6 @@ Update this roadmap and module register together whenever status changes. A modu
 
 
 - [x] Keep the prototype theme synchronized with live operating-system color-scheme changes until the user explicitly toggles it; manual choice wins for the current page session. Add regression coverage; no preference is stored.
+
+
+- [x] Correct global search to the combobox/listbox active-descendant interaction pattern: keep DOM focus in the input, announce the active option, support Arrow/Home/End/Enter/Escape, and retain pointer selection. Add regression coverage.
