@@ -213,6 +213,31 @@ root.innerHTML='<div class="page-head"><div><div class="eyebrow">ODEIQurbanOS wo
 document.querySelector('.content').scrollIntoView({block:'start'});
 document.getElementById('sidebar').classList.remove('open');document.getElementById('menuBtn').setAttribute('aria-expanded','false');document.getElementById('pageRoot').querySelector('h1')?.focus();
 };
+
+const renderPageWithoutHistory=window.setPage;
+function pageFromLocation(){
+ const params=new URLSearchParams(location.hash.slice(1));
+ const requested=params.get('page');
+ if(!requested)return null;
+ const known=[...document.querySelectorAll('.nav button[data-page]')].map(button=>button.dataset.page);
+ return known.includes(requested)||modules.some(module=>module[0]===requested||module[1]===requested)?requested:null;
+}
+window.setPage=function(name,options={}){
+ const updateHistory=options.updateHistory!==false;
+ renderPageWithoutHistory(name);
+ if(updateHistory){
+  const nextHash=name==='Overview'?'':'#page='+encodeURIComponent(name);
+  if(location.hash!==nextHash)history.pushState({page:name},'',nextHash||location.pathname+location.search);
+ }
+};
+window.addEventListener('popstate',()=>{
+ const page=pageFromLocation();
+ if(page)window.setPage(page,{updateHistory:false});
+ else if(!location.hash)renderPageWithoutHistory('Overview');
+});
+const initialPage=pageFromLocation();
+if(initialPage)window.setPage(initialPage,{updateHistory:false});
+
 const workspace=document.getElementById('workspaceSelect');
 if(workspace){workspace.addEventListener('change',()=>{const perspective=workspace.value;const labels={'Personal Trader':'Overview','Quant Research':'Research Lab','Strategy Developer':'Strategy Studio','Institutional':'Institutional','Platform Administration':'MAD Dashboard','Compliance & Risk':'Risk Centre'};window.setPage(labels[perspective]);});}
 
