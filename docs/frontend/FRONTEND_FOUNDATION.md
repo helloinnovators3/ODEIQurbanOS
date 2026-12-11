@@ -214,3 +214,6 @@ The mobile navigation focus trap derives its ordered focusable controls from the
 ## Theme-aware foreground contrast
 
 Primary action buttons and the skip link use a theme-specific `--accent-contrast` foreground token instead of a fixed dark text color. The dark theme uses a dark foreground on its light-blue accent; the light theme uses white text on its darker-blue accent. This prevents the primary action and skip-navigation text from becoming low contrast when switching to the light theme.
+
+
+The frontend regression suite also calculates relative luminance from the dark- and light-theme accent/foreground tokens and enforces the WCAG AA 4.5:1 contrast threshold for primary action text.

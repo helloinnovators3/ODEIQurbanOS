@@ -119,3 +119,6 @@ Update this roadmap and module register together whenever status changes. A modu
 
 
 - [x] Use theme-specific foreground contrast tokens for primary actions and skip navigation so light-theme accent buttons remain readable; add regression coverage.
+
+
+- [x] Add a measured WCAG AA contrast regression test for primary action foreground/background tokens in both color themes (minimum 4.5:1).
