@@ -116,3 +116,6 @@ Update this roadmap and module register together whenever status changes. A modu
 
 
 - [x] Remove duplicate inclusion of the mobile drawer close button in the focus-trap sequence and add a regression assertion for unique focus order.
+
+
+- [x] Use theme-specific foreground contrast tokens for primary actions and skip navigation so light-theme accent buttons remain readable; add regression coverage.
