@@ -88,6 +88,16 @@ class RepositoryValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "symlinked"):
                 validator.validate_required_files(root)
 
+    def test_required_files_reject_parent_directory_symlink_escape(self):
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
+            root = Path(directory)
+            self.make_required_tree(root)
+            external_docs = Path(outside) / "docs"
+            (root / "docs").rename(external_docs)
+            (root / "docs").symlink_to(external_docs, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "symlink escapes"):
+                validator.validate_required_files(root)
+
     def test_required_files_include_validator_and_test_suite(self):
         self.assertIn("scripts/validate_docs.py", validator.REQUIRED)
         self.assertIn("tests/test_validate_docs.py", validator.REQUIRED)
