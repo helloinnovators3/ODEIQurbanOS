@@ -134,3 +134,6 @@ Update this roadmap and module register together whenever status changes. A modu
 
 
 - [x] Validate non-empty `title` fallback values and require `aria-labelledby` references to resolve to elements with text; add structural regression coverage. Browser and assistive-technology validation remain outstanding.
+
+
+- [x] Correct the frontend HTML test parser's treatment of void elements and add a focused regression test, preventing following page text from being misattributed to empty element IDs during `aria-labelledby` checks. This is structural test hardening, not browser conformance evidence.

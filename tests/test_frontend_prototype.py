@@ -13,6 +13,11 @@ PROTOTYPE = ROOT / "prototypes" / "frontend" / "index.html"
 
 
 class DocumentParser(HTMLParser):
+    VOID_ELEMENTS = {
+        "area", "base", "br", "col", "embed", "hr", "img", "input",
+        "link", "meta", "param", "source", "track", "wbr",
+    }
+
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.external_scripts = []
@@ -27,7 +32,8 @@ class DocumentParser(HTMLParser):
         element_id = attrs.get("id")
         if element_id:
             self.id_text.setdefault(element_id, [])
-        self.element_stack.append((tag, element_id))
+        if tag not in self.VOID_ELEMENTS:
+            self.element_stack.append((tag, element_id))
         if tag == "script":
             self.in_script = True
             if attrs.get("src"):
@@ -62,6 +68,20 @@ class FrontendPrototypeTests(unittest.TestCase):
         cls.parser = DocumentParser()
         cls.parser.feed(cls.html)
         cls.parser.close()
+
+    def test_document_parser_does_not_assign_text_to_void_elements(self):
+        parser = DocumentParser()
+        parser.feed(
+            '<input id="empty-control">'
+            '<span id="label">Label text</span>'
+            '<br>'
+            '<p id="later">Later text</p>'
+        )
+        parser.close()
+
+        self.assertEqual(parser.id_text["empty-control"], [])
+        self.assertEqual(" ".join(parser.id_text["label"]), "Label text")
+        self.assertEqual(" ".join(parser.id_text["later"]), "Later text")
 
     def test_document_parses_and_has_semantic_landmarks(self):
         self.assertIn("<!doctype html>", self.html.lower())
