@@ -204,3 +204,8 @@ While the user has not manually selected a theme, the prototype listens for chan
 ## Global search focus model
 
 Global module search follows the combobox/listbox active-descendant pattern: DOM focus remains on the search input while the active option is exposed with `aria-activedescendant` and `aria-selected`. Arrow Up/Down and Home/End update the active option; Enter activates it; Escape closes the popup. Listbox options are non-interactive option elements rather than nested buttons, and pointer selection remains supported. This avoids moving DOM focus into listbox descendants and keeps keyboard and assistive-technology state aligned.
+
+
+### Mobile drawer focus sequence
+
+The mobile navigation focus trap derives its ordered focusable controls from the drawer DOM exactly once. The close control is not prepended separately, preventing it from appearing twice in the focus sequence and keeping first/last focus wrapping deterministic.
