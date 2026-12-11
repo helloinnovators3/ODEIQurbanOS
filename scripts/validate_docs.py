@@ -60,7 +60,7 @@ def validate_required_files(root: Path = ROOT) -> None:
     for relative in REQUIRED:
         path = root / relative
         if path.is_symlink():
-            raise ValueError(f"required document symlink is not allowed: {relative}")
+            raise ValueError(f"required document is symlinked and not allowed: {relative}")
         if not path.is_file() or not path.read_text(encoding="utf-8").strip():
             raise ValueError(f"required document missing or empty: {relative}")
 
