@@ -140,3 +140,5 @@ Update this roadmap and module register together whenever status changes. A modu
 
 
 - [x] Extend canonical project-identity regression coverage to frontend source formats (HTML, CSS, JavaScript, SVG and XML), so legacy naming cannot silently re-enter application-facing assets. Original source filenames remain exempt; project-facing text must use ODEIQurbanOS.
+
+- [x] Expand canonical identity validation to TypeScript/TSX/JSX, Vue/Svelte, SQL, shell, PowerShell, INI/CFG/properties and Terraform/HCL source/configuration files, with per-format regression coverage.
