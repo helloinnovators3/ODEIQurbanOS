@@ -128,3 +128,6 @@ Update this roadmap and module register together whenever status changes. A modu
 
 
 - [x] Strengthen MAC demo-data regression coverage to verify both MAC demo-data surfaces independently, requiring all seven lifecycle actions to use the exact disabled, unavailable-backend button template.
+
+
+- [x] Add automated documentation-integrity tests ensuring all 24 module IDs occur exactly once, module names match the architecture inventory, every acceptance row has draft dependencies and substantive criteria, and shared MAC/MAD acceptance gates remain documented. This validates document consistency only; product approval and module implementation status are unchanged.

@@ -74,3 +74,8 @@ The proposed prerequisite graph is checked for unknown references, self-dependen
 - [ ] Independent risk/compliance owners approve their authority and non-override boundaries.
 - [ ] Legal/compliance review approves jurisdiction-specific constraints and external integrations.
 - [ ] Module owners are assigned and detailed test plans are linked.
+
+
+## Automated document-integrity checks
+
+The repository test suite validates that this matrix contains each module ID OQ-01 through OQ-24 exactly once, that module names match the complete architecture inventory, and that every row has explicit draft dependencies and substantive acceptance criteria. It also guards the shared Built definition and cross-cutting MAC/MAD acceptance section. These checks prevent documentation drift; they do not imply product approval or implementation completion.
