@@ -52,7 +52,7 @@ class ModuleAcceptanceMatrixTests(unittest.TestCase):
             "tenant",
             "authorization",
             "audit",
-            "reproducible evidence",
+            "Reproducible evidence",
         ):
             with self.subTest(requirement=requirement):
                 self.assertIn(requirement, content)
