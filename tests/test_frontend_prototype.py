@@ -87,7 +87,7 @@ class FrontendPrototypeTests(unittest.TestCase):
 
 
     def test_interactive_elements_declare_explicit_types_and_fragment_targets_are_unique(self):
-            r'<button\b([^>]*)>([\s\S]*?)</button>',
+        buttons = re.findall(r'<button\b([^>]*)>', self.html, flags=re.IGNORECASE)
         inputs = re.findall(r'<input\b([^>]*)>', self.html, flags=re.IGNORECASE)
         self.assertTrue(buttons)
         self.assertTrue(inputs)
@@ -104,7 +104,6 @@ class FrontendPrototypeTests(unittest.TestCase):
         for target in fragment_targets:
             with self.subTest(fragment=target):
                 self.assertIn(target, identifiers)
-
 
     def test_buttons_and_inputs_have_accessible_names(self):
         buttons = re.findall(
