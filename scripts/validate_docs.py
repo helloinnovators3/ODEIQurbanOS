@@ -55,12 +55,18 @@ def local_target(source: Path, raw_target: str, root: Path = ROOT):
     return candidate
 
 
+def _path_stays_within_root(path: Path, root: Path) -> bool:
+    """Check the resolved path remains inside the repository root."""
+    resolved = path.resolve()
+    return resolved == root or root in resolved.parents
+
+
 def validate_required_files(root: Path = ROOT) -> None:
     root = root.resolve()
     for relative in REQUIRED:
         path = root / relative
-        if path.is_symlink():
-            raise ValueError(f"required document is symlinked and not allowed: {relative}")
+        if path.is_symlink() or not _path_stays_within_root(path, root):
+            raise ValueError(f"required document symlink escapes or is not allowed: {relative}")
         if not path.is_file() or not path.read_text(encoding="utf-8").strip():
             raise ValueError(f"required document missing or empty: {relative}")
 
