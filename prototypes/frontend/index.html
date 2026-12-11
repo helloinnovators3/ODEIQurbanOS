@@ -52,7 +52,7 @@
 <main class="main">
 <header class="topbar">
   <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button><div class="crumb">Workspace <span aria-hidden="true">/</span> <strong id="crumb">Overview</strong></div></div>
-  <div class="top-actions"><input class="search" id="globalSearch" type="search" placeholder="Search modules…" aria-label="Search all 24 modules" aria-autocomplete="list" aria-controls="globalSearchResults" aria-expanded="false"><div class="search-results" id="globalSearchResults" role="listbox" aria-label="Module search results" hidden></div><button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme">☼</button><div class="avatar" aria-label="Prototype profile">P</div></div>
+  <div class="top-actions"><input class="search" id="globalSearch" type="search" placeholder="Search modules…" aria-label="Search all 24 modules" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="globalSearchResults" aria-expanded="false" aria-keyshortcuts="ArrowDown ArrowUp Home End Escape Enter"><div class="search-results" id="globalSearchResults" role="listbox" aria-label="Module search results" hidden></div><button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme">☼</button><div class="avatar" aria-label="Prototype profile">P</div></div>
 </header>
 <section class="content">
   <div class="notice"><strong>PROTOTYPE ONLY</strong> · All displayed metrics and chart values are synthetic fixtures. No live market feed, account, AI model, broker, payment, order, backend or authorization service is connected. Live execution is unavailable.</div>
@@ -283,15 +283,16 @@ function openMobileNavigation(){
 }
 const searchInput=document.getElementById('globalSearch');
 const searchResults=document.getElementById('globalSearchResults');
-function closeSearch(){searchResults.hidden=true;searchInput.setAttribute('aria-expanded','false');}
+function closeSearch(){searchResults.hidden=true;searchInput.setAttribute('aria-expanded','false');searchResults.querySelectorAll('[role="option"]').forEach(option=>option.setAttribute('aria-selected','false'));}
+function focusSearchOption(index){const options=[...searchResults.querySelectorAll('[role="option"]')];options.forEach((option,i)=>option.setAttribute('aria-selected',String(i===index)));if(options[index])options[index].focus();}
 function renderGlobalSearch(){
  const query=searchInput.value.trim().toLowerCase();
  searchResults.replaceChildren();
  if(!query){closeSearch();return;}
  const matches=modules.filter(module=>module.join(' ').toLowerCase().includes(query)).slice(0,8);
- if(!matches.length){const empty=document.createElement('div');empty.className='search-empty';empty.textContent='No matching modules. Try an OQ ID or module name.';searchResults.appendChild(empty);}
+ if(!matches.length){const empty=document.createElement('div');empty.className='search-empty';empty.setAttribute('role','status');empty.setAttribute('aria-live','polite');empty.textContent='No matching modules. Try an OQ ID or module name.';searchResults.appendChild(empty);}
  matches.forEach(module=>{
-  const option=document.createElement('button');option.type='button';option.className='search-result';option.setAttribute('role','option');option.dataset.page=module[1];
+  const option=document.createElement('button');option.type='button';option.className='search-result';option.setAttribute('role','option');option.setAttribute('aria-selected','false');option.dataset.page=module[1];option.addEventListener('focus',()=>{searchResults.querySelectorAll('[role="option"]').forEach(item=>item.setAttribute('aria-selected',String(item===option)));});
   const code=document.createElement('code');code.textContent=module[0];const name=document.createElement('span');name.textContent=module[1];
   option.append(code,name);searchResults.appendChild(option);
  });
@@ -300,18 +301,23 @@ function renderGlobalSearch(){
 searchInput.addEventListener('input',renderGlobalSearch);
 searchInput.addEventListener('keydown',event=>{
  if(event.key==='Escape'){event.preventDefault();searchInput.value='';renderGlobalSearch();searchInput.focus();return;}
- if(event.key==='ArrowDown'&&!searchResults.hidden){const first=searchResults.querySelector('button');if(first){event.preventDefault();first.focus();}}
+ if(event.key==='ArrowDown'&&!searchResults.hidden){const first=searchResults.querySelector('button');if(first){event.preventDefault();focusSearchOption(0);}}
  if(event.key==='Enter'&&!searchResults.hidden){const first=searchResults.querySelector('button');if(first){event.preventDefault();first.click();searchInput.value='';closeSearch();searchInput.focus();}}
 });
 searchResults.addEventListener('click',event=>{if(event.target.closest('button')){searchInput.value='';closeSearch();}});
 searchResults.addEventListener('keydown',event=>{
- if(event.key==='Escape'){event.preventDefault();closeSearch();searchInput.focus();}
- if(event.key==='ArrowDown'||event.key==='ArrowUp'){
-  const options=[...searchResults.querySelectorAll('button')];const index=options.indexOf(document.activeElement);
-  const next=event.key==='ArrowDown'?Math.min(index+1,options.length-1):Math.max(index-1,0);
-  if(options[next]){event.preventDefault();options[next].focus();}
+ const options=[...searchResults.querySelectorAll('button')];
+ const index=options.indexOf(document.activeElement);
+ if(event.key==='Escape'){event.preventDefault();closeSearch();searchInput.focus();return;}
+ if(event.key==='ArrowDown'||event.key==='ArrowUp'||event.key==='Home'||event.key==='End'){
+  event.preventDefault();
+  if(event.key==='ArrowUp'&&index<=0){closeSearch();searchInput.focus();return;}
+  const next=event.key==='Home'?0:event.key==='End'?options.length-1:event.key==='ArrowDown'?Math.min(index+1,options.length-1):Math.max(index-1,0);
+  focusSearchOption(next);
  }
 });
+const topActions=document.querySelector('.top-actions');
+topActions.addEventListener('focusout',event=>{if(!topActions.contains(event.relatedTarget))closeSearch();});
 document.addEventListener('click',event=>{if(!event.target.closest('.top-actions'))closeSearch();});
 menuButton.addEventListener('click',()=>{
  if(sidebar.classList.contains('open'))closeMobileNavigation();
