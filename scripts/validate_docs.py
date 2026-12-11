@@ -56,15 +56,22 @@ def local_target(source: Path, raw_target: str, root: Path = ROOT):
 
 
 def validate_required_files(root: Path = ROOT) -> None:
+    root = root.resolve()
     for relative in REQUIRED:
         path = root / relative
-        if not path.is_file() or not path.read_text(encoding="utf-8").strip():
-            raise ValueError(f"required document missing or empty: {relative}")
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"required document missing, empty or symlinked: {relative}")
+        if not path.read_text(encoding="utf-8").strip():
+            raise ValueError(f"required document missing, empty or symlinked: {relative}")
 
 
 def validate_project_identity(root: Path = ROOT) -> None:
+    root = root.resolve()
     for relative in ("README.md", "CONTRIBUTING.md"):
-        content = (root / relative).read_text(encoding="utf-8")
+        path = root / relative
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"project identity document missing or symlinked: {relative}")
+        content = path.read_text(encoding="utf-8")
         if "ULMS" in content:
             raise ValueError(f"cross-project governance reference found in {relative}")
     if "ODEIQurbanOS" not in (root / "README.md").read_text(encoding="utf-8"):
@@ -125,7 +132,7 @@ def without_code_examples(content: str) -> str:
 def validate_markdown_links(root: Path = ROOT) -> int:
     checked = 0
     for source in sorted(root.rglob("*.md")):
-        if ".git" in source.parts:
+        if source.is_symlink() or not source.is_file() or ".git" in source.parts:
             continue
         content = without_code_examples(source.read_text(encoding="utf-8"))
         raw_targets = LINK_PATTERN.findall(content)
@@ -166,7 +173,7 @@ def _accounting_value(document: str, pattern: str, description: str) -> str:
 def validate_no_escaped_markdown_linebreaks(root: Path = ROOT) -> None:
     """Reject literal backslash-n sequences that accidentally join Markdown lines."""
     for source in sorted(root.rglob("*.md")):
-        if ".git" in source.parts:
+        if source.is_symlink() or not source.is_file() or ".git" in source.parts:
             continue
         content = source.read_text(encoding="utf-8")
         if "\\n|" in content:
