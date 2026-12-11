@@ -291,9 +291,13 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn('aria-live="polite"', self.html)
 
     def test_mac_demo_data_actions_are_present_but_disabled(self):
+        actions = '["Turn ON","Turn OFF","Hide","Show","Seed","Reset","Remove"]'
+        disabled_button_template = '<button type="button" class="btn" disabled title="Not connected to an authorized backend">'
+        self.assertIn(actions + '.map(x=>', self.html)
+        self.assertIn(disabled_button_template + "'+x+'</button>'", self.html)
+        self.assertEqual(self.html.count('class="demo-controls"'), 1)
         for action in ("Turn ON", "Turn OFF", "Hide", "Show", "Seed", "Reset", "Remove"):
             self.assertIn(action, self.html)
-        self.assertIn('class="btn" disabled title="Not connected to an authorized backend"', self.html)
 
     def test_workspace_perspectives_are_selectable_without_claiming_authorization(self):
         for perspective in (
