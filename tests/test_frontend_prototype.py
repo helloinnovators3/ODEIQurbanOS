@@ -85,6 +85,26 @@ class FrontendPrototypeTests(unittest.TestCase):
                     )
                 self.assertEqual(result.returncode, 0, result.stderr)
 
+
+    def test_interactive_elements_declare_explicit_types_and_fragment_targets_are_unique(self):
+        buttons = re.findall(r"<button\\b([^>]*)>", self.html, flags=re.IGNORECASE)
+        inputs = re.findall(r"<input\\b([^>]*)>", self.html, flags=re.IGNORECASE)
+        self.assertTrue(buttons)
+        self.assertTrue(inputs)
+        for index, attributes in enumerate(buttons):
+            with self.subTest(element="button", index=index):
+                self.assertRegex(attributes, r"\\btype\\s*=\\s*['\\\"]button['\\\"]")
+        for index, attributes in enumerate(inputs):
+            with self.subTest(element="input", index=index):
+                self.assertRegex(attributes, r"\\btype\\s*=\\s*['\\\"](text|search)['\\\"]")
+
+        identifiers = re.findall(r"\\bid=['\\\"]([^'\\\"]+)['\\\"]", self.html)
+        self.assertEqual(len(identifiers), len(set(identifiers)), "HTML IDs must be unique")
+        fragment_targets = re.findall(r"\\bhref=['\\\"]#([^'\\\"]+)['\\\"]", self.html)
+        for target in fragment_targets:
+            with self.subTest(fragment=target):
+                self.assertIn(target, identifiers)
+
     def test_skip_link_navigation_and_mobile_menu_accessibility(self):
         self.assertIn('class="skip-link" href="#pageRoot"', self.html)
         self.assertIn('id="pageRoot" tabindex="-1"', self.html)
