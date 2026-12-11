@@ -241,7 +241,7 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn('themeButton.setAttribute("aria-pressed",String(selected==="light"))', self.html)
         self.assertIn('themeButton.setAttribute("aria-label",nextLabel)', self.html)
         self.assertIn('themeButton.addEventListener("click"', self.html)
-        self.assertIn("systemTheme?.addEventListener('change'", self.html)
+        self.assertIn('systemTheme?.addEventListener("change"', self.html)
         self.assertIn("if(!themeOverridden)applyTheme(event.matches?", self.html)
         self.assertIn("themeOverridden=true", self.html)
 
