@@ -114,6 +114,15 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn("window.setPage(initialPage,{updateHistory:false})", self.html)
         self.assertIn("options.updateHistory!==false", self.html)
 
+
+    def test_overview_navigation_restores_content_without_forced_reload(self):
+        self.assertIn("const overviewMarkup=document.getElementById('pageRoot').innerHTML", self.html)
+        self.assertIn("function renderOverview()", self.html)
+        self.assertIn("if(name==='Overview')renderOverview()", self.html)
+        self.assertIn("else if(!location.hash)renderOverview()", self.html)
+        self.assertNotIn("location.reload()", self.html)
+        self.assertIn('<h1 tabindex="-1">', self.html)
+
     def test_buttons_and_inputs_have_accessible_names(self):
         buttons = re.findall(
             r'<button\b([^>]*)>([\s\S]*?)</button>',
