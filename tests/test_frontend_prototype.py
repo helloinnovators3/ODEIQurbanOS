@@ -19,9 +19,15 @@ class DocumentParser(HTMLParser):
         self.inline_scripts = []
         self.in_script = False
         self.landmarks = set()
+        self.element_stack = []
+        self.id_text = {}
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        element_id = attrs.get("id")
+        if element_id:
+            self.id_text.setdefault(element_id, [])
+        self.element_stack.append((tag, element_id))
         if tag == "script":
             self.in_script = True
             if attrs.get("src"):
@@ -32,10 +38,21 @@ class DocumentParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "script":
             self.in_script = False
+        for index in range(len(self.element_stack) - 1, -1, -1):
+            if self.element_stack[index][0] == tag:
+                del self.element_stack[index:]
+                break
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
 
     def handle_data(self, data):
         if self.in_script:
             self.inline_scripts.append(data)
+        for _, element_id in self.element_stack:
+            if element_id:
+                self.id_text[element_id].append(data)
 
 
 class FrontendPrototypeTests(unittest.TestCase):
@@ -191,6 +208,19 @@ class FrontendPrototypeTests(unittest.TestCase):
         for target in label_targets:
             with self.subTest(label_for=target):
                 self.assertIn(target, identifiers, "Every explicit label target must exist")
+
+    def test_accessible_name_fallbacks_are_nonempty_and_resolve_to_text(self):
+        for index, value in enumerate(re.findall(r'\btitle=[\'\"]([^\'\"]*)[\'\"]', self.html)):
+            with self.subTest(attribute="title", index=index):
+                self.assertTrue(value.strip(), "title must not be empty when used as a name or description")
+
+        for index, value in enumerate(re.findall(r'\baria-labelledby=[\'\"]([^\'\"]*)[\'\"]', self.html)):
+            self.assertTrue(value.strip(), "aria-labelledby must not be empty")
+            for reference in value.split():
+                with self.subTest(attribute="aria-labelledby", index=index, reference=reference):
+                    self.assertIn(reference, self.parser.id_text)
+                    accessible_text = " ".join(self.parser.id_text[reference]).strip()
+                    self.assertTrue(accessible_text, "aria-labelledby targets must contain accessible text")
 
     def test_mobile_navigation_drawer_traps_focus_and_restores_the_trigger(self):
         self.assertIn('id="closeMenuBtn"', self.html)

@@ -131,3 +131,6 @@ Update this roadmap and module register together whenever status changes. A modu
 
 
 - [x] Add automated documentation-integrity tests ensuring all 24 module IDs occur exactly once, module names match the architecture inventory, every acceptance row has draft dependencies and substantive criteria, and shared MAC/MAD acceptance gates remain documented. This validates document consistency only; product approval and module implementation status are unchanged.
+
+
+- [x] Validate non-empty `title` fallback values and require `aria-labelledby` references to resolve to elements with text; add structural regression coverage. Browser and assistive-technology validation remain outstanding.
