@@ -119,7 +119,7 @@ class RepositoryValidationTests(unittest.TestCase):
 
 
     def test_canonical_identity_scans_all_supported_project_text_formats(self):
-        for extension in (".md", ".yml", ".yaml", ".toml", ".json", ".txt"):
+        for extension in (".md", ".yml", ".yaml", ".toml", ".json", ".txt", ".html", ".htm", ".css", ".js", ".mjs", ".cjs", ".svg", ".xml"):
             with self.subTest(extension=extension), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 docs = root / "docs"
@@ -127,6 +127,15 @@ class RepositoryValidationTests(unittest.TestCase):
                 (docs / ("config" + extension)).write_text(
                     "project label: ODEI-Quant", encoding="utf-8"
                 )
+                with self.assertRaisesRegex(ValueError, "non-canonical project identity"):
+                    validator.validate_canonical_project_identity(root)
+
+    def test_canonical_identity_scans_frontend_source_formats(self):
+        for extension in (".html", ".css", ".js", ".mjs", ".cjs", ".svg", ".xml"):
+            with self.subTest(extension=extension), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                source = root / ("frontend" + extension)
+                source.write_text("const productName = 'ODEI Quant';", encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, "non-canonical project identity"):
                     validator.validate_canonical_project_identity(root)
 
