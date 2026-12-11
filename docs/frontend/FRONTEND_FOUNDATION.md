@@ -217,3 +217,8 @@ Primary action buttons and the skip link use a theme-specific `--accent-contrast
 
 
 The frontend regression suite also calculates relative luminance from the dark- and light-theme accent/foreground tokens and enforces the WCAG AA 4.5:1 contrast threshold for primary action text.
+
+
+## Visible focus after page changes
+
+The Overview root is a programmatic focus target for skip navigation and history restoration, while destination headings receive focus after in-app navigation. The focused heading now receives a visible accent outline in both cases, so the root's layout-level outline suppression does not leave keyboard users without a visible location indicator.
