@@ -209,3 +209,8 @@ Global module search follows the combobox/listbox active-descendant pattern: DOM
 ### Mobile drawer focus sequence
 
 The mobile navigation focus trap derives its ordered focusable controls from the drawer DOM exactly once. The close control is not prepended separately, preventing it from appearing twice in the focus sequence and keeping first/last focus wrapping deterministic.
+
+
+## Theme-aware foreground contrast
+
+Primary action buttons and the skip link use a theme-specific `--accent-contrast` foreground token instead of a fixed dark text color. The dark theme uses a dark foreground on its light-blue accent; the light theme uses white text on its darker-blue accent. This prevents the primary action and skip-navigation text from becoming low contrast when switching to the light theme.

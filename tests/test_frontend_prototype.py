@@ -240,6 +240,14 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn("event.key==='ArrowDown'", self.html)
         self.assertIn("event.key==='Escape'", self.html)
 
+    def test_primary_actions_keep_contrast_in_both_color_themes(self):
+        self.assertIn("--accent-contrast:#071321", self.html)
+        self.assertIn("--accent-contrast:#ffffff", self.html)
+        self.assertIn("color:var(--accent-contrast)", self.html)
+        self.assertIn(".btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-contrast)", self.html)
+        self.assertIn(".skip-link{", self.html)
+        self.assertIn("background:var(--accent);color:var(--accent-contrast)", self.html)
+
     def test_theme_respects_system_preference_and_exposes_toggle_state(self):
         self.assertIn('id="themeBtn"', self.html)
         self.assertIn('aria-pressed="false"', self.html)
