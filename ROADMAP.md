@@ -104,3 +104,6 @@ Update this roadmap and module register together whenever status changes. A modu
 
 
 - [x] Respect the browser's system color-scheme preference and expose the light/dark theme toggle state and next action to assistive technology; add regression coverage. Theme selection remains in-session and is not account-persisted.
+
+
+- [x] Validate programmatic and URL-based navigation against the registered page/module allowlist; reject unknown route values before rendering and add regression coverage. Production authorization remains a server-side responsibility.
