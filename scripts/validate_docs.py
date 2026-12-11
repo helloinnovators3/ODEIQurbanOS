@@ -73,14 +73,16 @@ def validate_project_identity(root: Path = ROOT) -> None:
 
 def validate_canonical_project_identity(root: Path = ROOT) -> None:
     """Reject the retired product name in project-facing text, preserving source filenames."""
-    extensions = {".md", ".yml", ".yaml", ".toml", ".json", ".txt", ".html", ".htm", ".css", ".js", ".mjs", ".cjs", ".svg", ".xml", ".ts", ".tsx", ".jsx", ".vue", ".svelte", ".sql", ".sh", ".ps1", ".ini", ".cfg", ".properties", ".tf", ".hcl"}
+    extensions = {".md", ".yml", ".yaml", ".toml", ".json", ".txt", ".html", ".htm", ".css", ".js", ".mjs", ".cjs", ".svg", ".xml", ".ts", ".tsx", ".jsx", ".vue", ".svelte", ".sql", ".sh", ".ps1", ".ini", ".cfg", ".properties", ".tf", ".hcl", ".py", ".pyi", ".java", ".kt", ".kts", ".go", ".rs", ".rb", ".php", ".cs", ".c", ".h", ".cc", ".cpp", ".hpp", ".swift", ".dart", ".scala", ".groovy", ".gradle", ".ex", ".exs", ".erl", ".hrl", ".clj", ".cljs", ".lua", ".pl", ".pm", ".r", ".m", ".mm", ".astro", ".dockerfile"}
     legacy_name = re.compile(r"\bODEI[\s_-]+Quant\b", flags=re.IGNORECASE)
     source_filenames = (
         "ODEI_Quant_Complete_Platform_Blueprint.docx",
         "ODEI_Quant_Complete_Platform_Blueprint_v2.0.docx",
     )
     for source in sorted(root.rglob("*")):
-        if not source.is_file() or source.suffix.lower() not in extensions:
+        if source.is_symlink() or not source.is_file():
+            continue
+        if source.suffix.lower() not in extensions and source.name.lower() not in {"dockerfile", "containerfile", "makefile"}:
             continue
         if ".git" in source.parts:
             continue
