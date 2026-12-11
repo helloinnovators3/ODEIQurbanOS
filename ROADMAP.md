@@ -75,3 +75,6 @@ These counts describe the supplied target inventory and verified repository impl
 ## Change control
 
 Update this roadmap and module register together whenever status changes. A module is Built only when working functionality is merged and its acceptance criteria pass with evidence. A proposed blueprint, design, UI or placeholder is not implementation evidence.
+
+
+- [x] Add structural regression checks for accessible names on prototype buttons and input controls; production accessibility conformance and assistive-technology validation remain outstanding.
