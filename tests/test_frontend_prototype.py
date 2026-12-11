@@ -114,6 +114,13 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertLess(close_helper, initial_route)
         self.assertIn("if(initialPage)window.setPage(initialPage,{updateHistory:false})", self.html)
 
+    def test_programmatic_navigation_rejects_unknown_route_names(self):
+        self.assertIn("const knownPages=new Set(", self.html)
+        self.assertIn("modules.forEach(module=>{knownPages.add(module[0]);knownPages.add(module[1]);})", self.html)
+        self.assertIn("if(typeof name!=='string'||!knownPages.has(name))return false", self.html)
+        self.assertIn("return requested&&knownPages.has(requested)?requested:null", self.html)
+        self.assertIn("return true;", self.html)
+
     def test_frontend_navigation_supports_deep_links_and_browser_history(self):
         self.assertIn("function pageFromLocation()", self.html)
         self.assertIn("new URLSearchParams(location.hash.slice(1))", self.html)
