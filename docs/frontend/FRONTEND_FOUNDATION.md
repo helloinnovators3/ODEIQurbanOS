@@ -154,3 +154,8 @@ These behaviors improve prototype accessibility and discoverability only. They d
 ## Semantic control hardening (2026-12-10)
 
 All interactive buttons explicitly declare `type="button"`, and all inputs declare their intended `type`. Regression coverage checks explicit control types, unique document IDs and valid in-page fragment targets. This avoids accidental form-submit semantics if forms are introduced later and catches broken navigation anchors. These checks do not imply that prototype controls are connected to backend actions.
+
+
+## Accessible control naming
+
+The prototype's structural test suite also checks that every button has visible text or an explicit accessible naming attribute, and every input has an accessible label reference. This is a lightweight regression guard; manual assistive-technology testing remains necessary before production release.
