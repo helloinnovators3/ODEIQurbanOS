@@ -179,3 +179,8 @@ The responsive navigation drawer includes a dedicated close control, a dismissib
 ## Accessible global-search interaction
 
 The global module search exposes combobox/listbox semantics, announces empty-result status, tracks the focused option, supports Arrow Up/Down and Home/End navigation, returns focus to the input at the start of the result list, and closes when keyboard focus leaves the search controls. Search remains local to the static 24-module prototype registry; it is not a backend search service.
+
+
+## Initialization-order regression guard
+
+Initial URL deep links are applied only after the mobile navigation controls and drawer helpers are initialized. This prevents a valid `#page=` deep link from calling drawer cleanup while its control references are still in the JavaScript temporal dead zone. A regression test locks down the initialization order.

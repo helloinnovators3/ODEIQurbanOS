@@ -106,6 +106,14 @@ class FrontendPrototypeTests(unittest.TestCase):
                 self.assertIn(target, identifiers)
 
 
+    def test_initial_deep_link_runs_after_mobile_navigation_controls_initialize(self):
+        menu_controls = self.html.index("const menuButton=document.getElementById('menuBtn')")
+        close_helper = self.html.index("function closeMobileNavigation(restoreFocus=true)")
+        initial_route = self.html.index("const initialPage=pageFromLocation()")
+        self.assertLess(menu_controls, initial_route)
+        self.assertLess(close_helper, initial_route)
+        self.assertIn("if(initialPage)window.setPage(initialPage,{updateHistory:false})", self.html)
+
     def test_frontend_navigation_supports_deep_links_and_browser_history(self):
         self.assertIn("function pageFromLocation()", self.html)
         self.assertIn("new URLSearchParams(location.hash.slice(1))", self.html)
