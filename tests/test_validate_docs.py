@@ -77,6 +77,17 @@ class RepositoryValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "required document missing or empty"):
                 validator.validate_required_files(root)
 
+    def test_required_files_reject_symlinked_required_document(self):
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
+            root = Path(directory)
+            self.make_required_tree(root)
+            external = Path(outside) / "README.md"
+            external.write_text("external content", encoding="utf-8")
+            (root / "README.md").unlink()
+            (root / "README.md").symlink_to(external)
+            with self.assertRaisesRegex(ValueError, "symlinked"):
+                validator.validate_required_files(root)
+
     def test_required_files_include_validator_and_test_suite(self):
         self.assertIn("scripts/validate_docs.py", validator.REQUIRED)
         self.assertIn("tests/test_validate_docs.py", validator.REQUIRED)
@@ -96,6 +107,16 @@ class RepositoryValidationTests(unittest.TestCase):
             (root / "README.md").write_text("# Another project", encoding="utf-8")
             (root / "CONTRIBUTING.md").write_text("Project workflow", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "does not identify"):
+                validator.validate_project_identity(root)
+
+    def test_project_identity_rejects_symlinked_identity_document(self):
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
+            root = Path(directory)
+            (root / "CONTRIBUTING.md").write_text("Project workflow", encoding="utf-8")
+            external = Path(outside) / "README.md"
+            external.write_text("# ODEIQurbanOS", encoding="utf-8")
+            (root / "README.md").symlink_to(external)
+            with self.assertRaisesRegex(ValueError, "symlinked"):
                 validator.validate_project_identity(root)
 
     def test_canonical_identity_rejects_legacy_name_in_any_project_document(self):
@@ -186,6 +207,14 @@ class RepositoryValidationTests(unittest.TestCase):
             (root / "README.md").write_text("# Project", encoding="utf-8")
             (docs / "guide.md").write_text("[home](../README.md) [external](https://example.com)", encoding="utf-8")
             self.assertEqual(validator.validate_markdown_links(root), 1)
+
+    def test_markdown_link_scanner_skips_symlinked_markdown_sources(self):
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
+            root = Path(directory)
+            external = Path(outside) / "external.md"
+            external.write_text("[missing](./not-in-repository.md)", encoding="utf-8")
+            (root / "linked.md").symlink_to(external)
+            self.assertEqual(validator.validate_markdown_links(root), 0)
 
     def test_markdown_links_reject_missing_local_target(self):
         with tempfile.TemporaryDirectory() as directory:
