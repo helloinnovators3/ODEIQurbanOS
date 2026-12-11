@@ -255,9 +255,6 @@ window.addEventListener('popstate',()=>{
  if(page)window.setPage(page,{updateHistory:false});
  else if(!location.hash)renderOverview();
 });
-const initialPage=pageFromLocation();
-if(initialPage)window.setPage(initialPage,{updateHistory:false});
-
 const workspace=document.getElementById('workspaceSelect');
 if(workspace){workspace.addEventListener('change',()=>{const perspective=workspace.value;const labels={'Personal Trader':'Overview','Quant Research':'Research Lab','Strategy Developer':'Strategy Studio','Institutional':'Institutional','Platform Administration':'MAD Dashboard','Compliance & Risk':'Risk Centre'};window.setPage(labels[perspective]);});}
 
@@ -281,6 +278,10 @@ function openMobileNavigation(){
  document.body.style.overflow='hidden';
  closeMenuButton.focus();
 }
+
+// Apply an initial deep link only after navigation controls and helpers exist.
+const initialPage=pageFromLocation();
+if(initialPage)window.setPage(initialPage,{updateHistory:false});
 const searchInput=document.getElementById('globalSearch');
 const searchResults=document.getElementById('globalSearchResults');
 function closeSearch(){searchResults.hidden=true;searchInput.setAttribute('aria-expanded','false');searchResults.querySelectorAll('[role="option"]').forEach(option=>option.setAttribute('aria-selected','false'));}
