@@ -240,6 +240,24 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn("event.key==='ArrowDown'", self.html)
         self.assertIn("event.key==='Escape'", self.html)
 
+    def test_primary_action_accent_contrast_meets_wcag_aa_in_both_themes(self):
+        def luminance(color):
+            channels = [int(color[index:index + 2], 16) / 255 for index in (1, 3, 5)]
+            linear = [value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in channels]
+            return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+        dark = re.search(r":root\\{[^}]*--accent:(#[0-9a-fA-F]{6});--accent-contrast:(#[0-9a-fA-F]{6})", self.html)
+        light = re.search(r':root\\[data-theme="light"\\]\\{[^}]*--accent:(#[0-9a-fA-F]{6});--accent-contrast:(#[0-9a-fA-F]{6})', self.html)
+        self.assertIsNotNone(dark, "Dark theme must declare accent and contrast tokens")
+        self.assertIsNotNone(light, "Light theme must declare accent and contrast tokens")
+
+        for theme, match in (("dark", dark), ("light", light)):
+            foreground, background = match.groups()[1], match.groups()[0]
+            values = sorted((luminance(foreground), luminance(background)))
+            contrast = (values[1] + 0.05) / (values[0] + 0.05)
+            with self.subTest(theme=theme):
+                self.assertGreaterEqual(contrast, 4.5, "Primary action text must meet WCAG AA contrast")
+
     def test_primary_actions_keep_contrast_in_both_color_themes(self):
         self.assertIn("--accent-contrast:#071321", self.html)
         self.assertIn("--accent-contrast:#ffffff", self.html)
