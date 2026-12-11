@@ -246,14 +246,15 @@ function renderOverview(){
  root.focus();
 }
 
+const knownPages=new Set([...document.querySelectorAll('.nav button[data-page]')].map(button=>button.dataset.page));
+modules.forEach(module=>{knownPages.add(module[0]);knownPages.add(module[1]);});
 function pageFromLocation(){
  const params=new URLSearchParams(location.hash.slice(1));
  const requested=params.get('page');
- if(!requested)return null;
- const known=[...document.querySelectorAll('.nav button[data-page]')].map(button=>button.dataset.page);
- return known.includes(requested)||modules.some(module=>module[0]===requested||module[1]===requested)?requested:null;
+ return requested&&knownPages.has(requested)?requested:null;
 }
 window.setPage=function(name,options={}){
+ if(typeof name!=='string'||!knownPages.has(name))return false;
  const updateHistory=options.updateHistory!==false;
  if(name==='Overview')renderOverview();
  else renderPageWithoutHistory(name);
@@ -262,6 +263,7 @@ window.setPage=function(name,options={}){
   const nextHash=name==='Overview'?'':'#page='+encodeURIComponent(name);
   if(location.hash!==nextHash)history.pushState({page:name},'',nextHash||location.pathname+location.search);
  }
+ return true;
 };
 window.addEventListener('popstate',()=>{
  const page=pageFromLocation();
