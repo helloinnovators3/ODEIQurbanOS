@@ -105,6 +105,15 @@ class FrontendPrototypeTests(unittest.TestCase):
             with self.subTest(fragment=target):
                 self.assertIn(target, identifiers)
 
+
+    def test_frontend_navigation_supports_deep_links_and_browser_history(self):
+        self.assertIn("function pageFromLocation()", self.html)
+        self.assertIn("new URLSearchParams(location.hash.slice(1))", self.html)
+        self.assertIn("history.pushState({page:name}", self.html)
+        self.assertIn("window.addEventListener('popstate'", self.html)
+        self.assertIn("window.setPage(initialPage,{updateHistory:false})", self.html)
+        self.assertIn("options.updateHistory!==false", self.html)
+
     def test_buttons_and_inputs_have_accessible_names(self):
         buttons = re.findall(
             r'<button\b([^>]*)>([\s\S]*?)</button>',
