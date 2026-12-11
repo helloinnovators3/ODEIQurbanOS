@@ -59,10 +59,10 @@ def validate_required_files(root: Path = ROOT) -> None:
     root = root.resolve()
     for relative in REQUIRED:
         path = root / relative
-        if path.is_symlink() or not path.is_file():
-            raise ValueError(f"required document missing, empty or symlinked: {relative}")
-        if not path.read_text(encoding="utf-8").strip():
-            raise ValueError(f"required document missing, empty or symlinked: {relative}")
+        if path.is_symlink():
+            raise ValueError(f"required document symlink is not allowed: {relative}")
+        if not path.is_file() or not path.read_text(encoding="utf-8").strip():
+            raise ValueError(f"required document missing or empty: {relative}")
 
 
 def validate_project_identity(root: Path = ROOT) -> None:
