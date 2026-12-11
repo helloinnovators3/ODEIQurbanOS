@@ -316,8 +316,7 @@ searchResults.addEventListener('keydown',event=>{
   focusSearchOption(next);
  }
 });
-const topActions=document.querySelector('.top-actions');
-topActions.addEventListener('focusout',event=>{if(!topActions.contains(event.relatedTarget))closeSearch();});
+document.addEventListener('focusin',event=>{if(!searchInput.contains(event.target)&&!searchResults.contains(event.target))closeSearch();});
 document.addEventListener('click',event=>{if(!event.target.closest('.top-actions'))closeSearch();});
 menuButton.addEventListener('click',()=>{
  if(sidebar.classList.contains('open'))closeMobileNavigation();
