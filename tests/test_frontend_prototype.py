@@ -246,8 +246,8 @@ class FrontendPrototypeTests(unittest.TestCase):
             linear = [value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in channels]
             return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
 
-        dark = re.search(r":root\\{[^}]*--accent:(#[0-9a-fA-F]{6});--accent-contrast:(#[0-9a-fA-F]{6})", self.html)
-        light = re.search(r':root\\[data-theme="light"\\]\\{[^}]*--accent:(#[0-9a-fA-F]{6});--accent-contrast:(#[0-9a-fA-F]{6})', self.html)
+        dark = re.search(r":root\{[^}]*--accent:(#[0-9a-fA-F]{6});--accent-contrast:(#[0-9a-fA-F]{6})", self.html)
+        light = re.search(r':root\[data-theme="light"\]\{[^}]*--accent:(#[0-9a-fA-F]{6});--accent-contrast:(#[0-9a-fA-F]{6})', self.html)
         self.assertIsNotNone(dark, "Dark theme must declare accent and contrast tokens")
         self.assertIsNotNone(light, "Light theme must declare accent and contrast tokens")
 
