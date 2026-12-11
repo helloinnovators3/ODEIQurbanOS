@@ -306,37 +306,91 @@ const initialPage=pageFromLocation();
 if(initialPage)window.setPage(initialPage,{updateHistory:false});
 const searchInput=document.getElementById('globalSearch');
 const searchResults=document.getElementById('globalSearchResults');
-function closeSearch(){searchResults.hidden=true;searchInput.setAttribute('aria-expanded','false');searchResults.querySelectorAll('[role="option"]').forEach(option=>option.setAttribute('aria-selected','false'));}
-function focusSearchOption(index){const options=[...searchResults.querySelectorAll('[role="option"]')];options.forEach((option,i)=>option.setAttribute('aria-selected',String(i===index)));if(options[index])options[index].focus();}
+let activeSearchIndex=-1;
+function closeSearch(){
+ searchResults.hidden=true;
+ searchInput.setAttribute('aria-expanded','false');
+ searchInput.removeAttribute('aria-activedescendant');
+ activeSearchIndex=-1;
+ searchResults.querySelectorAll('[role="option"]').forEach(option=>option.setAttribute('aria-selected','false'));
+}
+function setActiveSearchOption(index){
+ const options=[...searchResults.querySelectorAll('[role="option"]')];
+ if(!options.length){activeSearchIndex=-1;searchInput.removeAttribute('aria-activedescendant');return;}
+ activeSearchIndex=Math.max(0,Math.min(index,options.length-1));
+ options.forEach((option,i)=>option.setAttribute('aria-selected',String(i===activeSearchIndex)));
+ const active=options[activeSearchIndex];
+ searchInput.setAttribute('aria-activedescendant',active.id);
+ active.scrollIntoView({block:'nearest'});
+}
 function renderGlobalSearch(){
  const query=searchInput.value.trim().toLowerCase();
  searchResults.replaceChildren();
+ activeSearchIndex=-1;
+ searchInput.removeAttribute('aria-activedescendant');
  if(!query){closeSearch();return;}
  const matches=modules.filter(module=>module.join(' ').toLowerCase().includes(query)).slice(0,8);
- if(!matches.length){const empty=document.createElement('div');empty.className='search-empty';empty.setAttribute('role','status');empty.setAttribute('aria-live','polite');empty.textContent='No matching modules. Try an OQ ID or module name.';searchResults.appendChild(empty);}
+ if(!matches.length){
+  const empty=document.createElement('div');
+  empty.className='search-empty';
+  empty.setAttribute('role','status');
+  empty.setAttribute('aria-live','polite');
+  empty.textContent='No matching modules. Try an OQ ID or module name.';
+  searchResults.appendChild(empty);
+ }
  matches.forEach(module=>{
-  const option=document.createElement('button');option.type='button';option.className='search-result';option.setAttribute('role','option');option.setAttribute('aria-selected','false');option.dataset.page=module[1];option.addEventListener('focus',()=>{searchResults.querySelectorAll('[role="option"]').forEach(item=>item.setAttribute('aria-selected',String(item===option)));});
-  const code=document.createElement('code');code.textContent=module[0];const name=document.createElement('span');name.textContent=module[1];
-  option.append(code,name);searchResults.appendChild(option);
+  const option=document.createElement('div');
+  option.id='globalSearchOption-'+module[0];
+  option.className='search-result';
+  option.setAttribute('role','option');
+  option.setAttribute('aria-selected','false');
+  option.dataset.page=module[1];
+  const code=document.createElement('code');
+  code.textContent=module[0];
+  const name=document.createElement('span');
+  name.textContent=module[1];
+  option.append(code,name);
+  searchResults.appendChild(option);
  });
- searchResults.hidden=false;searchInput.setAttribute('aria-expanded','true');
+ searchResults.hidden=false;
+ searchInput.setAttribute('aria-expanded','true');
 }
 searchInput.addEventListener('input',renderGlobalSearch);
 searchInput.addEventListener('keydown',event=>{
- if(event.key==='Escape'){event.preventDefault();searchInput.value='';renderGlobalSearch();searchInput.focus();return;}
- if(event.key==='ArrowDown'&&!searchResults.hidden){const first=searchResults.querySelector('button');if(first){event.preventDefault();focusSearchOption(0);}}
- if(event.key==='Enter'&&!searchResults.hidden){const first=searchResults.querySelector('button');if(first){event.preventDefault();first.click();searchInput.value='';closeSearch();searchInput.focus();}}
-});
-searchResults.addEventListener('click',event=>{if(event.target.closest('button')){searchInput.value='';closeSearch();}});
-searchResults.addEventListener('keydown',event=>{
- const options=[...searchResults.querySelectorAll('button')];
- const index=options.indexOf(document.activeElement);
- if(event.key==='Escape'){event.preventDefault();closeSearch();searchInput.focus();return;}
- if(event.key==='ArrowDown'||event.key==='ArrowUp'||event.key==='Home'||event.key==='End'){
+ if(event.key==='Escape'&&!searchResults.hidden){
   event.preventDefault();
-  if(event.key==='ArrowUp'&&index<=0){closeSearch();searchInput.focus();return;}
-  const next=event.key==='Home'?0:event.key==='End'?options.length-1:event.key==='ArrowDown'?Math.min(index+1,options.length-1):Math.max(index-1,0);
-  focusSearchOption(next);
+  searchInput.value='';
+  closeSearch();
+  return;
+ }
+ if(event.key==='ArrowDown'||event.key==='ArrowUp'||event.key==='Home'||event.key==='End'){
+  if(searchResults.hidden&&searchInput.value.trim())renderGlobalSearch();
+  const options=searchResults.querySelectorAll('[role="option"]');
+  if(!options.length)return;
+  event.preventDefault();
+  const next=event.key==='Home'?0:event.key==='End'?options.length-1:
+   event.key==='ArrowDown'?Math.min(activeSearchIndex+1,options.length-1):
+   activeSearchIndex<0?options.length-1:Math.max(activeSearchIndex-1,0);
+  setActiveSearchOption(next);
+  return;
+ }
+ if(event.key==='Enter'&&!searchResults.hidden&&activeSearchIndex>=0){
+  const option=searchResults.querySelectorAll('[role="option"]')[activeSearchIndex];
+  if(option){
+   event.preventDefault();
+   window.setPage(option.dataset.page);
+   searchInput.value='';
+   closeSearch();
+  }
+ }
+});
+searchResults.addEventListener('click',event=>{
+ const option=event.target.closest('[role="option"]');
+ if(option){
+  window.setPage(option.dataset.page);
+  searchInput.value='';
+  closeSearch();
+  searchInput.focus();
  }
 });
 document.addEventListener('focusin',event=>{if(!searchInput.contains(event.target)&&!searchResults.contains(event.target))closeSearch();});
