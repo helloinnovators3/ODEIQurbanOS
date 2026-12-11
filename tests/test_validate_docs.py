@@ -152,6 +152,24 @@ class RepositoryValidationTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "non-canonical project identity"):
                     validator.validate_canonical_project_identity(root)
 
+    def test_canonical_identity_scans_extensionless_build_files(self):
+        for filename in ("Dockerfile", "Containerfile", "Makefile"):
+            with self.subTest(filename=filename), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / filename).write_text(
+                    f"LABEL product={legacy_product_name()}", encoding="utf-8"
+                )
+                with self.assertRaisesRegex(ValueError, "non-canonical project identity"):
+                    validator.validate_canonical_project_identity(root)
+
+    def test_canonical_identity_skips_symlinks_to_external_files(self):
+        with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as outside:
+            root = Path(directory)
+            external = Path(outside) / "outside.py"
+            external.write_text(legacy_product_name(), encoding="utf-8")
+            (root / "linked.py").symlink_to(external)
+            validator.validate_canonical_project_identity(root)
+
     def test_canonical_identity_matching_is_case_insensitive_and_accepts_separators(self):
         for legacy_name in (legacy_product_name().lower(), legacy_product_name("_"), legacy_product_name("-")):
             with self.subTest(legacy_name=legacy_name), tempfile.TemporaryDirectory() as directory:
