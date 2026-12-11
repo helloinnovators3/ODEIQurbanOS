@@ -144,9 +144,16 @@ function applyTheme(theme){
  themeButton.title=nextLabel;
  themeButton.textContent=selected==="light"?"☾":"☼";
 }
-const preferredTheme=window.matchMedia?.("(prefers-color-scheme: light)").matches?"light":"dark";
-applyTheme(preferredTheme);
-themeButton.addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="light"?"dark":"light"));
+const systemTheme=window.matchMedia?.("(prefers-color-scheme: light)");
+let themeOverridden=false;
+applyTheme(systemTheme?.matches?"light":"dark");
+systemTheme?.addEventListener("change",event=>{
+ if(!themeOverridden)applyTheme(event.matches?"light":"dark");
+});
+themeButton.addEventListener("click",()=>{
+ themeOverridden=true;
+ applyTheme(document.documentElement.dataset.theme==="light"?"dark":"light");
+});
 
 moduleCards();
 </script>
