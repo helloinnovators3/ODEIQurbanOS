@@ -113,3 +113,6 @@ Update this roadmap and module register together whenever status changes. A modu
 
 
 - [x] Correct global search to the combobox/listbox active-descendant interaction pattern: keep DOM focus in the input, announce the active option, support Arrow/Home/End/Enter/Escape, and retain pointer selection. Add regression coverage.
+
+
+- [x] Remove duplicate inclusion of the mobile drawer close button in the focus-trap sequence and add a regression assertion for unique focus order.

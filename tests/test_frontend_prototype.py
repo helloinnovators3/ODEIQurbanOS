@@ -198,6 +198,8 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn("function openMobileNavigation()", self.html)
         self.assertIn("function closeMobileNavigation(restoreFocus=true)", self.html)
         self.assertIn("sidebar.addEventListener('keydown'", self.html)
+        self.assertIn("const focusable=[...sidebar.querySelectorAll(", self.html)
+        self.assertNotIn("const focusable=[closeMenuButton,...sidebar.querySelectorAll(", self.html)
         self.assertIn("event.shiftKey&&document.activeElement===first", self.html)
         self.assertIn("document.activeElement===last", self.html)
         self.assertIn("sidebarBackdrop.addEventListener('click'", self.html)
