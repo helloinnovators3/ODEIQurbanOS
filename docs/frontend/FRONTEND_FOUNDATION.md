@@ -149,3 +149,8 @@ The browser prototype includes the following implemented navigation behaviors, c
 - Empty search results are communicated without changing module status or implying that any service is connected.
 
 These behaviors improve prototype accessibility and discoverability only. They do not implement authentication, authorization, production routing, backend search or application-module acceptance.
+
+
+## Semantic control hardening (2026-12-10)
+
+All interactive buttons explicitly declare `type="button"`, and all inputs declare their intended `type`. Regression coverage checks explicit control types, unique document IDs and valid in-page fragment targets. This avoids accidental form-submit semantics if forms are introduced later and catches broken navigation anchors. These checks do not imply that prototype controls are connected to backend actions.
