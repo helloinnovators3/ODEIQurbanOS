@@ -127,4 +127,4 @@ Update this roadmap and module register together whenever status changes. A modu
 - [x] Preserve a visible focus indicator on the page heading when focus is moved to the content root by skip navigation/history restoration or directly to a destination heading; add regression coverage.
 
 
-- [x] Strengthen MAC demo-data regression coverage to verify all seven lifecycle actions are generated with the exact disabled, unavailable-backend button template; prevent unrelated disabled controls from satisfying the safety assertion.
+- [x] Strengthen MAC demo-data regression coverage to verify both MAC demo-data surfaces independently, requiring all seven lifecycle actions to use the exact disabled, unavailable-backend button template.
