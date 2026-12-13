@@ -26,6 +26,43 @@ test("overview actions and module-card drill-downs use the shared router", async
   await expect(page).toHaveURL(/#page=AI%20Quant%20Engine$/);
 });
 
+test("all 24 module cards open their corresponding drill-down screens", async ({ page }) => {
+  const modules = [
+    ["OQ-01", "Quant Core"],
+    ["OQ-02", "Identity & Access"],
+    ["OQ-03", "Quant Administration"],
+    ["OQ-04", "Compliance & Governance"],
+    ["OQ-05", "Market Data Engine"],
+    ["OQ-06", "Market Intelligence"],
+    ["OQ-07", "Technical Analysis"],
+    ["OQ-08", "Quant Research Lab"],
+    ["OQ-09", "AI Quant Engine"],
+    ["OQ-10", "Strategy Studio"],
+    ["OQ-11", "Algorithmic Trading Engine"],
+    ["OQ-12", "Arbitrage Engine"],
+    ["OQ-13", "Backtesting Engine"],
+    ["OQ-14", "Paper Trading"],
+    ["OQ-15", "Order Management System"],
+    ["OQ-16", "Exchange & Broker Gateway"],
+    ["OQ-17", "Portfolio Management"],
+    ["OQ-18", "Risk Management Engine"],
+    ["OQ-19", "Quant Ledger"],
+    ["OQ-20", "Treasury & Settlement"],
+    ["OQ-21", "Strategy Marketplace"],
+    ["OQ-22", "Developer Platform"],
+    ["OQ-23", "Subscription & Billing"],
+    ["OQ-24", "Institutional & White Label"],
+  ];
+
+  for (const [id, name] of modules) {
+    await page.locator(`[data-module="${id}"]`).click();
+    await expect(page.getByRole("heading", { name, level: 1 })).toBeVisible();
+    expect(await page.evaluate(() => location.hash)).toBe(`#page=${encodeURIComponent(name)}`);
+    await page.goBack();
+    await expect(page.getByRole("heading", { name: "Good morning", level: 1 })).toBeVisible();
+  }
+});
+
 test("global search opens a module and preserves route history", async ({ page }) => {
   const search = page.getByRole("combobox", { name: "Search all 24 modules" });
   await search.fill("OQ-09");
