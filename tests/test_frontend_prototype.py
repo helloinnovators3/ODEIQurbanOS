@@ -321,6 +321,23 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn(".skip-link{", self.html)
         self.assertIn("background:var(--accent);color:var(--accent-contrast)", self.html)
 
+    def test_theme_and_accessibility_preferences_persist_locally(self):
+        self.assertIn('window.odeiPreferences={', self.html)
+        self.assertIn('window.localStorage.getItem("odeiqurbanos.ui."+key)', self.html)
+        self.assertIn('window.localStorage.setItem("odeiqurbanos.ui."+key,value)', self.html)
+        self.assertIn('if(!["system","light","dark"].includes(preference))return false', self.html)
+        for control in ("preferenceTheme", "preferenceWorkspace", "preferenceCompact", "preferenceReducedMotion"):
+            with self.subTest(control=control):
+                self.assertIn(f'id="{control}"', self.html)
+        self.assertIn('window.odeiPreferences.set("density"', self.html)
+        self.assertIn('window.odeiPreferences.set("motion"', self.html)
+        self.assertIn("No credentials, account data or financial information are stored", self.html)
+
+    def test_invalid_browser_history_routes_restore_overview(self):
+        self.assertIn("window.addEventListener('popstate'", self.html)
+        self.assertIn("else{\\n  renderOverview();\\n  if(location.hash)history.replaceState", self.html)
+        self.assertIn("location.pathname+location.search", self.html)
+
     def test_theme_respects_system_preference_and_exposes_toggle_state(self):
         self.assertIn('id="themeBtn"', self.html)
         self.assertIn('aria-pressed="false"', self.html)
