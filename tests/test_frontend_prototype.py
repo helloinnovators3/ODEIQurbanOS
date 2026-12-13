@@ -334,6 +334,12 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn("window.odeiPreferences.set('motion'", self.html)
         self.assertIn("No credentials, account data or financial information are stored", self.html)
 
+    def test_all_delegated_frontend_navigation_uses_the_history_aware_router(self):
+        self.assertIn("window.setPage(nav.dataset.page)", self.html)
+        self.assertIn("if(found)window.setPage(found[1])", self.html)
+        self.assertNotIn("setPage(nav.dataset.page)", self.html.replace("window.setPage(nav.dataset.page)", ""))
+        self.assertNotIn("if(found)setPage(found[1])", self.html)
+
     def test_invalid_browser_history_routes_restore_overview(self):
         self.assertIn("window.addEventListener('popstate'", self.html)
         self.assertIn("else{\n  renderOverview();\n  if(location.hash)history.replaceState", self.html)
