@@ -170,3 +170,10 @@ Update this roadmap and module register together whenever status changes. A modu
 - This advances the browser-only frontend prototype. It does not provide account-synced settings, authentication, backend authorization or production application integration; module accounting remains unchanged at 0/24.
 
 - [x] Route all delegated overview and module-card navigation through the shared history-aware router; add a regression check so page clicks cannot bypass URL history and focus/state normalization.
+
+
+## Browser-level frontend verification — 2026-12-13
+
+- Added a dedicated Chromium end-to-end suite for primary navigation/history, overview actions, module-card drill-down, global search, workspace perspectives, persistent display preferences, invalid-route recovery, mobile drawer focus/Escape behavior and disabled MAC demo-data controls.
+- Added a path-filtered GitHub Actions workflow with pinned Playwright tooling, isolated static server and Chromium execution.
+- These tests validate real browser interactions in the current prototype. Production frontend implementation, authenticated API integration and full assistive-technology certification remain outstanding; module accounting remains 0/24.
