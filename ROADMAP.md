@@ -181,3 +181,5 @@ Update this roadmap and module register together whenever status changes. A modu
 - [x] Add real-browser responsive regression coverage for all 24 module screens at 320px and Overview at 390px, 768px, 1024px and 1440px; assert page-level overflow remains contained.
 
 - [x] Normalize unknown initial deep links to Overview during startup and add structural plus Chromium regression coverage; invalid browser-history routes already recover to the same safe default.
+
+- [x] Apply the saved default workspace as the clean-start landing screen while giving valid deep links precedence; add Chromium coverage for both paths.
