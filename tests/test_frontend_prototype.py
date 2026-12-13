@@ -340,6 +340,11 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertNotIn("setPage(nav.dataset.page)", self.html.replace("window.setPage(nav.dataset.page)", ""))
         self.assertNotIn("if(found)setPage(found[1])", self.html)
 
+    def test_invalid_initial_deep_links_are_normalized_to_overview(self):
+        self.assertIn("const initialPage=pageFromLocation()", self.html)
+        self.assertIn("else if(location.hash)history.replaceState", self.html)
+        self.assertIn("location.pathname+location.search", self.html)
+
     def test_invalid_browser_history_routes_restore_overview(self):
         self.assertIn("window.addEventListener('popstate'", self.html)
         self.assertIn("else{\n  renderOverview();\n  if(location.hash)history.replaceState", self.html)
