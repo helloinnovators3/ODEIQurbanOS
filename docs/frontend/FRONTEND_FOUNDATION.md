@@ -252,3 +252,8 @@ All delegated navigation controls, including overview actions and module-card dr
 ## Real-browser regression coverage
 
 A dedicated Chromium end-to-end suite exercises actual browser interactions rather than source-string checks alone. It covers sidebar navigation and browser history, all 24 module-card drill-downs, overview actions, global search, workspace selection, persistent local preferences, invalid-history recovery, mobile drawer keyboard behavior and the fail-closed MAC demo-data controls. The isolated suite is run as a separate job in `.github/workflows/repository-docs.yml` with pinned Playwright tooling on pull requests and pushes to `main`. It validates the current browser-only prototype; it does not certify production accessibility, authentication, backend integration or financial services.
+
+
+### Responsive browser coverage
+
+The Chromium suite now visits every OQ-01–OQ-24 module screen at a 320px viewport and checks that the document itself does not horizontally overflow. It also checks Overview at common mobile, tablet and desktop breakpoints. Wide tables and code samples may scroll within their own labelled/contained regions; they must not force page-level horizontal scrolling.
