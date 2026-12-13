@@ -314,6 +314,31 @@ class FrontendPrototypeTests(unittest.TestCase):
             with self.subTest(theme=theme):
                 self.assertGreaterEqual(contrast, 4.5, "Primary action text must meet WCAG AA contrast")
 
+    def test_semantic_text_tokens_meet_wcag_aa_on_primary_surfaces(self):
+        def luminance(color):
+            value = color.lstrip("#")
+            if len(value) == 3:
+                value = "".join(channel * 2 for channel in value)
+            channels = [int(value[index:index + 2], 16) / 255 for index in (0, 2, 4)]
+            linear = [channel / 12.92 if channel <= 0.04045 else ((channel + 0.055) / 1.055) ** 2.4 for channel in channels]
+            return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+        dark = re.search(r":root\\{([^}]*)\\}", self.html)
+        light = re.search(r':root\\[data-theme="light"\\]\\{([^}]*)\\}', self.html)
+        self.assertIsNotNone(dark, "Dark theme tokens must exist")
+        self.assertIsNotNone(light, "Light theme tokens must exist")
+
+        for theme, match in (("dark", dark), ("light", light)):
+            tokens = dict(re.findall(r"(--[a-z0-9-]+):(#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?)", match.group(1)))
+            for foreground_name in ("--text", "--muted", "--accent", "--accent2", "--warning", "--danger"):
+                for background_name in ("--bg", "--surface", "--surface2"):
+                    with self.subTest(theme=theme, foreground=foreground_name, background=background_name):
+                        foreground = luminance(tokens[foreground_name])
+                        background = luminance(tokens[background_name])
+                        lighter, darker = sorted((foreground, background), reverse=True)
+                        contrast = (lighter + 0.05) / (darker + 0.05)
+                        self.assertGreaterEqual(contrast, 4.5, "Semantic text color must meet WCAG AA contrast")
+
     def test_primary_actions_keep_contrast_in_both_color_themes(self):
         self.assertIn("--accent-contrast:#071321", self.html)
         self.assertIn("--accent-contrast:#ffffff", self.html)
