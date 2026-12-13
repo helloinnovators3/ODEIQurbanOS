@@ -362,6 +362,7 @@ function openMobileNavigation(){
 const initialPage=pageFromLocation();
 if(initialPage)window.setPage(initialPage,{updateHistory:false});
 else if(location.hash)history.replaceState({page:'Overview'},'',location.pathname+location.search);
+else if(savedWorkspace)window.setPage(workspaceLabels[savedWorkspace],{updateHistory:false});
 const searchInput=document.getElementById('globalSearch');
 const searchResults=document.getElementById('globalSearchResults');
 let activeSearchIndex=-1;
