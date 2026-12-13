@@ -267,3 +267,8 @@ Unknown or malformed initial `#page=` fragments are normalized to the Overview U
 ### Default workspace landing behavior
 
 The saved browser-local workspace perspective now becomes the landing screen on a clean startup without a URL route. An explicit valid deep link takes precedence, and an invalid deep link is normalized to Overview rather than silently redirecting to a saved workspace. This preserves shareable/deep-linked navigation while making the default-workspace setting operational.
+
+
+### Semantic color contrast regression
+
+The frontend test suite now evaluates the semantic foreground tokens (`text`, `muted`, `accent`, `accent2`, `warning` and `danger`) against the main page and card surfaces in both dark and light themes. Each tested text/background pairing must meet the WCAG AA 4.5:1 contrast threshold. This complements the existing primary-action contrast test; it is a token-level regression check, not a substitute for full rendered-page accessibility audits.
