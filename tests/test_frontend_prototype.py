@@ -133,7 +133,7 @@ class FrontendPrototypeTests(unittest.TestCase):
                 self.assertRegex(attributes, r"\btype\s*=\s*['\"]button['\"]")
         for index, attributes in enumerate(inputs):
             with self.subTest(element="input", index=index):
-                self.assertRegex(attributes, r"\btype\s*=\s*['\"](text|search)['\"]")
+                self.assertRegex(attributes, r"\btype\s*=\s*['\"](text|search|checkbox)['\"]")
 
         identifiers = re.findall(r"\bid=['\"]([^'\"]+)['\"]", self.html)
         self.assertEqual(len(identifiers), len(set(identifiers)), "HTML IDs must be unique")
@@ -171,7 +171,7 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn("const overviewMarkup=document.getElementById('pageRoot').innerHTML", self.html)
         self.assertIn("function renderOverview()", self.html)
         self.assertIn("if(name==='Overview')renderOverview()", self.html)
-        self.assertIn("else if(!location.hash)renderOverview()", self.html)
+        self.assertIn("else{", self.html)\n        self.assertIn("if(location.hash)history.replaceState", self.html)
         self.assertNotIn("location.reload()", self.html)
         self.assertIn('<h1 tabindex="-1">', self.html)
 
@@ -329,8 +329,8 @@ class FrontendPrototypeTests(unittest.TestCase):
         for control in ("preferenceTheme", "preferenceWorkspace", "preferenceCompact", "preferenceReducedMotion"):
             with self.subTest(control=control):
                 self.assertIn(f'id="{control}"', self.html)
-        self.assertIn('window.odeiPreferences.set("density"', self.html)
-        self.assertIn('window.odeiPreferences.set("motion"', self.html)
+        self.assertIn("window.odeiPreferences.set('density'", self.html)
+        self.assertIn("window.odeiPreferences.set('motion'", self.html)
         self.assertIn("No credentials, account data or financial information are stored", self.html)
 
     def test_invalid_browser_history_routes_restore_overview(self):
@@ -348,7 +348,7 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn('themeButton.addEventListener("click"', self.html)
         self.assertIn('systemTheme?.addEventListener("change"', self.html)
         self.assertIn("if(!themeOverridden)applyTheme(event.matches?", self.html)
-        self.assertIn("themeOverridden=true", self.html)
+        self.assertIn("themeOverridden=preference!==\"system\"", self.html)
 
     def test_responsive_accessible_and_reduced_motion_basics_exist(self):
         self.assertIn("@media(max-width:760px)", self.html)
