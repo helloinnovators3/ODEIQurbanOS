@@ -237,3 +237,8 @@ Structural regression tests now reject empty `title` naming/description values a
 ## HTML parser correctness for accessibility checks
 
 The structural test parser treats HTML void elements (for example `input`, `img`, `meta` and `br`) as elements without end tags. This prevents subsequent document text from being incorrectly attributed to an empty element ID when validating `aria-labelledby` targets. A focused parser regression test locks down this behavior. This remains source-level structural validation, not a browser accessibility audit.
+
+
+## Persistent browser-only preferences and route recovery
+
+The prototype now offers functional local preferences for color theme (system/light/dark), default workspace perspective, compact information density and reduced motion. Values are stored under a namespaced browser-local key with storage access guarded against unavailable or denied browser storage. Only non-sensitive display preferences are stored; credentials, account details and financial information are excluded. The default workspace changes navigation perspective only and does not grant permissions. Invalid or unknown browser-history fragments restore Overview and are removed from the URL rather than leaving stale content visible. These preferences are local to the current browser and are not synced to an account or backend.
