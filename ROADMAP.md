@@ -183,3 +183,5 @@ Update this roadmap and module register together whenever status changes. A modu
 - [x] Normalize unknown initial deep links to Overview during startup and add structural plus Chromium regression coverage; invalid browser-history routes already recover to the same safe default.
 
 - [x] Apply the saved default workspace as the clean-start landing screen while giving valid deep links precedence; add Chromium coverage for both paths.
+
+- [x] Extend quantitative WCAG AA regression coverage from primary-action text to all semantic text/status color tokens against the main and card surfaces in both themes.
