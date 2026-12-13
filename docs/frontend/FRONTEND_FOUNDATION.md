@@ -262,3 +262,8 @@ The Chromium suite now visits every OQ-01–OQ-24 module screen at a 320px viewp
 ### Invalid initial deep-link recovery
 
 Unknown or malformed initial `#page=` fragments are normalized to the Overview URL during startup. This complements browser-history recovery and ensures the address bar never advertises an unsupported route while the Overview screen is displayed. Structural and Chromium end-to-end regression checks cover both startup and Back/Forward recovery.
+
+
+### Default workspace landing behavior
+
+The saved browser-local workspace perspective now becomes the landing screen on a clean startup without a URL route. An explicit valid deep link takes precedence, and an invalid deep link is normalized to Overview rather than silently redirecting to a saved workspace. This preserves shareable/deep-linked navigation while making the default-workspace setting operational.

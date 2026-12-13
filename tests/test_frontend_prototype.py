@@ -340,6 +340,10 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertNotIn("setPage(nav.dataset.page)", self.html.replace("window.setPage(nav.dataset.page)", ""))
         self.assertNotIn("if(found)setPage(found[1])", self.html)
 
+    def test_saved_default_workspace_is_used_without_a_deep_link(self):
+        self.assertIn("else if(savedWorkspace)window.setPage(workspaceLabels[savedWorkspace],{updateHistory:false})", self.html)
+        self.assertIn("const savedWorkspace=window.odeiPreferences.get('workspace')", self.html)
+
     def test_invalid_initial_deep_links_are_normalized_to_overview(self):
         self.assertIn("const initialPage=pageFromLocation()", self.html)
         self.assertIn("else if(location.hash)history.replaceState", self.html)
