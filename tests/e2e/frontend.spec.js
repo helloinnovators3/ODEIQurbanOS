@@ -144,6 +144,12 @@ test("display preferences persist across reload without storing sensitive data",
   await expect(page.getByLabel("Reduce interface motion")).toBeChecked();
 });
 
+test("unknown initial deep links normalize to Overview", async ({ page }) => {
+  await page.goto("/#page=NotARealModule");
+  await expect(page.getByRole("heading", { name: "Good morning", level: 1 })).toBeVisible();
+  await expect(page).not.toHaveURL(/#page=/);
+});
+
 test("unknown browser-history routes recover to Overview", async ({ page }) => {
   await page.getByRole("button", { name: "Markets" }).click();
   await page.evaluate(() => history.pushState({ page: "invalid" }, "", "#page=NotARealModule"));

@@ -361,6 +361,7 @@ function openMobileNavigation(){
 // Apply an initial deep link only after navigation controls and helpers exist.
 const initialPage=pageFromLocation();
 if(initialPage)window.setPage(initialPage,{updateHistory:false});
+else if(location.hash)history.replaceState({page:'Overview'},'',location.pathname+location.search);
 const searchInput=document.getElementById('globalSearch');
 const searchResults=document.getElementById('globalSearchResults');
 let activeSearchIndex=-1;

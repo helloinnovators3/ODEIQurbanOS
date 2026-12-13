@@ -257,3 +257,8 @@ A dedicated Chromium end-to-end suite exercises actual browser interactions rath
 ### Responsive browser coverage
 
 The Chromium suite now visits every OQ-01–OQ-24 module screen at a 320px viewport and checks that the document itself does not horizontally overflow. It also checks Overview at common mobile, tablet and desktop breakpoints. Wide tables and code samples may scroll within their own labelled/contained regions; they must not force page-level horizontal scrolling.
+
+
+### Invalid initial deep-link recovery
+
+Unknown or malformed initial `#page=` fragments are normalized to the Overview URL during startup. This complements browser-history recovery and ensures the address bar never advertises an unsupported route while the Overview screen is displayed. Structural and Chromium end-to-end regression checks cover both startup and Back/Forward recovery.

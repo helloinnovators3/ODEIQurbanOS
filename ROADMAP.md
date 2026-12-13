@@ -179,3 +179,5 @@ Update this roadmap and module register together whenever status changes. A modu
 - These tests validate real browser interactions in the current prototype. Production frontend implementation, authenticated API integration and full assistive-technology certification remain outstanding; module accounting remains 0/24.
 
 - [x] Add real-browser responsive regression coverage for all 24 module screens at 320px and Overview at 390px, 768px, 1024px and 1440px; assert page-level overflow remains contained.
+
+- [x] Normalize unknown initial deep links to Overview during startup and add structural plus Chromium regression coverage; invalid browser-history routes already recover to the same safe default.
