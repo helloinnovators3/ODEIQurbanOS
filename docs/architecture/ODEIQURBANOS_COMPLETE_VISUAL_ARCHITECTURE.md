@@ -6,7 +6,7 @@
 **Product baseline:** Supplied Version 1.0 blueprint plus mandatory Version 2.0 enhancements  
 **Document purpose:** Comprehensive, navigable target-state visual architecture and implementation map  
 **Status:** Target architecture and requirements; not evidence of implemented application functionality  
-**Last reconciled against repository:** 2026-12-10
+**Last reconciled against repository:** 2026-12-12
 
 > **Important status statement:** The repository currently documents 24 target modules. The verified application-module count is 0 built, 0 in progress and 24 remaining/blocked. MAC, MAD, environment synchronization, demo-data controls and autonomous application-test orchestration are requirements, not implemented product capabilities. This document must never be interpreted as proof of deployment or completed functionality.
 
@@ -413,6 +413,57 @@ These are platform-wide concerns, not additional OQ module IDs:
 - Module registry, ownership, dependency, health and evidence publication.
 - API versioning and integration.
 - Resilience, backup, recovery and operational readiness.
+- AI agent governance and orchestration contract (OQ-09); implementation remains blocked pending approved model, identity, data, tool and hosting decisions.
+
+### 9.1 Multi-dimensional conversational AI agent — target-state execution map
+
+The [AI Agent Operational Contract](../AI_AGENT_OPERATIONAL_CONTRACT.md) defines the logical boundaries below. This is a target-state architecture, not a deployed service topology.
+
+```mermaid
+flowchart TD
+    U[Authenticated user] --> G[Conversation gateway]
+    G --> C[Context resolver]
+    C --> P[Policy and scope gate]
+    P --> O[Task orchestrator]
+    O --> R[Research specialist]
+    O --> M[Market-analysis specialist]
+    O --> S[Strategy-explanation specialist]
+    O --> W[Reporting and platform-support specialist]
+    R --> V[Model and retrieval gateway]
+    M --> V
+    S --> V
+    W --> V
+    V --> T[Typed allowlisted tool registry]
+    T --> A[Server-side authorization and approval]
+    A --> X[Approved read / reversible simulation tools]
+    X --> Q[Result and provenance validation]
+    Q --> O
+    O --> F[Response composer]
+    F --> U
+    P --> AU[Audit and telemetry]
+    A --> AU
+    X --> AU
+    Q --> AU
+    O --> EV[Evaluation and MAD evidence]
+    AU --> EV
+    EV --> D[MAD operational visibility]
+    R -.-> N[Scoped memory and retrieval]
+    M -.-> N
+    S -.-> N
+    W -.-> N
+    N --> V
+    L[Independent risk, compliance and identity authorities] --> P
+    L --> A
+    Z[Live orders, payments, custody and fund movement]:::blocked
+    A -. blocked by default .-> Z
+    classDef blocked stroke-dasharray: 5 5,fill:#fef2f2,color:#991b1b
+```
+
+**Non-negotiable boundary:** specialist agents may analyse and prepare recommendations, but only server-authorized tools can perform permitted actions. The model cannot grant permissions or approve itself. Deterministic risk/compliance authorities remain independent. Live financial/external execution is disabled by default and requires separate approvals outside the agent.
+
+**Operational lifecycle:** receive → authenticate → scope → classify → plan → policy check → approval (when required) → execute bounded tools → validate provenance/results → complete/partial/fail/cancel/deny → audit.
+
+**Implementation status:** logical contract and regression checks are merged; no agent runtime, model gateway, retrieval/memory service, tool executor, identity integration or production data connection is verified. OQ-09 remains Blocked and application-module accounting remains 0/24.
 - Autonomous test orchestration and evidence publication.
 
 ## 10. User experience and workspace map
