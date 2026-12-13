@@ -175,5 +175,5 @@ Update this roadmap and module register together whenever status changes. A modu
 ## Browser-level frontend verification — 2026-12-13
 
 - Added a dedicated Chromium end-to-end suite for primary navigation/history, overview actions, module-card drill-down, global search, workspace perspectives, persistent display preferences, invalid-route recovery, mobile drawer focus/Escape behavior and disabled MAC demo-data controls.
-- Added a path-filtered GitHub Actions workflow with pinned Playwright tooling, isolated static server and Chromium execution.
+- Integrated a dedicated Chromium job into the repository's existing required GitHub Actions workflow, with pinned Playwright tooling and an isolated static server.
 - These tests validate real browser interactions in the current prototype. Production frontend implementation, authenticated API integration and full assistive-technology certification remain outstanding; module accounting remains 0/24.
