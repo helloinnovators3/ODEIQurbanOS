@@ -159,3 +159,12 @@ Update this roadmap and module register together whenever status changes. A modu
 - Added automated contract regression tests covering state transitions, autonomy boundaries, tool restrictions, multi-agent safety, financial controls, privacy and OQ-09 blocked status.
 - Linked the contract from the repository entry point and OQ-09 acceptance criteria.
 - This is a verified design/contract deliverable, **not an implemented agent runtime**. OQ-09 remains Blocked; verified application-module count remains 0/24.
+
+
+## Frontend operationalisation — 2026-12-13
+
+- Added accessible, functional Settings controls for system/light/dark theme, default workspace perspective, compact information density and reduced motion.
+- Persisted only non-sensitive display preferences in guarded, namespaced browser-local storage; no credentials, account data or financial information are stored.
+- Restored Overview and normalized invalid URL fragments when browser Back/Forward encounters an unknown route.
+- Added regression checks for local preference persistence, input allowlists and invalid-history recovery.
+- This advances the browser-only frontend prototype. It does not provide account-synced settings, authentication, backend authorization or production application integration; module accounting remains unchanged at 0/24.
