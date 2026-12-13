@@ -335,7 +335,7 @@ class FrontendPrototypeTests(unittest.TestCase):
 
     def test_invalid_browser_history_routes_restore_overview(self):
         self.assertIn("window.addEventListener('popstate'", self.html)
-        self.assertIn("else{\\n  renderOverview();\\n  if(location.hash)history.replaceState", self.html)
+        self.assertIn("else{\n  renderOverview();\n  if(location.hash)history.replaceState", self.html)
         self.assertIn("location.pathname+location.search", self.html)
 
     def test_theme_respects_system_preference_and_exposes_toggle_state(self):
