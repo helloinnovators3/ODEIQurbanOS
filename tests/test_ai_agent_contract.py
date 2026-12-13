@@ -57,7 +57,7 @@ class AIAgentOperationalContractTests(unittest.TestCase):
 
     def test_oq09_acceptance_remains_blocked_until_verified_implementation(self):
         self.assertIn("| OQ-09 | AI Quant Engine |", self.criteria)
-        self.assertIn("AI agent operational contract", self.criteria)
+        self.assertIn("AI Agent Operational Contract", self.criteria)
         self.assertIn("| OQ-09 | AI Quant Engine |", self.register)
         self.assertIn("Blocked", self.register)
         self.assertIn("Keep OQ-09 **Blocked**", self.contract)
