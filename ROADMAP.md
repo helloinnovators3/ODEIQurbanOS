@@ -177,3 +177,5 @@ Update this roadmap and module register together whenever status changes. A modu
 - Added a dedicated Chromium end-to-end suite for primary navigation/history, overview actions, module-card drill-down, global search, workspace perspectives, persistent display preferences, invalid-route recovery, mobile drawer focus/Escape behavior and disabled MAC demo-data controls.
 - Integrated a dedicated Chromium job into the repository's existing required GitHub Actions workflow, with pinned Playwright tooling and an isolated static server.
 - These tests validate real browser interactions in the current prototype. Production frontend implementation, authenticated API integration and full assistive-technology certification remain outstanding; module accounting remains 0/24.
+
+- [x] Add real-browser responsive regression coverage for all 24 module screens at 320px and Overview at 390px, 768px, 1024px and 1440px; assert page-level overflow remains contained.
