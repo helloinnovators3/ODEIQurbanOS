@@ -323,8 +323,8 @@ class FrontendPrototypeTests(unittest.TestCase):
             linear = [channel / 12.92 if channel <= 0.04045 else ((channel + 0.055) / 1.055) ** 2.4 for channel in channels]
             return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
 
-        dark = re.search(r":root\\{([^}]*)\\}", self.html)
-        light = re.search(r':root\\[data-theme="light"\\]\\{([^}]*)\\}', self.html)
+        dark = re.search(r":root\{([^}]*)\}", self.html)
+        light = re.search(r':root\[data-theme="light"\]\{([^}]*)\}', self.html)
         self.assertIsNotNone(dark, "Dark theme tokens must exist")
         self.assertIsNotNone(light, "Light theme tokens must exist")
 
