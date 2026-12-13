@@ -25,3 +25,24 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Validate project documentation
         run: python3 scripts/validate_docs.py
+
+  frontend-e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Install pinned browser-test tooling
+        run: |
+          npm init -y
+          npm install --no-save --no-package-lock @playwright/test@1.58.2
+      - name: Install Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Run browser interaction tests
+        run: npx playwright test
