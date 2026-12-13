@@ -168,3 +168,5 @@ Update this roadmap and module register together whenever status changes. A modu
 - Restored Overview and normalized invalid URL fragments when browser Back/Forward encounters an unknown route.
 - Added regression checks for local preference persistence, input allowlists and invalid-history recovery.
 - This advances the browser-only frontend prototype. It does not provide account-synced settings, authentication, backend authorization or production application integration; module accounting remains unchanged at 0/24.
+
+- [x] Route all delegated overview and module-card navigation through the shared history-aware router; add a regression check so page clicks cannot bypass URL history and focus/state normalization.
