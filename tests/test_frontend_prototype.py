@@ -171,7 +171,8 @@ class FrontendPrototypeTests(unittest.TestCase):
         self.assertIn("const overviewMarkup=document.getElementById('pageRoot').innerHTML", self.html)
         self.assertIn("function renderOverview()", self.html)
         self.assertIn("if(name==='Overview')renderOverview()", self.html)
-        self.assertIn("else{", self.html)\n        self.assertIn("if(location.hash)history.replaceState", self.html)
+        self.assertIn("else{", self.html)
+        self.assertIn("if(location.hash)history.replaceState", self.html)
         self.assertNotIn("location.reload()", self.html)
         self.assertIn('<h1 tabindex="-1">', self.html)
 
