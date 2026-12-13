@@ -80,8 +80,14 @@ test("unknown browser-history routes recover to Overview", async ({ page }) => {
 test("mobile navigation traps focus, dismisses with Escape and restores focus", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const trigger = page.getByRole("button", { name: "Open navigation" });
+  const close = page.locator("#closeMenuBtn");
   await trigger.click();
-  await expect(page.getByRole("button", { name: "Close navigation" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Close navigation" })).toHaveCount(1);
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.getByRole("button", { name: "Settings" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(close).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(page.locator("#sidebar")).not.toHaveClass(/open/);
   await expect(trigger).toBeFocused();
