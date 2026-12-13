@@ -133,7 +133,9 @@ test("display preferences persist across reload without storing sensitive data",
   expect(stored.every((key) => key.startsWith("odeiqurbanos.ui."))).toBeTruthy();
   expect(stored.some((key) => /password|token|secret|account|financial/i.test(key))).toBeFalsy();
 
+  await page.evaluate(() => history.replaceState({}, "", location.pathname + location.search));
   await page.reload();
+  await expect(page.getByRole("heading", { name: "Institutional", level: 1 })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
   await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
@@ -142,6 +144,16 @@ test("display preferences persist across reload without storing sensitive data",
   await expect(page.getByLabel("Default workspace perspective")).toHaveValue("Institutional");
   await expect(page.getByLabel("Compact information density")).toBeChecked();
   await expect(page.getByLabel("Reduce interface motion")).toBeChecked();
+});
+
+test("saved workspace opens on a clean start while explicit deep links take precedence", async ({ page }) => {
+  await page.locator("#workspaceSelect").selectOption("Quant Research");
+  await page.evaluate(() => history.replaceState({}, "", location.pathname + location.search));
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Research Lab", level: 1 })).toBeVisible();
+
+  await page.goto("/#page=Markets");
+  await expect(page.getByRole("heading", { name: "Markets", level: 1 })).toBeVisible();
 });
 
 test("unknown initial deep links normalize to Overview", async ({ page }) => {
