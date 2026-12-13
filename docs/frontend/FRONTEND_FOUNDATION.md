@@ -247,3 +247,8 @@ The prototype now offers functional local preferences for color theme (system/li
 ### History-aware click navigation
 
 All delegated navigation controls, including overview actions and module-card drill-downs, call the shared history-aware route entry point. This keeps click navigation, global search, workspace selection, deep links and browser Back/Forward on the same route lifecycle rather than bypassing URL history through the prototype's legacy renderer. A regression test prevents reintroduction of the bypass.
+
+
+## Real-browser regression coverage
+
+A dedicated Chromium end-to-end suite exercises actual browser interactions rather than source-string checks alone. It covers sidebar navigation and browser history, overview and module-card actions, global search, workspace selection, persistent local preferences, invalid-history recovery, mobile drawer keyboard behavior and the fail-closed MAC demo-data controls. The isolated suite is run by the path-filtered `.github/workflows/frontend-e2e.yml` workflow with pinned Playwright tooling. It validates the current browser-only prototype; it does not certify production accessibility, authentication, backend integration or financial services.
