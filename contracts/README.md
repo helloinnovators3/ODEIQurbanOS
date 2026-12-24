@@ -42,3 +42,13 @@ The five message families are authenticated actor context, authorization request
 - Conformance tests: [test_financial_control_contract.py](../tests/test_financial_control_contract.py)
 
 The four message families are derived portfolio projection, double-entry paper-ledger journal, reconciliation break and simulated settlement reference. Tests enforce tenant/workspace and paper-domain boundaries, decimal-only amounts, idempotent journal posting, per-currency balancing, stale-valuation visibility, material-break evidence and independent settlement confirmation. This is not a payment, custody, broker or real settlement integration.
+
+
+## Research and strategy v1
+
+- Human-readable semantics: [Research, Strategy and Reproducibility Contract](../docs/architecture/RESEARCH_STRATEGY_REPRODUCIBILITY_CONTRACT.md)
+- Schema: [research-strategy-v1.message.schema.json](schemas/research-strategy-v1.message.schema.json)
+- Synthetic examples: [research-strategy-v1.valid-messages.json](fixtures/research-strategy-v1.valid-messages.json)
+- Conformance tests: [test_research_strategy_contract.py](../tests/test_research_strategy_contract.py)
+
+The five message families are indicator definition, immutable strategy version, research signal, reproducible backtest run and non-executable arbitrage opportunity. Tests cover no-lookahead decision cutoffs, indicator warm-up, strategy sandbox capabilities, AI provenance, immutable backtest inputs/cost model/seed and arbitrage quote freshness, entitlement and net-edge after costs.
