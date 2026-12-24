@@ -25,3 +25,13 @@ This foundation adds append-only, versioned persistence for synthetic paper-orde
 ## Verification
 
 Tests cover restart-safe partial/full fill transitions, exact idempotent replay, changed-payload rejection, stale versions, terminal-state rejection, tenant/workspace isolation, concurrent version claims, bounded chronological history pages, cursor validation and in-memory database rejection.
+
+
+## SQLite busy-timeout validation hardening
+
+The lifecycle store rejects booleans, non-numeric values, zero/negative
+values, NaN and positive/negative infinity for its SQLite busy timeout.
+This prevents invalid timeout configuration from reaching SQLite connection
+creation or busy-timeout conversion. Regression coverage exercises each
+invalid boundary.
+
