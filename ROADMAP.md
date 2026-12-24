@@ -458,11 +458,11 @@ This remains synthetic paper-simulation persistence only. It does not transfer f
 
 ## OQ-17 SQLite paper portfolio persistence — 2026-12-24
 
-- PR #169 adds a file-backed SQLite adapter for explicitly scoped synthetic paper fills, transactional append, scoped uniqueness, exact idempotent replay, changed-payload rejection and restart-safe reads.
-- Each candidate fill is validated together with the existing ordered fill history by the established long-only paper position projection before commit. Tests cover restart projection, replay, changed payload, duplicate identity, scope mismatch, short-sale rejection and bounded reads.
-- Python runtime, documentation validation and frontend browser E2E checks passed on the previously tested PR #169 head. That branch is now stale relative to `main` after later merges; its previous check results do not validate a rebased head. Recreate/synchronize the change from current `main`, rerun all required checks and merge only after validation.
-- This remains paper-only local persistence. It does not authenticate broker fills, fetch valuation marks, perform FX, post ledger journals, reconcile external accounts or access custody/live trading. Projection is bounded to 1,000 fills.
-- Formal module status remains Blocked; this is one active technical implementation stream, not production acceptance.
+- **Merged PR #173:** Added a file-backed SQLite adapter for explicitly scoped synthetic paper fills, transactional append, scoped uniqueness, exact idempotent replay, changed-payload rejection and restart-safe reads. The store is exported from the portfolio package.
+- Each candidate fill is validated together with the existing ordered fill history by the established long-only paper position projection before commit. Regression tests cover restart projection, replay, changed payload, duplicate identity, scope mismatch, short-sale rejection and bounded reads. Python runtime, documentation validation and frontend browser E2E checks passed on the exact PR #173 head before merge.
+- **Merged PR #174:** Added a concurrency regression test for exact idempotent replay across independent SQLite connections; Python runtime and documentation/frontend E2E checks passed on its exact head.
+- This remains paper-only local persistence. It does not authenticate broker fills, fetch valuation marks, perform FX, post ledger journals, reconcile external accounts or access custody/live trading. Projection is bounded to 10,000 fills.
+- Formal module status remains Blocked; this is a technical foundation, not production acceptance.
 
 
 ### OQ-02 authorization durability update — 2026-12-24
