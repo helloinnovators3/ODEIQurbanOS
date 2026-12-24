@@ -124,6 +124,43 @@ class SQLitePaperOrderLifecycleTests(unittest.TestCase):
             "paper-oms-001", tenant_ref="tenant-a", workspace_ref="workspace-a"
         ), 1)
 
+
+    def test_bounded_event_history_pages_are_scoped_and_chronological(self):
+        self.transition("PARTIALLY_FILLED", filled="2", key="fill-1")
+        self.transition("PARTIALLY_FILLED", version=2, filled="5", key="fill-2")
+        self.transition("FILLED", version=3, filled="10", key="fill-3")
+
+        first_page = self.lifecycle.list_events(
+            "paper-oms-001", tenant_ref="tenant-a", workspace_ref="workspace-a",
+            limit=2,
+        )
+        second_page = self.lifecycle.list_events(
+            "paper-oms-001", tenant_ref="tenant-a", workspace_ref="workspace-a",
+            limit=2, before_version=first_page[0]["version"],
+        )
+        self.assertEqual([event["version"] for event in first_page], [3, 4])
+        self.assertEqual([event["version"] for event in second_page], [2])
+        self.assertEqual([event["state"] for event in second_page], ["PARTIALLY_FILLED"])
+        self.assertEqual(self.lifecycle.list_events(
+            "paper-oms-001", tenant_ref="tenant-b", workspace_ref="workspace-a"
+        ), [])
+
+    def test_event_history_validates_bounded_pagination(self):
+        for limit in (0, 501, True, 1.5):
+            with self.subTest(limit=limit):
+                with self.assertRaisesRegex(ValueError, "limit"):
+                    self.lifecycle.list_events(
+                        "paper-oms-001", tenant_ref="tenant-a",
+                        workspace_ref="workspace-a", limit=limit,
+                    )
+        for cursor in (1, True, 2.5, "3"):
+            with self.subTest(cursor=cursor):
+                with self.assertRaisesRegex(ValueError, "before_version"):
+                    self.lifecycle.list_events(
+                        "paper-oms-001", tenant_ref="tenant-a",
+                        workspace_ref="workspace-a", before_version=cursor,
+                    )
+
     def test_rejects_in_memory_database(self):
         with self.assertRaisesRegex(ValueError, "file-backed"):
             SQLitePaperOrderLifecycleStore(":memory:")
