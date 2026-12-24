@@ -372,3 +372,14 @@ This is an OQ-18 paper-only policy foundation, not a production risk engine and 
 - [ ] Implement trusted billing-provider/ledger event ingestion, immutable subscription history, atomic quota enforcement, invoice/tax/dunning/reconciliation workflows and production authorization integration.
 
 This contract does not process payments or establish that a subscription is paid. OQ-23 remains a target module, not production complete.
+
+
+## OQ-01 tenant/workspace lifecycle contract — 2026-12-24
+
+- [x] Define a versioned lifecycle event for tenant and workspace activation, suspension, reactivation, closure and archival.
+- [x] Require trusted scope binding, explicit state transition, optimistic state version, idempotency, policy decision, reason and evidence.
+- [x] Require independent approval for suspension, closure and archival.
+- [x] Add synthetic fixtures and fail-closed conformance tests.
+- [ ] Implement durable tenant/workspace registry, provisioning workflows, transactional state transitions, authorization middleware, audit persistence, quotas and administrative UX.
+
+This is a contract foundation only. OQ-01 remains a target module, not production complete.
