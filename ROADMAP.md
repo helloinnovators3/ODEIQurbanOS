@@ -458,8 +458,15 @@ This remains synthetic paper-simulation persistence only. It does not transfer f
 
 ## OQ-17 SQLite paper portfolio persistence — 2026-12-24
 
-- PR #165 adds a file-backed SQLite adapter for explicitly scoped synthetic paper fills, transactional append, scoped uniqueness, exact idempotent replay, changed-payload rejection and restart-safe reads.
+- PR #169 adds a file-backed SQLite adapter for explicitly scoped synthetic paper fills, transactional append, scoped uniqueness, exact idempotent replay, changed-payload rejection and restart-safe reads.
 - Each candidate fill is validated together with the existing ordered fill history by the established long-only paper position projection before commit. Tests cover restart projection, replay, changed payload, duplicate identity, scope mismatch, short-sale rejection and bounded reads.
-- Python runtime CI passed, including the new OQ-17 test step. Documentation validation and frontend browser E2E checks are still pending; PR #165 remains open and must not be merged until all required checks pass.
+- Python runtime, documentation validation and frontend browser E2E checks passed on the previously tested PR #169 head. That branch is now stale relative to `main` after later merges; its previous check results do not validate a rebased head. Recreate/synchronize the change from current `main`, rerun all required checks and merge only after validation.
 - This remains paper-only local persistence. It does not authenticate broker fills, fetch valuation marks, perform FX, post ledger journals, reconcile external accounts or access custody/live trading. Projection is bounded to 1,000 fills.
 - Formal module status remains Blocked; this is one active technical implementation stream, not production acceptance.
+
+
+### OQ-02 authorization durability update — 2026-12-24
+
+- **Merged PR #171:** Added a file-backed SQLite implementation of the existing authorization `NonceStore` protocol. Nonce consumption uses a unique SHA-256 digest and transactional `BEGIN IMMEDIATE`, survives process restarts, and has concurrent-connection and expiry-cleanup regression coverage. Python runtime tests, documentation validation and frontend E2E checks passed before merge.
+- This is a technical foundation only. It does not authenticate actors, verify signed policy decisions, provide session revocation, distributed consensus across separate database files or tamper-evident audit. OQ-02 remains Blocked and formal module counts are unchanged.
+- **Open PR #169:** OQ-17 SQLite paper-portfolio persistence was validated on its prior head, but its branch is now stale relative to `main` after subsequent merges. It must be rebased/recreated from current `main` and revalidated before merge; do not count it as merged.
