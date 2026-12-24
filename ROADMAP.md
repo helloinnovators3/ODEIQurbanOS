@@ -24,9 +24,10 @@
 - **Merged PR #155:** deterministic SQLite connection cleanup in paper-ledger posting, trial-balance and count operations, with regression coverage.
 - **Merged PR #156:** append-only SQLite paper OMS lifecycle events, optimistic version checks, scoped idempotency, restart-safe state projection and concurrency regression tests.
 
-- **PR #158 (validation pending):** OQ-06 file-backed market-intelligence metadata registry with scoped uniqueness, exact replay, conflict detection, restart-safe reads and bounded listing. Metadata only; it does not verify data rights or store third-party content.
+- **Merged PR #158:** OQ-06 file-backed market-intelligence metadata registry with tenant/workspace-scoped identity, exact replay, changed-payload conflict detection, restart-safe reads and bounded listing. Metadata only; it does not ingest article bodies, verify data rights or grant licences.
+- **Merged PR #160:** OQ-20 paper-only settlement instruction lifecycle with independent approval, evidence-reference requirements, version checks and terminal-state controls. It records synthetic workflow state only; it does not transfer funds/assets or connect to payment infrastructure.
 
-These remain non-production technical foundations. The 24-module register remains 0/24 production-complete.
+These remain non-production technical foundations. The formal 24-module register remains 0/24 production-complete, 0 formally in progress and 24 remaining/blocked.
 
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
@@ -428,3 +429,16 @@ This is an OQ-18 synthetic paper-risk foundation only. It does not authorize liv
 ### OQ-19 SQLite paper-ledger persistence foundation
 
 A non-production, file-backed SQLite adapter now supplements the in-memory paper journal. It uses serialized write transactions, scoped unique constraints, canonical validation, exact idempotent replay, restart-safe projection and reversal checks. See [SQLite Paper Ledger Foundation](docs/architecture/SQLITE_PAPER_LEDGER_FOUNDATION.md). This remains synthetic paper-only infrastructure and does not change formal OQ-19 or module completion status.
+
+
+### OQ-20 paper settlement instruction lifecycle — 2026-12-24
+
+- [x] Add a deterministic paper-only settlement instruction lifecycle: DRAFT → VALIDATED → APPROVED → SUBMITTED → SETTLED.
+- [x] Add pre-submission cancellation and post-submission failure terminal paths.
+- [x] Require an independent approver and approval reference for approval transitions.
+- [x] Require evidence references for submission, settlement confirmation and failure events.
+- [x] Enforce tenant/workspace/account scope fields, canonical positive amount, currency/date validation, unique event references and optimistic versions.
+- [x] Add unit tests, architecture documentation and Python runtime CI coverage. PR #160 merged after Python runtime and repository documentation checks passed.
+- [ ] Add authenticated evidence verification, durable event storage, settlement calendars/cutoffs, counterparty reconciliation, ledger integration, operational recovery and production authorization controls.
+
+This is a paper-simulation workflow only. It does not move funds or assets, call payment rails, connect to a broker/clearing/custody system or authenticate caller-supplied evidence. It does not change formal OQ-20 module acceptance status.
