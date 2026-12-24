@@ -32,3 +32,13 @@ The test suite is not a full JSON Schema validator and is not a production OMS/r
 - Conformance tests: [test_identity_tenant_policy_contract.py](../tests/test_identity_tenant_policy_contract.py)
 
 The five message families are authenticated actor context, authorization request, policy decision, approval record and security audit event. Tests exercise session/audience/expiry, trusted tenant/workspace scope, high-risk MFA, exact action/resource/environment/parameter binding, deny and expiry behavior, nonce replay, independent approval and secret-free redacted audit evidence. These tests are not a production identity provider or policy engine.
+
+
+## Financial control v1
+
+- Human-readable semantics: [Portfolio, Quant Ledger and Treasury Separation Contract](../docs/architecture/FINANCIAL_LEDGER_PORTFOLIO_RECONCILIATION_CONTRACT.md)
+- Schema: [financial-control-v1.message.schema.json](schemas/financial-control-v1.message.schema.json)
+- Synthetic examples: [financial-control-v1.valid-messages.json](fixtures/financial-control-v1.valid-messages.json)
+- Conformance tests: [test_financial_control_contract.py](../tests/test_financial_control_contract.py)
+
+The four message families are derived portfolio projection, double-entry paper-ledger journal, reconciliation break and simulated settlement reference. Tests enforce tenant/workspace and paper-domain boundaries, decimal-only amounts, idempotent journal posting, per-currency balancing, stale-valuation visibility, material-break evidence and independent settlement confirmation. This is not a payment, custody, broker or real settlement integration.
