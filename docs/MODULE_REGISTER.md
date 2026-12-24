@@ -76,3 +76,6 @@ Additional OQ-23 evidence: a versioned subscription entitlement decision schema,
 
 
 Additional OQ-01 evidence: the tenant/workspace lifecycle event schema, synthetic fixtures and conformance tests are documented in [Tenant and Workspace Lifecycle Contract Foundation](architecture/TENANT_WORKSPACE_LIFECYCLE_CONTRACT_FOUNDATION.md). This does not change the formal module status.
+
+
+Additional OQ-23 runtime evidence: a pure subscription entitlement evaluator now validates tenant/workspace scope, subscription eligibility, feature/geography permissions, effective dates and quota usage against the versioned contract. It does not provide billing, payment processing, durable metering or atomic quota reservations. See [Subscription Entitlement Evaluator Foundation](architecture/SUBSCRIPTION_ENTITLEMENT_EVALUATOR_FOUNDATION.md); formal module counts remain unchanged.
