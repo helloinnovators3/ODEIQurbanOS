@@ -218,3 +218,11 @@ Update this roadmap and module register together whenever status changes. A modu
 - Linked the contract from README and mapped its evidence requirements to all related OQ module acceptance rows.
 - This enables parallel contract review, synthetic-fixture design and test planning across foundation, controls, data, research, AI, simulation and finance lanes. It does not choose an application stack or provider and does not implement production services.
 - Required approvals remain outstanding. Live execution, real funds, custody, settlement and external provider calls remain out of scope. Verified module accounting remains **0 built / 0 in progress / 24 remaining / 24 blocked**.
+
+
+## MAC/MAD, demo-data and environment-control decomposition — 2026-12-23
+
+- Added [MAC, MAD, Demo-Data and Environment Operations Contract](docs/architecture/MAC_MAD_DEMO_DATA_OPERATIONS_CONTRACT.md) with server-authorized privileged actions, dual-control approval, seven distinct demo-data lifecycle operations, environment-variable metadata, secret-manager/KMS boundaries, conditional Vercel synchronization, evidence-derived MAD accounting and isolated autonomous test orchestration.
+- Added negative acceptance scenarios for cross-tenant/environment access, approval replay, secret leakage, production-target denial, demo cleanup, deployment drift and stale/unsupported module evidence.
+- Linked the contract from README, product requirements, demo-data requirements and module acceptance criteria.
+- This enables parallel design and synthetic test planning; it does not implement MAC/MAD or any backend capability, select providers/hosting/technology, or change module counts. Approvals remain outstanding.
