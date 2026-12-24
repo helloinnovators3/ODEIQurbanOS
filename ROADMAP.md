@@ -17,14 +17,16 @@
 
 ### 2026-12-24 delivery reconciliation
 
-- **PR #157 (validation pending):** OQ-08 SQLite experiment-registry connection cleanup and strict finite timeout validation. This is a maintenance fix, not a new module or production-completion claim.
+- **Merged PR #157:** OQ-08 SQLite experiment-registry read-connection cleanup and strict finite timeout validation; Python runtime and documentation checks passed.
 
 - **Merged PR #153:** file-backed SQLite paper-ledger persistence, transactional posting, restart-safe exact replay and deterministic trial-balance projection.
 - **Merged PR #154:** file-backed SQLite synthetic paper-order acceptance, scoped uniqueness, exact replay and concurrent serialization.
 - **Merged PR #155:** deterministic SQLite connection cleanup in paper-ledger posting, trial-balance and count operations, with regression coverage.
 - **Merged PR #156:** append-only SQLite paper OMS lifecycle events, optimistic version checks, scoped idempotency, restart-safe state projection and concurrency regression tests.
 
-These remain non-production paper-simulation foundations. The 24-module register remains 0/24 production-complete.
+- **PR #158 (validation pending):** OQ-06 file-backed market-intelligence metadata registry with scoped uniqueness, exact replay, conflict detection, restart-safe reads and bounded listing. Metadata only; it does not verify data rights or store third-party content.
+
+These remain non-production technical foundations. The 24-module register remains 0/24 production-complete.
 
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
