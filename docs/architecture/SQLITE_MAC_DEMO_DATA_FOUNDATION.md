@@ -17,3 +17,12 @@
 This stores **metadata only**. It does not seed application records, remove real rows, verify the truth of caller-supplied synthetic provenance, authenticate the policy/approval callbacks, provide immutable audit retention, or expose a MAC/MAD UI. Callback implementations should be bounded local verifiers; network calls while a SQLite write transaction is held are not supported. SQLite is a single-host persistence foundation, not distributed consensus or a multi-region service.
 
 Production completion still requires trusted identity/policy/approval integrations, durable audit evidence, fixture loading and verified cleanup workers, retention/legal-hold controls, access control, backup/restore, monitoring, operational runbooks and security acceptance.
+
+
+## SQLite busy-timeout validation
+
+The SQLite adapter requires a numeric, non-boolean, finite, positive
+busy-timeout value. Boolean, zero, negative, NaN and positive/negative
+infinity values are rejected during construction, before SQLite connection
+configuration. Automated regression tests cover these invalid boundaries.
+
