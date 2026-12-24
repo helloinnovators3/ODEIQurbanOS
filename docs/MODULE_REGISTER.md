@@ -79,3 +79,6 @@ Additional OQ-01 evidence: the tenant/workspace lifecycle event schema, syntheti
 
 
 Additional OQ-01 runtime evidence: the non-production tenant/workspace registry applies lifecycle transitions, tenant/workspace scope checks, scoped idempotency, optimistic concurrency, independent approval callbacks and audit-before-mutation. See [Tenant/Workspace Registry Runtime Foundation](architecture/TENANT_WORKSPACE_REGISTRY_RUNTIME_FOUNDATION.md). It is process-local/in-memory and does not change formal module counts.
+
+
+Additional OQ-23 runtime evidence: a pure subscription entitlement evaluator validates tenant/workspace scope, subscription eligibility, feature/geography permissions, effective dates and quota usage against the versioned contract. It does not provide billing, payment processing, durable metering or atomic quota reservations. See [Subscription Entitlement Evaluator Foundation](architecture/SUBSCRIPTION_ENTITLEMENT_EVALUATOR_FOUNDATION.md); formal module counts remain unchanged.
