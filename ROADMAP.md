@@ -1,8 +1,8 @@
 # ODEIQurbanOS Roadmap
 
-**Last audited:** 2026-12-23 (global ecosystem research and repository baseline review; see [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8) for live repository-administration status)  
-**Product baseline:** Supplied Version 1.0 and Version 2.0 blueprints are recorded in `docs/blueprints/`.  
-**Current phase:** Frontend information architecture and UX prototype established; global ecosystem research and parallel delivery decomposition documented; production frontend stack and application implementation remain gated by requirements review and separate architecture decisions.  
+**Last audited:** 2026-12-23 (global ecosystem research and repository baseline review; see [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8) for the live administration audit)  
+**Product baseline:** Supplied Version 1.0 and Version 2.0 blueprints are now recorded in `docs/blueprints/`.  
+**Current phase:** Frontend information architecture and UX prototype established; global ecosystem research and parallel delivery decomposition documented; production frontend stack and application implementation remain gated by requirements review and a separate architecture decision.  
 **Active repository-administration item:** [Issue #8 — protect `main` and clean up merged work branches](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8).
 
 ## Status definitions
@@ -10,23 +10,23 @@
 - **Not started:** No implementation work has been verified.
 - **In progress:** Work has a defined scope and active implementation or tracked execution.
 - **Built:** Deliverable is merged to the default branch and its required acceptance tests pass.
-- **Blocked:** A documented dependency or approval prevents safe progress.
+- **Blocked:** A documented dependency or approval prevents progress.
 - **Deferred:** Explicitly postponed by an approved product decision.
 
 ## Execution status
 
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
-| Repository bootstrap and documentation CI | Built | Repository governance baseline, documentation validator/tests, CI and Dependabot are present. CI is continuously validated by the [repository documentation workflow](https://github.com/helloinnovators3/ODEIQurbanOS/actions/workflows/repository-docs.yml). Consult live run history for latest pull-request and `main` results. |
+| Repository bootstrap and documentation CI | Built | Repository governance baseline, documentation validator/tests, CI and Dependabot are present. CI is continuously validated by the [repository documentation workflow](https://github.com/helloinnovators3/ODEIQurbanOS/actions/workflows/repository-docs.yml). Consult its live run history for the latest pull-request and `main` results; a fixed run number or commit SHA is intentionally not duplicated here because it becomes stale after the next merge. The workflow runs the validator unit tests and full project-documentation validation on pull requests and pushes to `main`. |
 | ODEIQurbanOS product blueprint | Built (documentation) | Version 1.0 and Version 2.0 source-based platform documents and index are present under [docs/blueprints](docs/blueprints/README.md). Documentation does not mean product implementation is complete. |
 | Global ecosystem research and parallel delivery plan | In progress (research baseline drafted) | [Global ecosystem research](docs/architecture/GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_DELIVERY.md) maps ODEI ecosystem boundaries, global data/research/execution/risk/AI/security/regulatory/commercial domains, all 24 modules, parallel workstreams, provider diligence and decision gates. Research is not legal advice, provider selection, product approval or implementation evidence. |
 | Product-owner baseline approval and traceability | Blocked | Source baseline is recovered; formal approval, requirement IDs and module-level acceptance criteria still need review and sign-off. |
 | 24-module registry | Built (inventory documentation) | OQ-01 through OQ-24 are registered in [MODULE_REGISTER.md](docs/MODULE_REGISTER.md). Draft acceptance criteria and proposed dependencies for all 24 modules are in [MODULE_ACCEPTANCE_CRITERIA.md](docs/MODULE_ACCEPTANCE_CRITERIA.md); product-owner, architecture and control-owner approval remains pending. |
-| Draft module acceptance decomposition | Built (draft documentation) | All 24 modules have draft acceptance criteria, proposed prerequisites and shared acceptance rules; product-owner, architecture and control-owner review, owner assignment and approval remain outstanding. |
-| Architecture and technology decisions | Blocked (approval gate) | [ADR 0001](docs/decisions/0001-requirements-before-stack.md) records the accepted decision not to select an application stack until product requirements and operating constraints are reviewed. |
-| Frontend UX foundation and visual prototype | Built (prototype only) | [Frontend foundation](docs/frontend/FRONTEND_FOUNDATION.md) and [browser prototype](prototypes/frontend/index.html) provide six workspace perspectives and named drill-down surfaces for all 24 modules, responsive/accessibility behaviors, navigation and synthetic fixtures. No production stack, backend or live service is selected or connected; no OQ module status changes. |
+| Draft module acceptance decomposition | Built (draft documentation) | All 24 modules have draft acceptance criteria, proposed prerequisites and shared acceptance rules in [MODULE_ACCEPTANCE_CRITERIA.md](docs/MODULE_ACCEPTANCE_CRITERIA.md); product-owner, architecture and control-owner review, owner assignment and approval remain outstanding. |
+| Architecture and technology decisions | Blocked (approval gate) | [ADR 0001](docs/decisions/0001-requirements-before-stack.md) records the accepted decision not to select an application stack until product requirements and operating constraints are reviewed. Source-proposed MongoDB, specialised market-data storage, ODEI ID, Quant Ledger, versioned APIs and Vercel mappings remain subject to detailed ADRs and approval. |
+| Frontend UX foundation and visual prototype | Built (prototype only) | [Frontend foundation](docs/frontend/FRONTEND_FOUNDATION.md) defines six workspace perspectives, domain-specific experiences and named drill-down surfaces for all 24 modules, MAC/MAD, responsive/accessibility requirements (including skip navigation, current-page semantics, a deduplicated mobile drawer focus sequence with focus trapping/backdrop dismissal/focus restoration, combobox/listbox active-descendant search with keyboard and pointer selection, system-synchronized color themes with explicit user override, theme-aware primary-action contrast with a measured WCAG AA regression test, explicit interactive-control types, and validated ARIA/label references and document anchors) and safety boundaries. [Browser prototype](prototypes/frontend/index.html) is self-contained, uses synthetic fixtures only, and its inline JavaScript is syntax-checked in CI. No application stack, backend or live service is selected or connected; no OQ module status changes. |
 | MAC and MAD | Blocked | Mandatory Version 2.0 capabilities; no application implementation verified. MAC is the configuration control plane; MAD is the evidence-derived operational dashboard. |
-| OQ-09 multi-dimensional AI agent operational contract | Built (architecture-neutral contract only) | [AI Agent Operational Contract](docs/AI_AGENT_OPERATIONAL_CONTRACT.md) defines bounded orchestration, policy, autonomy, tools, evaluation and audit. No agent runtime, model provider, identity integration, tool execution service or production capability is implemented; OQ-09 remains Blocked. |
+| OQ-09 multi-dimensional AI agent operational contract | Built (architecture-neutral contract only) | [AI Agent Operational Contract](docs/AI_AGENT_OPERATIONAL_CONTRACT.md) defines conversation lifecycle, scoped orchestration, specialist delegation, autonomy levels, typed tools, retrieval/memory, financial safety invariants, resilience, audit and verification. No agent runtime, model provider, identity integration, tool execution service or production capability is implemented; OQ-09 remains Blocked. |
 | Environment-variable registry, secret management and Vercel sync | Blocked | Inventory, secret-manager/KMS integration, approved Vercel mappings, non-production sync worker, drift detection, recovery and production approval gates remain unimplemented. |
 | Demo-data manager | Blocked | MAC Turn ON, Turn OFF, Hide, Show, Seed, Reset and Remove; scoped authorization, deterministic fixtures, isolation, audit, retention and recovery remain requirements only. |
 | Autonomous test orchestration | Blocked | Seed → test → verify → report → cleanup pipeline and MAD evidence integration remain unimplemented. |
@@ -85,7 +85,7 @@ Parallel decomposition does not mean that all modules can be safely integrated o
 1. Review and formally approve the supplied Version 2.0 product baseline and record amendments.
 2. Review and approve the draft acceptance criteria, owners and proposed dependencies for all 24 modules.
 3. Complete MAC/MAD architecture, privileged access model and threat model.
-4. Approve environment-variable catalogue, secret-management approach and actual hosting/project/environment mappings.
+4. Approve environment-variable catalogue, secret-management approach and actual Vercel project/environment mappings.
 5. Define demo-data scope, lifecycle, retention, deletion/recovery and external side-effect restrictions.
 6. Produce detailed architecture decisions and implement the first end-to-end research/backtesting/paper-trading vertical slice.
 7. Add application CI, security, financial simulation, resilience and release gates.
@@ -93,4 +93,120 @@ Parallel decomposition does not mean that all modules can be safely integrated o
 
 ## Change control
 
-Update this roadmap and [MODULE_REGISTER.md](docs/MODULE_REGISTER.md) together whenever status changes. A module is Built only when working functionality is merged and its approved acceptance criteria pass with evidence. A proposed blueprint, research document, design, UI or placeholder is not implementation evidence.
+Update this roadmap and module register together whenever status changes. A module is Built only when working functionality is merged and its acceptance criteria pass with evidence. A proposed blueprint, design, UI or placeholder is not implementation evidence.
+
+
+- [x] Add structural regression checks for accessible names on prototype buttons and input controls; production accessibility conformance and assistive-technology validation remain outstanding.
+
+- [x] Add URL-addressable prototype screens and browser Back/Forward restoration; production routing and authorization-aware route guards remain outstanding.
+
+- [x] Restore the Overview screen in place during browser Back/Forward navigation and make dynamically rendered workspace headings focusable.
+
+
+- [x] Harden the mobile navigation drawer with explicit close/backdrop controls, keyboard focus trapping, Escape dismissal, focus restoration and background-scroll locking. Production assistive-technology validation remains outstanding.
+
+
+- [x] Improve prototype global search with combobox/listbox semantics, announced empty results, tracked option focus, Arrow/Home/End keyboard navigation and focus-leave dismissal. Backend search and production accessibility validation remain outstanding.
+
+
+## Frontend audit addendum — 2026-12-11
+
+- Merged [PR #81](https://github.com/helloinnovators3/ODEIQurbanOS/pull/81): mobile navigation drawer close/backdrop controls, focus trapping, Escape dismissal, focus restoration and background-scroll locking. PR CI [run #203](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/48736491955) passed; post-merge main CI [run #204](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/48736537852) passed.
+- Merged [PR #82](https://github.com/helloinnovators3/ODEIQurbanOS/pull/82): accessible combobox/listbox global search, keyboard navigation, announced empty results and focus-leave dismissal. PR CI [run #207](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/48736706241) passed; post-merge main CI [run #208](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/48736770812) passed.
+- Corrected the accessibility test expressions so ARIA ID-reference validation checks actual HTML attributes instead of silently matching escaped backslashes.
+- Merged [PR #83](https://github.com/helloinnovators3/ODEIQurbanOS/pull/83) to refresh roadmap audit metadata. PR CI [run #209](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/48736891414) and post-merge main CI [run #210](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/48736941330) passed.
+- Current verified module accounting remains **0 built / 0 in progress / 24 remaining / 24 blocked**. The browser-only prototype is not a production frontend.
+- Repository administration audit refreshed in [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8) after PR #83; consult that live issue for current branch, pull-request, protection and ruleset counts. Branch protection and merged-branch cleanup remain blocked by missing connected-tool administrative write operations.
+
+
+- [x] Fix deep-link startup ordering so valid initial `#page=` routes cannot invoke mobile-drawer cleanup before its controls are initialized; add regression coverage. Browser-driven end-to-end testing remains a separate validation layer.
+
+
+- [x] Respect the browser's system color-scheme preference and expose the light/dark theme toggle state and next action to assistive technology; add regression coverage. Theme selection remains in-session and is not account-persisted.
+
+
+- [x] Validate programmatic and URL-based navigation against the registered page/module allowlist; reject unknown route values before rendering and add regression coverage. Production authorization remains a server-side responsibility.
+
+
+- [x] Keep the prototype theme synchronized with live operating-system color-scheme changes until the user explicitly toggles it; manual choice wins for the current page session. Add regression coverage; no preference is stored.
+
+
+- [x] Correct global search to the combobox/listbox active-descendant interaction pattern: keep DOM focus in the input, announce the active option, support Arrow/Home/End/Enter/Escape, and retain pointer selection. Add regression coverage.
+
+
+- [x] Remove duplicate inclusion of the mobile drawer close button in the focus-trap sequence and add a regression assertion for unique focus order.
+
+- [x] Use theme-specific foreground contrast tokens for primary actions and skip navigation so light-theme accent buttons remain readable; add regression coverage.
+
+
+- [x] Add a measured WCAG AA contrast regression test for primary action foreground/background tokens in both color themes (minimum 4.5:1).
+
+
+- [x] Preserve a visible focus indicator on the page heading when focus is moved to the content root by skip navigation/history restoration or directly to a destination heading; add regression coverage.
+
+
+- [x] Strengthen MAC demo-data regression coverage to verify both MAC demo-data surfaces independently, requiring all seven lifecycle actions to use the exact disabled, unavailable-backend button template.
+
+
+- [x] Add automated documentation-integrity tests ensuring all 24 module IDs occur exactly once, module names match the architecture inventory, every acceptance row has draft dependencies and substantive criteria, and shared MAC/MAD acceptance gates remain documented. This validates document consistency only; product approval and module implementation status are unchanged.
+
+
+- [x] Validate non-empty `title` fallback values and require `aria-labelledby` references to resolve to elements with text; add structural regression coverage. Browser and assistive-technology validation remain outstanding.
+
+
+- [x] Correct the frontend HTML test parser's treatment of void elements and add a focused regression test, preventing following page text from being misattributed to empty element IDs during `aria-labelledby` checks. This is structural test hardening, not browser conformance evidence.
+
+
+- [x] Extend canonical project-identity regression coverage to frontend source formats (HTML, CSS, JavaScript, SVG and XML), so legacy naming cannot silently re-enter application-facing assets. Original source filenames remain exempt; project-facing text must use ODEIQurbanOS.
+
+- [x] Expand canonical identity validation to TypeScript/TSX/JSX, Vue/Svelte, SQL, shell, PowerShell, INI/CFG/properties and Terraform/HCL source/configuration files, with per-format regression coverage.
+
+- [x] Extend canonical project-identity scanning to Python, Java/Kotlin, Go, Rust, Ruby, PHP, C/C++, C#, Swift, Dart, Scala/Groovy, Elixir/Erlang, Clojure, Lua, Perl, R, Objective-C, Astro and Dockerfile sources/configuration, with regression coverage and self-test fixtures constructed without embedding the retired name literally.
+
+- [x] Include extensionless Dockerfile, Containerfile and Makefile sources in canonical-identity checks, and skip symlinks so repository validation cannot unexpectedly read files outside the checkout; regression tests cover both behaviors.
+
+- [x] Harden required-document, project-identity and Markdown scanning against symlinked source files; add regression tests to ensure validators never trust external content through required-file or Markdown symlinks.
+
+- [x] Reject required-document paths whose resolved parent-directory chain escapes the repository root through a symlink; add a regression test for a symlinked `docs/` directory.
+
+
+## AI agent operationalisation — 2026-12-12
+
+- Added an architecture-neutral OQ-09 operational contract for the multi-dimensional conversational agent: lifecycle state machine, policy-gated autonomy levels, tool registry, specialist-agent orchestration, retrieval and memory boundaries, financial safety invariants, resilience budgets, audit evidence and release gates.
+- Added automated contract regression tests covering state transitions, autonomy boundaries, tool restrictions, multi-agent safety, financial controls, privacy and OQ-09 blocked status.
+- Linked the contract from the repository entry point and OQ-09 acceptance criteria.
+- This is a verified design/contract deliverable, **not an implemented agent runtime**. OQ-09 remains Blocked; verified application-module count remains 0/24.
+
+
+## Frontend operationalisation — 2026-12-13
+
+- Added accessible, functional Settings controls for system/light/dark theme, default workspace perspective, compact information density and reduced motion.
+- Persisted only non-sensitive display preferences in guarded, namespaced browser-local storage; no credentials, account data or financial information are stored.
+- Restored Overview and normalized invalid URL fragments when browser Back/Forward encounters an unknown route.
+- Added regression checks for local preference persistence, input allowlists and invalid-history recovery.
+- This advances the browser-only frontend prototype. It does not provide account-synced settings, authentication, backend authorization or production application integration; module accounting remains unchanged at 0/24.
+
+- [x] Route all delegated overview and module-card navigation through the shared history-aware router; add a regression check so page clicks cannot bypass URL history and focus/state normalization.
+
+
+## Browser-level frontend verification — 2026-12-13
+
+- Added a dedicated Chromium end-to-end suite for primary navigation/history, overview actions, module-card drill-down, global search, workspace perspectives, persistent display preferences, invalid-route recovery, mobile drawer focus/Escape behavior and disabled MAC demo-data controls.
+- Integrated a dedicated Chromium job into the repository's existing required GitHub Actions workflow, with pinned Playwright tooling and an isolated static server.
+- These tests validate real browser interactions in the current prototype. Production frontend implementation, authenticated API integration and full assistive-technology certification remain outstanding; module accounting remains 0/24.
+
+- [x] Add real-browser responsive regression coverage for all 24 module screens at 320px and Overview at 390px, 768px, 1024px and 1440px; assert page-level overflow remains contained.
+
+- [x] Normalize unknown initial deep links to Overview during startup and add structural plus Chromium regression coverage; invalid browser-history routes already recover to the same safe default.
+
+- [x] Apply the saved default workspace as the clean-start landing screen while giving valid deep links precedence; add Chromium coverage for both paths.
+
+- [x] Extend quantitative WCAG AA regression coverage from primary-action text to all semantic text/status color tokens against the main and card surfaces in both themes.
+
+
+## Global ecosystem research and parallel delivery — 2026-12-23
+
+- Added a global ecosystem research baseline covering ODEI internal boundaries, market/data supply chains, research/simulation, execution, risk, AI governance, infrastructure, jurisdiction diligence and commercial distribution.
+- Mapped OQ-01 through OQ-24 to external/internal ecosystem dependencies and ten parallel workstreams, with a research-to-paper-trading vertical slice.
+- Linked the research from README and documented provider evaluation criteria, jurisdiction-specific approval gates and explicit non-claims.
+- This is research and delivery planning only. No provider, jurisdiction, legal entity, hosting stack or production technology was selected; no production module status changed.
