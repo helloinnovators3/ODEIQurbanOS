@@ -267,4 +267,4 @@ Update this roadmap and module register together whenever status changes. A modu
 - Main CI run [#308](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/51531958326) passed after the merges: **169 Python unit tests**, documentation validation, and **12 Chromium/Playwright browser tests**.
 - Frontend browser coverage still tests the prototype and its 24 screens; it does not mark the 24 production modules Built.
 - Verified module accounting remains **0 built / 0 in progress / 24 remaining / 24 blocked** pending approved requirements, architecture, accountable owners and production acceptance evidence.
-- Repository administration remains outstanding: 117 branches currently report unprotected, including `main`; 0 rulesets; no open PRs after the above merges. Branch protection and branch deletion cannot be performed through the current connected integration.
+- Repository administration remains outstanding: `main` is unprotected and the repository has no rulesets. The connected integration cannot apply branch protection/rulesets or delete refs; the repository owner must complete those administrative actions.
