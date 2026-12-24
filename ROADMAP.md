@@ -226,3 +226,11 @@ Update this roadmap and module register together whenever status changes. A modu
 - Added negative acceptance scenarios for cross-tenant/environment access, approval replay, secret leakage, production-target denial, demo cleanup, deployment drift and stale/unsupported module evidence.
 - Linked the contract from README, product requirements, demo-data requirements and module acceptance criteria.
 - This enables parallel design and synthetic test planning; it does not implement MAC/MAD or any backend capability, select providers/hosting/technology, or change module counts. Approvals remain outstanding.
+
+
+## Machine-readable research-to-paper-trading contracts — 2026-12-24
+
+- Added a versioned JSON Schema for seven cross-module message families: synthetic market-data observation, immutable research dataset, paper order intent, independent risk decision, paper-order lifecycle, simulated fill and paper-ledger posting.
+- Added seven deterministic synthetic fixtures and a standard-library conformance suite covering authenticated tenant/workspace scope, paper-only operation, synthetic provenance, idempotency, exact-intent risk authorization, expiry and nonce replay, overfill prevention and balanced ledger entries.
+- Added contract package documentation and linked schema/fixture/test evidence from README, integration contract and module acceptance criteria.
+- This is executable contract conformance work that supports parallel OQ-05/08/13/14/15/17/18/19 development. It is not a production OMS, risk service, data engine or ledger. Module counts remain 0 built / 0 in progress / 24 remaining pending approved implementation and acceptance.
