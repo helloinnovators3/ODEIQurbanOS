@@ -197,15 +197,33 @@ def project_paper_trial_balance(store: InMemoryPaperLedger, *, tenant_ref: str,
         payload = message.get("payload")
         if not isinstance(payload, dict):
             raise ValueError("stored paper journal payload is malformed")
-        if payload.get("account_scope_ref") != account_scope_ref:
-            continue
-        if payload.get("currency") != currency:
-            continue
         validated = validate_paper_journal(
             message, tenant_ref=tenant_ref, workspace_ref=workspace_ref
         )
         if journal_key[3:] != (validated["journal_ref"],):
             raise ValueError("stored paper journal reference does not match its index")
+
+        # The journal index, idempotency index and source-event index must all
+        # agree with the same immutable message. Detect mutated/corrupt in-memory
+        # records before filtering by account or currency, so tampering cannot
+        # silently make a journal disappear from a projection.
+        canonical = json.dumps(message, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+        scope_key = (tenant_ref, workspace_ref, "paper-simulation")
+        idem_key = (*scope_key, message["idempotency_key"])
+        source_key = (*scope_key, validated["source_event_ref"])
+        idem_record = store.by_idempotency.get(idem_key)
+        source_record = store.by_source.get(source_key)
+        if (idem_record is None or source_record is None
+                or idem_record[0] != digest or source_record[0] != digest
+                or idem_record[1].get("message") != message
+                or source_record[1].get("message") != message):
+            raise ValueError("stored paper journal does not match immutable indexes")
+
+        if payload.get("account_scope_ref") != account_scope_ref:
+            continue
+        if payload.get("currency") != currency:
+            continue
         journal_refs.add(validated["journal_ref"])
         for entry in payload["entries"]:
             account = entry["account_ref"]
