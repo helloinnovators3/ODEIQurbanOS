@@ -21,7 +21,8 @@ class PaperSimulatorTests(unittest.TestCase):
             "provenance": {"synthetic": True},
             "payload": {"outcome": "APPROVE_PAPER",
                 "intent_digest": self.intent["payload"]["intent_digest"],
-                "account_scope_ref": "paper-account"},
+                "account_scope_ref": "paper-account",
+                "issued_at": "2026-12-24T00:00:00Z", "expires_at": "2099-12-31T00:00:00Z"},
         }
 
     def submit(self, intent=None, risk=None, authorize=None):
