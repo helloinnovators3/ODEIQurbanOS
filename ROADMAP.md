@@ -351,3 +351,14 @@ This is an OQ-22 technical foundation only. It does not implement an HTTP server
 - [ ] Productionize durable transactional delivery/inbox storage, atomic claims, endpoint authorization, replay deduplication, retry scheduling/backoff/jitter, HTTP dispatch, TLS/SSRF controls, secret rotation, audit, monitoring and operational acceptance.
 
 This is a pure OQ-22 lifecycle foundation only. It does not dispatch webhooks, persist state or guarantee delivery. Formal module accounting remains 0 production-complete / 0 formally in progress / 24 remaining and blocked.
+
+
+## OQ-18 aggregate paper exposure foundation — 2026-12-24
+
+- [x] Add deterministic gross and per-instrument exposure evaluation for a single-currency synthetic paper snapshot.
+- [x] Enforce trusted tenant/workspace/account scope, paper-only environment, synthetic provenance and explicit currency allowlists.
+- [x] Reject stale/future snapshots, malformed marks/quantities, duplicate instruments and invalid policy limits.
+- [x] Add regression tests and document integration and production-acceptance gaps.
+- [ ] Productionize independent mark provenance, cross-account aggregation, FX/netting policy, margin/VaR/stress/liquidity, atomic exposure reservations, durable policy/audit, concurrency controls and OMS/portfolio integration.
+
+This is an OQ-18 paper-only policy foundation, not a production risk engine and not live-trading authorization. Formal module accounting remains 0 production-complete / 0 formally in progress / 24 remaining and blocked.
