@@ -468,8 +468,13 @@ This remains synthetic paper-simulation persistence only. It does not transfer f
 ### OQ-02 authorization durability update — 2026-12-24
 
 - **Merged PR #171:** Added a file-backed SQLite implementation of the existing authorization `NonceStore` protocol. Nonce consumption uses a unique SHA-256 digest and transactional `BEGIN IMMEDIATE`, survives process restarts, and has concurrent-connection and expiry-cleanup regression coverage. Python runtime tests, documentation validation and frontend E2E checks passed before merge.
-- This is a technical foundation only. It does not authenticate actors, verify signed policy decisions, provide session revocation, distributed consensus across separate database files or tamper-evident audit. OQ-02 remains Blocked and formal module counts are unchanged.
-- **Merged PR #178:** OQ-17 portfolio projections now fail closed when persisted history exceeds the 10,000-fill bound; they no longer silently return partial portfolios.\n- **Merged PR #179:** MAC demo-data namespace metadata and idempotency results now persist in file-backed SQLite with transactional cross-connection protection. Application fixture seeding/deletion, authenticated approvals, cleanup workers and MAC/MAD UI remain outstanding.\n- **Merged PR #181:** Global ecosystem research was refreshed with 2026 AI, market-data licensing, third-party-risk and Uganda regulatory-boundary findings.\n- **Merged PR #183:** OQ-15 adds bounded tenant/workspace-scoped chronological lifecycle history pages (maximum 500 events).\n- **PR #184:** Durable OQ-02 SQLite session revocation foundation is open pending required CI checks.
+- This is a technical foundation only. It does not authenticate actors, verify signed policy decisions, invalidate external identity-provider tokens, provide distributed consensus across separate database files or tamper-evident audit. Merged PR #184 adds a separate durable scoped session-revocation primitive. OQ-02 remains Blocked and formal module counts are unchanged.
+- **Merged PR #178:** OQ-17 portfolio projections now fail closed when persisted history exceeds the 10,000-fill bound; they no longer silently return partial portfolios.
+- **Merged PR #179:** MAC demo-data namespace metadata and idempotency results now persist in file-backed SQLite with transactional cross-connection protection. Application fixture seeding/deletion, authenticated approvals, cleanup workers and MAC/MAD UI remain outstanding.
+- **Merged PR #181:** Global ecosystem research was refreshed with 2026 AI, market-data licensing, third-party-risk and Uganda regulatory-boundary findings.
+- **Merged PR #183:** OQ-15 adds bounded tenant/workspace-scoped chronological lifecycle history pages (maximum 500 events).
+- **Merged PR #184:** OQ-02 durable, scoped SQLite session revocation markers with digest-only storage, exact replay protection and expiry cleanup.
+- **PR #186:** OQ-18 reservation release idempotency correction is open pending CI validation.
 
 
 ### OQ-02 durable session revocation foundation — 2026-12-24
