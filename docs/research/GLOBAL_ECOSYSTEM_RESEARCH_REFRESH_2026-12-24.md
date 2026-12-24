@@ -172,15 +172,16 @@ Vendor selection requires coverage, quality, historical depth, latency, corporat
 
 Parallel work is appropriate for independent contracts, validators, tests and documentation. Integration remains dependency- and approval-gated.
 
-1. OQ-18: harden SQLite paper reservations, authoritative exposure snapshot versioning, durable audit integration and backup/recovery evidence.
-2. OQ-19: durable transactional paper-ledger journal store, scoped idempotency/source uniqueness, reversal constraints and restart-safe trial-balance projection.
-3. OQ-08: registry migrations, retention, access audit, artifact storage and isolated experiment execution design.
-4. OQ-01/OQ-02: authenticated identity boundary and durable tenant/workspace provisioning.
-5. OQ-05/OQ-06: rights-authority integration, ingestion lineage, usage accounting and revocation.
-6. OQ-14/OQ-15: durable paper OMS, synthetic matching and event-sourced reconciliation.
-7. OQ-09/OQ-10/OQ-13: sandboxed strategy execution, AI evaluation and realistic backtesting.
-8. MAC/MAD/frontend: authenticated service integration, role-aware workflows, operational evidence and demo-data workers.
-9. OQ-22/OQ-23/OQ-24: durable webhook infrastructure, subscription metering and institutional controls.
+1. **OQ-18:** SQLite paper-exposure reservations are merged, with transactional cross-connection reservations, scoped idempotency, expiry and release. Remaining work: authoritative exposure snapshot versioning, durable audit integration, stress/liquidity controls and backup/recovery evidence.
+2. **OQ-19:** SQLite paper-ledger persistence is merged, with transactional journal posting, scoped uniqueness, exact idempotent replay, reversal validation and restart-safe trial-balance projection. Remaining work: schema migration strategy, tamper-evident audit/export, backup/restore drills and reconciliation integration.
+3. **OQ-08:** reproducible experiment manifests and a SQLite registry are merged. Remaining work: registry migrations, retention, access audit, artifact storage, isolated experiment execution and reproducibility verification.
+4. **OQ-14:** SQLite paper-order acceptance is under PR #154. It adds restart persistence, scoped uniqueness, exact replay protection and concurrent acceptance tests. It remains paper-only; matching, fills, lifecycle persistence and OMS reconciliation remain future work.
+5. **OQ-01/OQ-02:** authenticated identity boundary and durable tenant/workspace provisioning.
+6. **OQ-05/OQ-06:** rights-authority integration, licensed ingestion lineage, usage accounting and revocation.
+7. **OQ-15:** durable OMS events, synthetic matching/fills, cancel/replace and event-sourced reconciliation.
+8. **OQ-09/OQ-10/OQ-13:** sandboxed strategy execution, AI evaluation and realistic backtesting.
+9. **MAC/MAD/frontend:** authenticated service integration, role-aware workflows, operational evidence and demo-data workers.
+10. **OQ-22/OQ-23/OQ-24:** durable webhook infrastructure, subscription metering and institutional controls.
 
 ## 10. Sources and evidence
 
