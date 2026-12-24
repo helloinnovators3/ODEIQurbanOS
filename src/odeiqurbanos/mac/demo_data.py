@@ -1,0 +1,111 @@
+"""Fail-closed, in-memory MAC demo-data lifecycle state machine.
+
+This is a deterministic test/development foundation only. Replace the in-memory
+repository and callbacks with transactional durable infrastructure before use.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Callable
+
+
+ACTIONS = {"TURN_ON", "TURN_OFF", "HIDE", "SHOW", "SEED", "RESET", "REMOVE"}
+DESTRUCTIVE = {"RESET", "REMOVE"}
+
+
+@dataclass(frozen=True)
+class DemoNamespace:
+    tenant_ref: str
+    workspace_ref: str
+    namespace_ref: str
+    enabled: bool = False
+    visible: bool = True
+    dataset_ref: str | None = None
+    removed: bool = False
+    version: int = 0
+
+
+@dataclass(frozen=True)
+class DemoCommandResult:
+    namespace: DemoNamespace
+    replayed: bool = False
+
+
+class InMemoryDemoDataStore:
+    """Test-only state store; not durable or safe for concurrent processes."""
+    def __init__(self) -> None:
+        self.namespaces: dict[tuple[str, str, str], DemoNamespace] = {}
+        self.idempotency: dict[tuple[str, str, str, str], DemoCommandResult] = {}
+
+
+def execute_demo_data_command(command: dict, *, trusted_tenant_ref: str,
+                              trusted_workspace_ref: str,
+                              authorize: Callable[[dict], bool],
+                              approval_valid: Callable[[str, str], bool],
+                              synthetic_dataset_exists: Callable[[str], bool],
+                              store: InMemoryDemoDataStore) -> DemoCommandResult:
+    """Apply one scoped command; no external side effects or real-data access."""
+    if command.get("environment") not in {"development", "test"}:
+        raise ValueError("demo data is restricted to development and test")
+    if command.get("tenant_ref") != trusted_tenant_ref or command.get("workspace_ref") != trusted_workspace_ref:
+        raise ValueError("command does not match trusted tenant/workspace")
+    if command.get("synthetic_only") is not True or command.get("external_side_effects") is not False:
+        raise ValueError("demo data must be synthetic-only with no external side effects")
+    payload = command.get("payload", {})
+    action = payload.get("action")
+    if action not in ACTIONS:
+        raise ValueError("unsupported demo-data action")
+    for key in ("command_ref", "namespace_ref", "idempotency_key", "policy_decision_ref", "reason"):
+        if not isinstance(payload.get(key), str) or not payload[key].strip():
+            raise ValueError(f"missing command field: {key}")
+    if len(payload["idempotency_key"]) < 16 or len(payload["reason"]) < 8:
+        raise ValueError("idempotency key or reason is too short")
+    if payload.get("scope") not in {"workspace", "tenant"}:
+        raise ValueError("unsupported demo-data scope")
+    if not isinstance(payload.get("expected_state_version"), int) or isinstance(payload.get("expected_state_version"), bool):
+        raise ValueError("expected state version must be an integer")
+    if not authorize(command):
+        raise PermissionError("current policy does not permit demo-data command")
+    if action in DESTRUCTIVE:
+        approval = payload.get("approval_ref")
+        if not approval or not approval_valid(approval, action):
+            raise PermissionError("independent approval is required")
+    if action == "SEED":
+        dataset = payload.get("dataset_ref")
+        if not dataset or not synthetic_dataset_exists(dataset):
+            raise ValueError("SEED requires a known synthetic dataset")
+
+    tenant = trusted_tenant_ref
+    workspace = trusted_workspace_ref if payload["scope"] == "workspace" else "*"
+    key = (tenant, workspace, payload["namespace_ref"])
+    idem_key = (*key, payload["idempotency_key"])
+    if idem_key in store.idempotency:
+        return DemoCommandResult(store.idempotency[idem_key].namespace, replayed=True)
+
+    current = store.namespaces.get(key) or DemoNamespace(tenant, workspace, payload["namespace_ref"])
+    if current.removed:
+        raise ValueError("demo namespace has been removed")
+    if payload["expected_state_version"] != current.version:
+        raise ValueError("demo namespace state version conflict")
+
+    changes = {}
+    if action == "TURN_ON":
+        changes["enabled"] = True
+    elif action == "TURN_OFF":
+        changes["enabled"] = False
+    elif action == "HIDE":
+        changes["visible"] = False
+    elif action == "SHOW":
+        changes["visible"] = True
+    elif action == "SEED":
+        changes.update(enabled=True, dataset_ref=payload["dataset_ref"])
+    elif action == "RESET":
+        changes.update(enabled=False, dataset_ref=None)
+    elif action == "REMOVE":
+        changes.update(enabled=False, visible=False, dataset_ref=None, removed=True)
+
+    updated = DemoNamespace(**{**current.__dict__, **changes, "version": current.version + 1})
+    result = DemoCommandResult(updated)
+    store.namespaces[key] = updated
+    store.idempotency[idem_key] = result
+    return result
