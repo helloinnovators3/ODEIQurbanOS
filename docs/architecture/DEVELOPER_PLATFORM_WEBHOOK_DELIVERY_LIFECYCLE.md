@@ -26,9 +26,11 @@
 ## Implementation
 
 - Runtime: [delivery_lifecycle.py](../../src/odeiqurbanos/developer/delivery_lifecycle.py)
+- Process-local authenticated replay guard: [replay_guard.py](../../src/odeiqurbanos/developer/replay_guard.py)
+- Replay-guard tests: [test_webhook_replay_guard.py](../../tests/test_webhook_replay_guard.py)
 - Tests: [test_developer_webhook_delivery_lifecycle.py](../../tests/test_developer_webhook_delivery_lifecycle.py)
 - Related signature contract: [Developer Platform Webhook Security Contract](DEVELOPER_PLATFORM_WEBHOOK_CONTRACT.md)
 
 ## Explicit production gaps
 
-This is a pure validator, not a delivery service. It does not persist state, enforce atomic compare-and-swap, claim work from a queue, dispatch HTTP, implement retry backoff/jitter, verify destination TLS, prevent SSRF, deduplicate deliveries, protect credentials, record durable audit events or guarantee exactly-once effects. A production worker must use a durable transactional store and an idempotent receiver/inbox. Delivery is generally at-least-once; consumers must tolerate duplicates.
+This is a pure validator, not a delivery service. The replay guard verifies the HMAC before atomically claiming a scoped delivery ID and fails closed on capacity exhaustion, but its replay index is process-local and volatile. It does not provide durable/shared replay protection across processes, persist delivery state, enforce transactional compare-and-swap, claim work from a queue, dispatch HTTP, implement retry backoff/jitter, verify destination TLS, prevent SSRF, protect credentials, record durable audit events or guarantee exactly-once effects. A production worker must use a durable transactional store and an idempotent receiver/inbox. Delivery is generally at-least-once; consumers must tolerate duplicates.
