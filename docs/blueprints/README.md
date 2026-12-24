@@ -26,11 +26,11 @@ See [Product Requirements](../PRODUCT_REQUIREMENTS.md), [Module Register](../MOD
 
 ## Original Word source artifact provenance
 
-The original supplied Word files are preserved in the ChatGPT file library and were inspected for byte-level provenance on 2026-12-10. Their SHA-256 digests and sizes are recorded below so a later binary upload can be verified without altering the source files.
+The original supplied Word files remain preserved in the ChatGPT file library and were re-materialized and reverified for byte-level provenance on 2026-12-24. Their SHA-256 digests and sizes are recorded below so a later binary upload can be verified without altering the source files.
 
 | Original source filename | Size (bytes) | SHA-256 |
 |---|---:|---|
 | `ODEI_Quant_Complete_Platform_Blueprint.docx` | 2365224 | `bef42d3e6ae42c9f13514e39a5db76b85ef0955ce7b8aa392099f0892d9008ec` |
 | `ODEI_Quant_Complete_Platform_Blueprint_v2.0.docx` | 2163227 | `d21d56f30db56a20fbd85f87cc413e06a74f02580230f81bce62b251750a379c` |
 
-**Repository status:** the Markdown documents above are the navigable engineering transcriptions currently committed here. The original DOCX binaries are not yet in the Git repository; the connected GitHub integration available for this work cannot upload binary file content. Do not treat the hashes as evidence that the originals have been committed. When binary upload is available, place the unchanged files under `docs/source/blueprints/` and verify their hashes against this manifest.
+**Repository status:** the Markdown documents above are the navigable engineering transcriptions currently committed here. The original DOCX binaries are not yet in the Git repository; the connected GitHub integration available for this work cannot upload binary file content. Do not treat the hashes as evidence that the originals have been committed. The exact source files were re-materialized on 2026-12-24 and their SHA-256 digests matched this manifest. They are still not committed to Git: the connected GitHub integration exposes text/blob operations but cannot transfer the multi-megabyte binary artifacts from the working container into the repository in this session. When a binary-capable repository upload path is available, place the unchanged files under `docs/source/blueprints/` and verify their hashes against this manifest.
