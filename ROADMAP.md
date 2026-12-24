@@ -453,4 +453,4 @@ This is a paper-simulation workflow only. It does not move funds or assets, call
 - [x] Add restart-safe reads, bounded event listing, deterministic connection closure, tests and CI coverage.
 - [ ] Productionize authenticated approval/evidence verification, audit integrity, backup/recovery, counterparty reconciliation, settlement calendars/cutoffs, ledger integration and operational resilience.
 
-This remains synthetic paper-simulation persistence only. It does not transfer funds/assets, connect to payment rails or authenticate external evidence. PR #163 is pending validation; OQ-20 formal module status is unchanged.
+This remains synthetic paper-simulation persistence only. It does not transfer funds/assets, connect to payment rails or authenticate external evidence. PR #163 merged after Python runtime, documentation validation and frontend browser E2E checks passed; OQ-20 formal module status is unchanged.
