@@ -82,3 +82,12 @@ The seven actions are TURN_ON, TURN_OFF, HIDE, SHOW, SEED, RESET and REMOVE. Com
 - Conformance tests: [test_ai_model_governance_contract.py](../tests/test_ai_model_governance_contract.py)
 
 The five evidence families are model inventory, evaluation, independent approval, monitoring and incident response. Tests enforce tenant/workspace and non-production boundaries, immutable model digests, explicit data-rights evidence, no self-approval, bounded tool authority, monitoring escalation and incident containment. This is not a production model registry, evaluation runtime or AI deployment approval service.
+
+
+## Paper portfolio-to-ledger reconciliation runtime foundation
+
+- Runtime: [paper_reconciliation.py](../src/odeiqurbanos/ledger/paper_reconciliation.py)
+- Conformance tests: [test_paper_portfolio_ledger_reconciliation.py](../tests/test_paper_portfolio_ledger_reconciliation.py)
+- Runtime semantics: [Paper Portfolio-to-Ledger Reconciliation Foundation](../docs/architecture/PAPER_PORTFOLIO_LEDGER_RECONCILIATION_RUNTIME_FOUNDATION.md)
+
+The read-only synthetic runtime compares caller-supplied portfolio and ledger balances using explicit account mappings, sign conventions, per-currency decimal tolerances and a shared as-of cut-off. It rejects cross-scope/non-paper snapshots, implicit sign policy, reused or unknown references, mixed currencies and non-canonical decimal inputs. It never posts journals, infers accounting policy, converts FX or clears breaks. This is a technical foundation only; OQ-17/OQ-19/OQ-20 remain formally blocked and the module counts do not change.

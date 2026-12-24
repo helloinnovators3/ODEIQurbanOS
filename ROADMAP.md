@@ -299,3 +299,12 @@ Update this roadmap and module register together whenever status changes. A modu
 
 
 - [x] Preserve ordered fill and source-event references on each synthetic paper position so sequence-sensitive weighted-average-cost projections remain traceable; add regression tests for provenance ordering and input immutability. This does not authenticate fills or post accounting journals.
+
+
+## Paper portfolio-to-ledger reconciliation foundation — 2026-12-24
+
+- [x] Add a read-only synthetic reconciliation runtime for explicitly mapped portfolio and ledger balances, with caller-supplied sign conventions, per-currency tolerances, exact as-of matching, tenant/workspace/account isolation and canonical decimal validation.
+- [x] Add regression tests for matched and broken balances, tolerance boundaries, scope isolation, non-paper rejection, timestamp cut-off mismatch, mapping uniqueness, currency consistency, malformed amounts and input immutability.
+- [ ] Productionize only after finance/control approves chart-of-accounts mappings, normal-balance signs, tolerances, source provenance, durable run storage, concurrency, break ownership and independent closure approvals.
+
+This is a non-production technical foundation for OQ-17/OQ-19/OQ-20. It does not change the formal module accounting (0 built / 0 in progress / 24 remaining and blocked) and cannot post, adjust, reverse or settle financial entries.
