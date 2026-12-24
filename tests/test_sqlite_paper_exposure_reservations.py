@@ -117,10 +117,14 @@ class SQLitePaperExposureReservationTests(unittest.TestCase):
             "reservation-a", **(self.scope() | {"release_ref": "release-a"})
         )
         second = self.book.release(
-            "reservation-a", **(self.scope() | {"release_ref": "release-b"})
+            "reservation-a", **(self.scope() | {"release_ref": "release-a"})
         )
         self.assertEqual(first, second)
         self.assertEqual(first["release_ref"], "release-a")
+        with self.assertRaisesRegex(ValueError, "conflicts with original"):
+            self.book.release(
+                "reservation-a", **(self.scope() | {"release_ref": "release-b"})
+            )
 
     def test_concurrent_connections_never_over_allocate(self):
         commands = [
@@ -152,6 +156,10 @@ class SQLitePaperExposureReservationTests(unittest.TestCase):
             self.reserve(self.command(workspace_ref="workspace-other"))
         with self.assertRaises(ValueError):
             SQLitePaperExposureReservationBook(":memory:")
+        for timeout in (True, 0, -1, float("nan"), float("inf")):
+            with self.subTest(timeout=timeout):
+                with self.assertRaisesRegex(ValueError, "positive"):
+                    SQLitePaperExposureReservationBook(self.database, timeout_seconds=timeout)
 
     def test_rejected_commands_are_idempotent(self):
         command = self.command(notional="999")
