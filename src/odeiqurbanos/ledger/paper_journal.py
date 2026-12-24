@@ -102,6 +102,7 @@ class InMemoryPaperLedger:
         self.by_idempotency: dict[tuple[str, str, str, str], tuple[str, dict]] = {}
         self.by_source: dict[tuple[str, str, str, str], tuple[str, dict]] = {}
         self.by_journal_ref: dict[tuple[str, str, str], dict] = {}
+        self.reversed_journals: dict[tuple[str, str, str], str] = {}
 
 
 def post_paper_journal(message: dict, *, tenant_ref: str, workspace_ref: str,
@@ -135,6 +136,10 @@ def post_paper_journal(message: dict, *, tenant_ref: str, workspace_ref: str,
         original = store.by_journal_ref.get(original_key)
         if original is None:
             raise ValueError("reversal must reference an existing paper journal")
+        if original["payload"].get("reversal_of") is not None:
+            raise ValueError("a reversal journal cannot itself be reversed")
+        if original_key in store.reversed_journals:
+            raise ValueError("paper journal has already been reversed")
         original_entries = original["payload"]["entries"]
         reversal_entries = payload["entries"]
         expected = sorted((e["account_ref"], "credit" if e["side"] == "debit" else "debit", e["amount"]) for e in original_entries)
@@ -146,4 +151,6 @@ def post_paper_journal(message: dict, *, tenant_ref: str, workspace_ref: str,
     store.by_idempotency[idem_key] = (digest, accepted)
     store.by_source[source_key] = (digest, accepted)
     store.by_journal_ref[journal_key] = deepcopy(message)
+    if reversal_of is not None:
+        store.reversed_journals[(*scope, reversal_of)] = payload["journal_ref"]
     return deepcopy(accepted)
