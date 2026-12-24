@@ -52,3 +52,13 @@ The four message families are derived portfolio projection, double-entry paper-l
 - Conformance tests: [test_research_strategy_contract.py](../tests/test_research_strategy_contract.py)
 
 The five message families are indicator definition, immutable strategy version, research signal, reproducible backtest run and non-executable arbitrage opportunity. Tests cover no-lookahead decision cutoffs, indicator warm-up, strategy sandbox capabilities, AI provenance, immutable backtest inputs/cost model/seed and arbitrage quote freshness, entitlement and net-edge after costs.
+
+
+## Market-data entitlement v1
+
+- Schema: [market-data-entitlement-v1.message.schema.json](schemas/market-data-entitlement-v1.message.schema.json)
+- Synthetic examples: [market-data-entitlement-v1.valid-messages.json](fixtures/market-data-entitlement-v1.valid-messages.json)
+- Conformance tests: [test_market_data_entitlement_contract.py](../tests/test_market_data_entitlement_contract.py)
+- Research rationale: [Global Ecosystem Research Addendum](../docs/research/GLOBAL_ECOSYSTEM_RESEARCH_ADDENDUM_2026-12-23.md#93-market-data-licensing-operations-are-becoming-machine-readable)
+
+The contract records provider/agreement/dataset scope, subject identity, requested use, explicit permitted uses, entitlement state and effective window, geography, evidence references, policy version and reason codes. Conformance checks fail closed for unknown, expired or revoked entitlements, unlicensed purposes, expired validity windows and mismatched authenticated tenant/workspace scope. It is an architecture-neutral contract and synthetic fixture set, not a provider licence, production entitlement service or authorization to redistribute data or use it for AI/ML training.
