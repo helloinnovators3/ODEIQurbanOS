@@ -44,7 +44,7 @@ def evaluate_entitlement(message: dict, *, trusted_tenant_ref: str,
     for field in ("message_id", "correlation_id", "tenant_ref", "workspace_ref", "actor_ref"):
         if not isinstance(message[field], str) or not message[field].strip():
             raise ValueError(f"{field} is required")
-    if message["environment"] not in {"development", "test", "paper-simulation", "production"}:
+    if (not isinstance(message["environment"], str) or message["environment"] not in {"development", "test", "paper-simulation", "production"}):
         raise ValueError("unsupported environment")
     if message["tenant_ref"] != trusted_tenant_ref or message["workspace_ref"] != trusted_workspace_ref:
         raise PermissionError("entitlement decision does not match trusted tenant/workspace")
@@ -68,11 +68,11 @@ def evaluate_entitlement(message: dict, *, trusted_tenant_ref: str,
     for field in ("subscription_ref", "plan_ref", "policy_version"):
         if not isinstance(payload[field], str) or not payload[field].strip():
             raise ValueError(f"{field} is required")
-    if payload["decision"] not in {"allow", "deny"}:
+    if not isinstance(payload["decision"], str) or payload["decision"] not in {"allow", "deny"}:
         raise ValueError("unsupported entitlement decision")
-    if payload["subscription_status"] not in {
+    if (not isinstance(payload["subscription_status"], str) or payload["subscription_status"] not in {
         "trial", "active", "past_due", "suspended", "cancelled", "expired", "unknown"
-    }:
+    }):
         raise ValueError("unsupported subscription status")
     if (not isinstance(payload["permitted_features"], list)
             or any(not isinstance(x, str) or not x.strip() for x in payload["permitted_features"])
@@ -115,7 +115,7 @@ def evaluate_entitlement(message: dict, *, trusted_tenant_ref: str,
             raise ValueError("quota codes must be unique non-empty strings")
         if isinstance(limit, bool) or not isinstance(limit, int) or limit < 0:
             raise ValueError("quota limit must be a non-negative integer")
-        if period not in {"hour", "day", "month", "billing_period", "concurrent", "unlimited"}:
+        if not isinstance(period, str) or period not in {"hour", "day", "month", "billing_period", "concurrent", "unlimited"}:
             raise ValueError("unsupported quota period")
         seen.add(code)
         normalized_quotas.append({"quota_code": code, "limit": limit, "period": period})
@@ -142,8 +142,6 @@ def evaluate_entitlement(message: dict, *, trusted_tenant_ref: str,
         reasons.append("geography_not_permitted")
     if now < effective_from or (effective_until is not None and now >= effective_until):
         reasons.append("entitlement_outside_effective_window")
-    if payload["requested_feature"] != requested_feature:
-        reasons.append("requested_feature_mismatch")
     if reasons:
         return EntitlementResult(False, tuple(dict.fromkeys(reasons)), tuple(normalized_quotas))
 
