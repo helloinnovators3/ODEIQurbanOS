@@ -12,7 +12,7 @@ This foundation adds append-only, versioned persistence for synthetic paper-orde
 - Enforces tenant/workspace scope, unique per-order versions and scoped idempotency keys.
 - Exact replay returns the original event; changed payload reuse is rejected.
 - Optimistic expected-version checks reject stale concurrent transitions.
-- Supports restart-safe state projection and event counts.
+- Supports restart-safe state projection, event counts and bounded chronological event-history pages with exclusive version cursors (maximum 500 events per page).
 - Records cumulative fill quantities and prevents invalid state transitions and overfills through the shared validator.
 
 ## Safety and limitations
@@ -24,4 +24,4 @@ This foundation adds append-only, versioned persistence for synthetic paper-orde
 
 ## Verification
 
-Tests cover restart-safe partial/full fill transitions, exact idempotent replay, changed-payload rejection, stale versions, terminal-state rejection, tenant/workspace isolation, concurrent version claims and in-memory database rejection.
+Tests cover restart-safe partial/full fill transitions, exact idempotent replay, changed-payload rejection, stale versions, terminal-state rejection, tenant/workspace isolation, concurrent version claims, bounded chronological history pages, cursor validation and in-memory database rejection.
