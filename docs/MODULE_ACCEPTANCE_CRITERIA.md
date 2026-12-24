@@ -79,3 +79,19 @@ The proposed prerequisite graph is checked for unknown references, self-dependen
 ## Automated document-integrity checks
 
 The repository test suite validates that this matrix contains each module ID OQ-01 through OQ-24 exactly once, that module names match the complete architecture inventory, and that every row has explicit draft dependencies and substantive acceptance criteria. It also guards the shared Built definition and cross-cutting MAC/MAD acceptance section. These checks prevent documentation drift; they do not imply product approval or implementation completion.
+
+
+## Cross-module research-to-paper-trading contract
+
+The architecture-neutral [Research-to-Paper-Trading Integration Contracts](architecture/RESEARCH_TO_PAPER_TRADING_CONTRACTS.md) now defines shared message provenance, trusted tenant/workspace context, market-data observations, immutable dataset snapshots, strategy versions, reproducible backtest inputs, independent risk decisions, paper-only order lifecycle, fill/portfolio/ledger boundaries, idempotency, failure semantics and negative acceptance scenarios.
+
+| Contract area | Related modules | Acceptance evidence to produce |
+|---|---|---|
+| Identity, tenant and audit envelope | OQ-01, OQ-02, OQ-03 | Cross-tenant denial, authenticated context, correlation and immutable audit tests |
+| Instrument, observations and dataset provenance | OQ-05, OQ-06, OQ-07, OQ-08 | Deterministic fixtures, entitlement labels, stale/duplicate/out-of-order and point-in-time tests |
+| Strategy, AI and reproducible research | OQ-08, OQ-09, OQ-10, OQ-12, OQ-13 | Immutable versions, sandbox limits, deterministic results and no-look-ahead evidence |
+| Independent authorization and order lifecycle | OQ-04, OQ-11, OQ-15, OQ-18 | Exact-intent risk binding, fail-closed decisions, idempotency and state-transition tests |
+| Paper fills, portfolio and accounting | OQ-14, OQ-17, OQ-19, OQ-20 | Isolated simulated fills, balanced postings, replay/reconciliation and no real-funds side effects |
+| External, commercial and platform boundaries | OQ-16, OQ-21, OQ-22, OQ-23, OQ-24 | Provider/legal approval records, tenant-scoped API tests and entitlement/payment-boundary tests |
+
+This cross-module contract is a draft engineering interface, not a signed architecture decision or application implementation. Product, architecture, security, independent risk/compliance, finance and operations owners must approve the contract before production integration. The module counts and statuses are unchanged.
