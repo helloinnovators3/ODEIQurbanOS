@@ -242,3 +242,12 @@ Update this roadmap and module register together whenever status changes. A modu
 - Added a versioned JSON Schema and five deterministic synthetic message fixtures for actor context, authorization request, policy decision, approval and security audit.
 - Added standard-library conformance tests for audience/session expiry/revocation, tenant spoofing, high-risk MFA, exact decision binding, deny/expiry/replay, self-approval and secret-free audit events.
 - Linked the contract package from README, contract index and module acceptance criteria. This is executable contract conformance work, not an ODEI ID integration or production policy service. Module accounting remains 0 built / 0 in progress / 24 remaining pending approved implementation and acceptance.
+
+
+## Portfolio, Quant Ledger and treasury control decomposition — 2026-12-24
+
+- Added the OQ-17/OQ-19/OQ-20 financial-separation contract covering synthetic paper balances, derived portfolio projections, immutable double-entry journals, per-currency balancing, idempotency, linked reversals, reconciliation breaks, decimal/FX/valuation provenance and settlement confirmation.
+- Added a versioned machine-readable schema and four synthetic fixtures for portfolio, ledger journal, reconciliation break and settlement reference.
+- Added standard-library conformance tests for tenant/domain isolation, ledger idempotency and balancing, decimal precision, stale valuation, material-break evidence and independent settlement confirmation.
+- Explicitly prohibited cross-domain writes to ODELPay HUB, customer payment/wallet funds, broker-held assets and OIPTECH corporate treasury. No real-money movement or settlement integration is enabled.
+- Linked the contract package from README, contract index and module acceptance criteria. This is executable contract conformance, not a production portfolio/ledger/treasury implementation. Module counts remain 0 built / 0 in progress / 24 remaining pending approved implementation and acceptance.

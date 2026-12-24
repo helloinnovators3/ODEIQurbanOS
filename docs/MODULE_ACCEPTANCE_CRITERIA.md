@@ -112,3 +112,8 @@ The [machine-readable contract package](../contracts/README.md) provides the ver
 ## Identity, tenant and policy decision conformance
 
 The [Identity, Tenant and Policy Decision Contract](architecture/IDENTITY_TENANT_POLICY_CONTRACT.md) and its [machine-readable schema and fixtures](../contracts/README.md) define authenticated actor context, server-resolved tenant/workspace membership, authorization request, exact-scope policy decision, independent approval and redacted audit event. Required negative evidence includes invalid/expired/revoked/wrong-audience sessions, tenant/workspace spoofing, high-risk MFA failure, policy outage/deny/expiry, parameter mutation, nonce replay, requester self-approval, delegation escalation and secret leakage. This contract does not itself implement authentication or authorization services.
+
+
+## Portfolio, Quant Ledger and Treasury conformance
+
+The [financial separation contract](architecture/FINANCIAL_LEDGER_PORTFOLIO_RECONCILIATION_CONTRACT.md) and [machine-readable financial-control package](../contracts/README.md) define derived portfolio projections, immutable balanced journals, idempotent source-event posting, linked reversals, reconciliation breaks and simulated settlement references. Acceptance evidence must cover tenant/account/domain isolation, decimal precision, per-currency balancing, stale valuation, material-break resolution evidence, counterparty settlement confirmation and no ODELPay HUB/customer/broker/corporate-ledger side effects. These are contract tests, not production finance services.

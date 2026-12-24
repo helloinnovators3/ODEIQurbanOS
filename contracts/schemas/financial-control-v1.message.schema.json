@@ -1,0 +1,489 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odeiqurbanos.invalid/contracts/financial-control/v1/message.schema.json",
+  "title": "ODEIQurbanOS portfolio and financial control message v1",
+  "description": "Architecture-neutral portfolio, synthetic ledger, reconciliation and settlement-reference contracts. No real-money movement is defined.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "message_type": {
+      "enum": [
+        "PortfolioProjection",
+        "LedgerJournal",
+        "ReconciliationBreak",
+        "SettlementReference"
+      ]
+    },
+    "message_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tenant_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "enum": [
+        "development",
+        "test",
+        "paper-simulation"
+      ]
+    },
+    "financial_domain": {
+      "enum": [
+        "paper-simulation"
+      ]
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "message_type",
+    "message_id",
+    "occurred_at",
+    "tenant_ref",
+    "workspace_ref",
+    "environment",
+    "financial_domain",
+    "correlation_id",
+    "payload"
+  ],
+  "$defs": {
+    "decimal": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    },
+    "portfolio_projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "projection_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "account_scope_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_watermark": {
+          "type": "string",
+          "minLength": 1
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valuation_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reporting_currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "cash_by_currency": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/decimal"
+          }
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "instrument_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quantity": {
+                "$ref": "#/$defs/decimal"
+              },
+              "price": {
+                "$ref": "#/$defs/decimal"
+              },
+              "price_source_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "price_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "quality": {
+                "enum": [
+                  "current",
+                  "stale",
+                  "missing"
+                ]
+              }
+            },
+            "required": [
+              "instrument_ref",
+              "quantity",
+              "price",
+              "price_source_ref",
+              "price_at",
+              "quality"
+            ]
+          }
+        },
+        "replay_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "reconciliation_status": {
+          "enum": [
+            "matched",
+            "breaks",
+            "incomplete",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "projection_ref",
+        "account_scope_ref",
+        "source_watermark",
+        "as_of",
+        "valuation_at",
+        "reporting_currency",
+        "cash_by_currency",
+        "positions",
+        "replay_digest",
+        "reconciliation_status"
+      ]
+    },
+    "ledger_journal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "journal_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_event_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_event_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "account_scope_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "currency_precision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effective_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "entries": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "account_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "side": {
+                "enum": [
+                  "debit",
+                  "credit"
+                ]
+              },
+              "amount": {
+                "$ref": "#/$defs/decimal"
+              }
+            },
+            "required": [
+              "account_ref",
+              "side",
+              "amount"
+            ]
+          }
+        },
+        "reversal_of": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "journal_ref",
+        "source_event_ref",
+        "source_event_digest",
+        "account_scope_ref",
+        "currency",
+        "currency_precision",
+        "policy_version",
+        "effective_at",
+        "entries",
+        "reversal_of"
+      ]
+    },
+    "reconciliation_break": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "break_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_left_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_right_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "expected_amount": {
+          "$ref": "#/$defs/decimal"
+        },
+        "observed_amount": {
+          "$ref": "#/$defs/decimal"
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "status": {
+          "enum": [
+            "open",
+            "investigating",
+            "resolved",
+            "waived_with_approval"
+          ]
+        },
+        "owner_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolution_evidence_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "break_ref",
+        "run_ref",
+        "source_left_ref",
+        "source_right_ref",
+        "currency",
+        "expected_amount",
+        "observed_amount",
+        "severity",
+        "status",
+        "owner_ref",
+        "reason_code",
+        "resolution_evidence_ref"
+      ]
+    },
+    "settlement_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "settlement_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trade_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "counterparty_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "gross_amount": {
+          "$ref": "#/$defs/decimal"
+        },
+        "fees": {
+          "$ref": "#/$defs/decimal"
+        },
+        "net_amount": {
+          "$ref": "#/$defs/decimal"
+        },
+        "trade_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "contractual_settlement_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "status": {
+          "enum": [
+            "projected",
+            "instructed",
+            "acknowledged",
+            "partially_settled",
+            "settled",
+            "failed",
+            "cancelled",
+            "disputed"
+          ]
+        },
+        "confirmation_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "simulated": {
+          "const": true
+        }
+      },
+      "required": [
+        "settlement_ref",
+        "trade_ref",
+        "counterparty_ref",
+        "currency",
+        "gross_amount",
+        "fees",
+        "net_amount",
+        "trade_date",
+        "contractual_settlement_date",
+        "status",
+        "confirmation_ref",
+        "simulated"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "PortfolioProjection"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/portfolio_projection"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "LedgerJournal"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/ledger_journal"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "ReconciliationBreak"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/reconciliation_break"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "SettlementReference"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/settlement_reference"
+          }
+        }
+      }
+    }
+  ]
+}
