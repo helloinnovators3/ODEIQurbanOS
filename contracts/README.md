@@ -120,3 +120,12 @@ The envelope separates event identity from delivery-attempt identity and binds A
 - Lifecycle semantics: [Developer Platform Webhook Delivery Lifecycle](../docs/architecture/DEVELOPER_PLATFORM_WEBHOOK_DELIVERY_LIFECYCLE.md)
 
 This pure state machine validates bounded delivery attempts, retry scheduling, terminal delivery and independently approved dead-letter replay. It is not a queue, scheduler, HTTP dispatcher or durable inbox.
+
+
+## OQ-18 aggregate paper exposure policy
+
+- Runtime: [paper_exposure.py](../src/odeiqurbanos/risk/paper_exposure.py)
+- Tests: [test_paper_exposure.py](../tests/test_paper_exposure.py)
+- Design and limitations: [Paper Aggregate Exposure Foundation](../docs/architecture/PAPER_AGGREGATE_EXPOSURE_FOUNDATION.md)
+
+The evaluator calculates gross and per-instrument marked exposure for one trusted, synthetic paper account in one currency. It fails closed on scope, provenance, timestamp, currency, mark and policy errors. It does not provide cross-account aggregation, FX, margin, VaR, stress, durable reservations or live trading authority.
