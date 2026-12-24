@@ -11,7 +11,7 @@
 - Requires an independent approval callback for RESET and REMOVE.
 - Rechecks a policy authorization callback before processing.
 - Uses expected state versions to reject stale updates.
-- Uses scoped idempotency keys bound to a canonical SHA-256 digest of the complete command; exact replays return prior outcomes, while changed commands under a reused key are rejected.
+- Uses scoped idempotency keys bound to a canonical SHA-256 digest of the complete command; exact replays return prior outcomes, while changed commands under a reused key are rejected. Enum inputs, callback contracts and non-negative expected state versions are validated before state mutation.
 - Treats REMOVE as terminal for the namespace; HIDE changes presentation visibility only.
 
 ## Explicit limitations
