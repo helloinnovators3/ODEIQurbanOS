@@ -77,9 +77,24 @@ def create_paper_reconciliation_breaks(
     comparisons = reconciliation_result.get("comparisons")
     if not isinstance(comparisons, list) or not comparisons:
         raise ValueError("reconciliation comparisons must be a non-empty list")
-    break_comparisons = [item for item in comparisons
-                         if isinstance(item, dict) and item.get("status") == "BREAK"]
-    if len(break_comparisons) != reconciliation_result.get("break_count"):
+    comparison_count = reconciliation_result.get("comparison_count")
+    break_count = reconciliation_result.get("break_count")
+    if type(comparison_count) is not int or comparison_count != len(comparisons):
+        raise ValueError("comparison_count does not match comparisons")
+    if type(break_count) is not int or break_count < 1:
+        raise ValueError("break_count must be a positive integer")
+    if any(not isinstance(item, dict) for item in comparisons):
+        raise ValueError("every reconciliation comparison must be an object")
+    mapping_refs = []
+    for item in comparisons:
+        mapping_refs.append(_required(item.get("mapping_ref"), "comparison mapping_ref"))
+        if item.get("status") not in {"MATCHED", "BREAK"}:
+            raise ValueError("comparison status must be MATCHED or BREAK")
+    if len(mapping_refs) != len(set(mapping_refs)):
+        raise ValueError("comparison mapping references must be unique")
+    break_comparisons = [item for item in comparisons if item["status"] == "BREAK"]
+    actual_break_count = len(break_comparisons)
+    if actual_break_count != break_count:
         raise ValueError("break_count does not match BREAK comparisons")
     if not break_comparisons:
         raise ValueError("at least one BREAK comparison is required")

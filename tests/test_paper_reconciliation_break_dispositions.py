@@ -20,6 +20,7 @@ class PaperReconciliationBreakDispositionTests(unittest.TestCase):
             "portfolio_snapshot_ref": "portfolio-1",
             "ledger_snapshot_ref": "ledger-1",
             "as_of": "2026-12-24T10:00:00Z",
+            "comparison_count": 2,
             "break_count": 1,
             "comparisons": [
                 {"mapping_ref": "cash-map", "status": "BREAK",
@@ -83,6 +84,26 @@ class PaperReconciliationBreakDispositionTests(unittest.TestCase):
                     {"mapping_ref": "cash-map", "break_ref": "break-1"}],
                 tenant_ref="tenant-a", workspace_ref="workspace-a",
                 account_scope_ref="account-a", created_at="2026-12-24T10:01:00Z")
+
+    def test_break_creation_rejects_malformed_and_inconsistent_comparison_sets(self):
+        references = [{"mapping_ref": "cash-map", "break_ref": "break-1"}]
+        kwargs = dict(tenant_ref="tenant-a", workspace_ref="workspace-a",
+                      account_scope_ref="account-a", created_at="2026-12-24T10:01:00Z")
+        for changed in (
+            {**self.result, "comparisons": [*self.result["comparisons"], "invalid"]},
+            {**self.result, "comparison_count": 3},
+            {**self.result, "comparison_count": True},
+            {**self.result, "comparisons": [
+                self.result["comparisons"][0],
+                {**self.result["comparisons"][1], "status": "UNKNOWN"}]},
+            {**self.result, "comparisons": [
+                self.result["comparisons"][0],
+                {**self.result["comparisons"][1], "mapping_ref": "cash-map"}]},
+        ):
+            with self.subTest(changed=changed):
+                with self.assertRaises(ValueError):
+                    create_paper_reconciliation_breaks(
+                        changed, break_references=references, **kwargs)
 
     def test_acknowledge_moves_open_break_to_review_without_mutating_input(self):
         original = copy.deepcopy(self.record)
