@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odeiqurbanos.invalid/contracts/demo-data-lifecycle/v1/message.schema.json",
+  "title": "ODEIQurbanOS MAC demo-data lifecycle command v1",
+  "description": "Synthetic-only, tenant-scoped demo-data lifecycle command contract. Not a production MAC service or data deletion engine.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "message_type": {
+      "const": "DemoDataLifecycleCommand"
+    },
+    "message_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tenant_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "enum": [
+        "development",
+        "test"
+      ]
+    },
+    "actor_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "$ref": "#/$defs/command"
+    }
+  },
+  "required": [
+    "schema_version",
+    "message_type",
+    "message_id",
+    "occurred_at",
+    "correlation_id",
+    "tenant_ref",
+    "workspace_ref",
+    "environment",
+    "actor_ref",
+    "payload"
+  ],
+  "$defs": {
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "command_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "enum": [
+            "TURN_ON",
+            "TURN_OFF",
+            "HIDE",
+            "SHOW",
+            "SEED",
+            "RESET",
+            "REMOVE"
+          ]
+        },
+        "namespace_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "workspace",
+            "tenant"
+          ]
+        },
+        "expected_state_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 16
+        },
+        "policy_decision_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 8
+        },
+        "synthetic_only": {
+          "const": true
+        },
+        "external_side_effects": {
+          "const": false
+        }
+      },
+      "required": [
+        "command_ref",
+        "action",
+        "namespace_ref",
+        "dataset_ref",
+        "scope",
+        "expected_state_version",
+        "idempotency_key",
+        "policy_decision_ref",
+        "approval_ref",
+        "reason",
+        "synthetic_only",
+        "external_side_effects"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "enum": [
+                  "RESET",
+                  "REMOVE"
+                ]
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "approval_ref": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "SEED"
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "dataset_ref": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
