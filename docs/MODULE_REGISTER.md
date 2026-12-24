@@ -25,7 +25,7 @@
 | OQ-03 | Quant Administration | Users, accounts, providers, policies and platform operations | OQ-01/OQ-02 likely foundations; confirm in architecture | Blocked | Version 1.0 §5.3 |
 | OQ-04 | Compliance & Governance | KYC/KYB references, AML controls, jurisdiction rules and audit | Independent compliance authority and jurisdiction policies | Blocked | Version 1.0 §4 |
 | OQ-05 | Market Data Engine | Real-time and historical market data | Licensed providers and specialised market-data storage | Blocked | Version 1.0 §6 |
-| OQ-06 | Market Intelligence | News, economic events, sentiment and event classification | Market data and licensed sources | Blocked | Version 1.0 §6.2 |
+| OQ-06 | Market Intelligence | News, economic events, sentiment and event classification | Market data and licensed sources | Blocked | Version 1.0 §6.2; [event contract foundation](architecture/MARKET_INTELLIGENCE_EVENT_CONTRACT_FOUNDATION.md) |
 | OQ-07 | Technical Analysis | Indicators, chart calculations and technical signals | Market data | Blocked | Version 1.0 §4/§6; [deterministic indicator foundation](architecture/TECHNICAL_INDICATORS_RUNTIME_FOUNDATION.md) |
 | OQ-08 | Quant Research Lab | Statistical analysis, experiments and mathematical models | Market data; research compute/runtime decisions | Blocked | Version 1.0 §4 |
 | OQ-09 | AI Quant Engine | AI-assisted analysis, research, reporting and monitoring | Data access, model governance and independent policy controls | Blocked | Version 1.0 §4/§8 |
@@ -85,6 +85,9 @@ Additional OQ-23 runtime evidence: a pure subscription entitlement evaluator val
 
 
 Additional OQ-05 technical evidence: a deterministic market-data entitlement evaluator now consumes the v1 rights-decision contract and checks exact provider/agreement/dataset/venue/subject/use scope, trusted tenant/workspace, geography and effective dates. It does not validate underlying provider contracts, grant rights or meter usage. See [Market Data Entitlement Evaluator Foundation](architecture/MARKET_DATA_ENTITLEMENT_EVALUATOR_FOUNDATION.md). Formal module counts remain unchanged.
+
+
+**OQ-06 technical evidence:** A versioned market-intelligence event contract, synthetic fixture and deterministic validator now bind event metadata to trusted tenant/workspace context, source-record provenance, a content digest and a source-rights reference. The validator checks event category, timestamp ordering, impact/sentiment enums, instrument/geography scope, permitted uses and retention metadata. It does not ingest full articles, prove contractual rights or change OQ-06's formal Blocked status.
 
 
 **OQ-07 technical evidence:** Pure research-only SMA, EMA and Wilder RSI calculations now consume strictly ordered, completed Decimal bars and reject bars after the decision cutoff. Warm-up periods are explicit. The runtime has no data-provider integration or execution authority and does not change OQ-07's formal Blocked status.
