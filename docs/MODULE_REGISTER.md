@@ -36,11 +36,11 @@
 | OQ-14 | Paper Trading | Simulated orders and virtual portfolios | Backtesting/market data, simulated OMS and risk checks | Blocked | Version 1.0 §4/§7 |
 | OQ-15 | Order Management System | Order lifecycle, fills, cancellations and status | Simulated lifecycle first; execution boundary to define | Blocked | Version 1.0 §4/§8 |
 | OQ-16 | Exchange & Broker Gateway | Provider adapters and execution connectivity | Provider approval, licensing, credentials and sandbox | Blocked | Version 1.0 §4/§8 |
-| OQ-17 | Portfolio Management | Allocation, valuation, exposure and attribution | Accounts, positions, pricing and ledger | Blocked | Version 1.0 §4 |
+| OQ-17 | Portfolio Management | Allocation, valuation, exposure and attribution | Accounts, positions, pricing and ledger | Blocked (paper projection/valuation and reconciliation snapshot adapters are technical foundations only) | Version 1.0 §4 |
 | OQ-18 | Risk Management Engine | Pre/post-trade limits, kill switches and monitoring | Independent authority; must gate every order lifecycle | Blocked | Version 1.0 §4/§8 |
-| OQ-19 | Quant Ledger | Double-entry trading accounting and reconciliation | Orders, fills, positions and financial boundaries | Blocked | Version 1.0 §2/§4 |
+| OQ-19 | Quant Ledger | Double-entry trading accounting and reconciliation | Orders, fills, positions and financial boundaries | Blocked (synthetic journal/trial balance, snapshot adapters and break disposition foundation are not durable accounting services) | Version 1.0 §2/§4 |
 | OQ-20 | Treasury & Settlement | Cash tracking, settlement and approved funding workflows | ODELPay HUB only through approved arrangements | Blocked | Version 1.0 §2/§4 |
-| OQ-21 | Strategy Marketplace | Approved strategy discovery, licensing and distribution | Strategy approval, commercial and legal controls | Blocked | Version 1.0 §4 |
+| OQ-21 | Strategy Marketplace | Approved strategy discovery, licensing and distribution | Strategy approval, commercial and legal controls | Blocked (workspace-only paper listing governance foundation; no public distribution, billing or execution) | Version 1.0 §4 |
 | OQ-22 | Developer Platform | REST, WebSocket, SDKs, webhooks and sandbox | API security, tenant scopes and versioning | Blocked | Version 1.0 §4/§17 |
 | OQ-23 | Subscription & Billing | Plans, invoices, metering and commercial services | Approved commercial model and payment boundary | Blocked | Version 1.0 §4/§15 |
 | OQ-24 | Institutional & White Label | Enterprise workspaces, mandates and partner deployment | Tenant isolation, governance and partner controls | Blocked | Version 1.0 §4 |
