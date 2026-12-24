@@ -82,6 +82,7 @@ def project_paper_positions(fills: list[dict], *, tenant_ref: str,
             "instrument_ref": instrument, "currency": currency,
             "quantity": Decimal("0"), "average_cost": Decimal("0"),
             "realized_pnl": Decimal("0"), "fill_count": 0,
+            "fill_refs": [], "source_event_refs": [],
         })
         old_qty = state["quantity"]
         old_cost = state["average_cost"]
@@ -97,6 +98,10 @@ def project_paper_positions(fills: list[dict], *, tenant_ref: str,
             if state["quantity"] == 0:
                 state["average_cost"] = Decimal("0")
         state["fill_count"] += 1
+        # Preserve caller-supplied event order: average-cost projections are
+        # sequence-sensitive, and consumers need traceable source provenance.
+        state["fill_refs"].append(fill_ref)
+        state["source_event_refs"].append(source_event_ref)
 
     projected = []
     for _, state in sorted(positions.items()):
@@ -107,6 +112,8 @@ def project_paper_positions(fills: list[dict], *, tenant_ref: str,
             "average_cost": format(state["average_cost"], "f"),
             "realized_pnl": format(state["realized_pnl"], "f"),
             "fill_count": state["fill_count"],
+            "fill_refs": list(state["fill_refs"]),
+            "source_event_refs": list(state["source_event_refs"]),
         })
     return {
         "status": "PROJECTED_PAPER",
