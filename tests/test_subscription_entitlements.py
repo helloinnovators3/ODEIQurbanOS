@@ -16,11 +16,12 @@ NOW = datetime(2026, 12, 24, 12, 30, tzinfo=timezone.utc)
 
 class SubscriptionEntitlementTests(unittest.TestCase):
     def evaluate(self, message=ALLOW, **kwargs):
+        kwargs.setdefault("requested_feature", "advanced_backtesting")
+        kwargs.setdefault("geography", "UG")
+        kwargs.setdefault("now", NOW)
         return evaluate_entitlement(
             message, trusted_tenant_ref="tenant-demo-001",
-            trusted_workspace_ref="workspace-demo-001",
-            requested_feature="advanced_backtesting", geography="UG",
-            now=NOW, **kwargs,
+            trusted_workspace_ref="workspace-demo-001", **kwargs,
         )
 
     def test_valid_active_subscription_allows_feature(self):
