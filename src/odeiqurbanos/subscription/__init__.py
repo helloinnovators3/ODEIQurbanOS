@@ -1,0 +1,1 @@
+"""Subscription entitlement evaluation foundations."""
