@@ -53,5 +53,74 @@ class IdentityAuditServiceTests(unittest.TestCase):
             self.authorize(event_id="audit-event-2")
 
 
+    def test_revoked_session_is_denied_and_audited_before_policy_permit(self):
+        from datetime import timedelta
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from src.odeiqurbanos.identity.sqlite_session_revocation import SQLiteSessionRevocationStore
+
+        with TemporaryDirectory() as directory:
+            store = SQLiteSessionRevocationStore(Path(directory) / "revocations.db")
+            store.revoke(
+                "session-a", tenant_ref=self.context["tenant_ref"],
+                workspace_ref=self.context["workspace_ref"], revoked_at=NOW,
+                expires_at=NOW + timedelta(hours=1), reason_code="USER_LOGOUT",
+            )
+            with self.assertRaisesRegex(ValueError, "session has been revoked"):
+                authorize_with_audit(
+                    self.request, self.decision, self.context,
+                    expected_audience="odeiqurbanos-api", now=NOW,
+                    nonce_store=self.nonces, audit_sink=self.sink,
+                    event_id="revoked-session-event",
+                    session_revocation_store=store, session_id="session-a",
+                )
+        self.assertEqual(len(self.sink.events), 1)
+        self.assertEqual(self.sink.events[0].outcome, "DENY")
+        self.assertEqual(self.nonces._seen, set())
+
+    def test_active_session_passes_revocation_gate(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from src.odeiqurbanos.identity.sqlite_session_revocation import SQLiteSessionRevocationStore
+
+        with TemporaryDirectory() as directory:
+            store = SQLiteSessionRevocationStore(Path(directory) / "revocations.db")
+            self.assertTrue(authorize_with_audit(
+                self.request, self.decision, self.context,
+                expected_audience="odeiqurbanos-api", now=NOW,
+                nonce_store=self.nonces, audit_sink=self.sink,
+                event_id="active-session-event",
+                session_revocation_store=store, session_id="session-a",
+            ))
+        self.assertEqual(self.sink.events[0].outcome, "PERMIT")
+
+    def test_revocation_store_failure_fails_closed_and_is_audited(self):
+        class BrokenRevocationStore:
+            def is_revoked(self, *args, **kwargs):
+                raise OSError("revocation storage unavailable")
+
+        with self.assertRaisesRegex(OSError, "revocation storage unavailable"):
+            authorize_with_audit(
+                self.request, self.decision, self.context,
+                expected_audience="odeiqurbanos-api", now=NOW,
+                nonce_store=self.nonces, audit_sink=self.sink,
+                event_id="revocation-store-failure",
+                session_revocation_store=BrokenRevocationStore(), session_id="session-a",
+            )
+        self.assertEqual(self.sink.events[0].outcome, "DENY")
+        self.assertEqual(self.nonces._seen, set())
+
+    def test_revocation_integration_requires_both_arguments(self):
+        with self.assertRaisesRegex(ValueError, "supplied together"):
+            authorize_with_audit(
+                self.request, self.decision, self.context,
+                expected_audience="odeiqurbanos-api", now=NOW,
+                nonce_store=self.nonces, audit_sink=self.sink,
+                event_id="incomplete-revocation-integration",
+                session_id="session-a",
+            )
+        self.assertEqual(self.sink.events[0].outcome, "DENY")
+
+
 if __name__ == "__main__":
     unittest.main()
