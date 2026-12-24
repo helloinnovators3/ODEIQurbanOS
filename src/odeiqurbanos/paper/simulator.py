@@ -6,6 +6,7 @@ Risk approval must be supplied by an independent trusted service.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Callable
@@ -90,7 +91,7 @@ def submit_paper_order(intent: dict, risk_decision: dict, *,
             raise ValueError(f"missing order field: {field}")
     key = (trusted_tenant_ref, trusted_workspace_ref, order["order_ref"])
     idem = (trusted_tenant_ref, trusted_workspace_ref, order["idempotency_key"])
-    canonical_intent = __import__("json").dumps(
+    canonical_intent = json.dumps(
         intent, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
         allow_nan=False,
     )
