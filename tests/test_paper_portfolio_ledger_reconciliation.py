@@ -74,6 +74,20 @@ class PaperReconciliationTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 self.run_reconciliation(portfolio=changed)
 
+    def test_rejects_malformed_or_timezone_naive_snapshot_cutoffs(self):
+        for value in ("not-a-time", "2026-12-24T10:00:00", "2026-02-30T10:00:00Z"):
+            changed = copy.deepcopy(self.portfolio)
+            changed["as_of"] = value
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.run_reconciliation(portfolio=changed)
+
+    def test_rejects_malformed_or_timezone_naive_ledger_cutoffs(self):
+        for value in ("not-a-time", "2026-12-24T10:00:00", "2026-02-30T10:00:00Z"):
+            changed = copy.deepcopy(self.ledger)
+            changed["as_of"] = value
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.run_reconciliation(ledger=changed)
+
     def test_rejects_mismatched_snapshot_cutoff(self):
         changed = copy.deepcopy(self.ledger)
         changed["as_of"] = "2026-12-24T10:01:00Z"
