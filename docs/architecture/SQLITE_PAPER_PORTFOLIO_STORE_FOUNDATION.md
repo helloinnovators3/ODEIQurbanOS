@@ -13,6 +13,7 @@ This adapter persists ordered synthetic paper fills and rebuilds deterministic l
 - Exact idempotent replay returns the original fill; changed-payload key reuse is rejected.
 - Projection preserves insertion order because weighted-average cost and realized P&L are sequence-sensitive.
 - Scoped reads, bounded fill listing and deterministic connection closure.
+- Portfolio projection reads count and ordered fills in one SQLite read transaction; histories above 10,000 fills fail closed rather than silently producing a truncated position snapshot.
 
 ## Trust and safety boundary
 
