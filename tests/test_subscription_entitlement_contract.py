@@ -107,7 +107,7 @@ class SubscriptionEntitlementContractTests(unittest.TestCase):
             validate_decision(item,CONTEXT,NOW)
         item=deepcopy(MESSAGES["subscription-decision-001"])
         item["payload"]["effective_from"]="2027-01-01T00:00:00Z"
-        with self.assertRaisesRegex(ValueError,"effective window"):
+        with self.assertRaisesRegex(ValueError,"inverted"):
             validate_decision(item,CONTEXT,NOW)
 
     def test_duplicate_or_invalid_quotas_are_rejected(self):
