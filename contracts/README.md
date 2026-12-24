@@ -149,3 +149,14 @@ The contract defines tenant/workspace-scoped feature and quota decisions. It doe
 - Semantics and limitations: [Tenant and Workspace Lifecycle Contract Foundation](../docs/architecture/TENANT_WORKSPACE_LIFECYCLE_CONTRACT_FOUNDATION.md)
 
 The event contract specifies explicit lifecycle transitions, tenant/workspace scope, version advancement, idempotency, policy evidence and independent approval for sensitive state changes. It does not provision resources or grant access.
+
+
+## Market-intelligence event v1
+
+- Schema: [market-intelligence-event-v1.message.schema.json](schemas/market-intelligence-event-v1.message.schema.json)
+- Synthetic fixture: [market-intelligence-event-v1.valid-messages.json](fixtures/market-intelligence-event-v1.valid-messages.json)
+- Runtime validator: [events.py](../src/odeiqurbanos/intelligence/events.py)
+- Tests: [test_market_intelligence_events.py](../tests/test_market_intelligence_events.py)
+- Semantics: [Market Intelligence Event Contract Foundation](../docs/architecture/MARKET_INTELLIGENCE_EVENT_CONTRACT_FOUNDATION.md)
+
+The contract preserves source and rights references, content digest, transformation version, publication/observation times, event classification, instrument/geographic scope, permitted uses and retention metadata. It contains only normalized metadata and a bounded summary; it does not license, ingest or redistribute third-party content. Consumers must resolve the source-rights reference through the trusted OQ-05 entitlement authority. This is not a production news or intelligence ingestion service.
