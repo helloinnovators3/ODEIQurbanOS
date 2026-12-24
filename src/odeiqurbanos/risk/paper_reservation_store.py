@@ -144,8 +144,6 @@ class SQLitePaperExposureReservationBook:
 
         notional = _amount(command["notional"], "notional")
         expiry = _timestamp(command["expires_at"], "expires_at")
-        if expiry <= current:
-            raise ValueError("expires_at must be in the future")
         gross_limit = _amount(max_gross_exposure, "max_gross_exposure")
         instrument_limit = _amount(max_instrument_exposure, "max_instrument_exposure")
         if not isinstance(current_exposure, dict):
@@ -195,6 +193,9 @@ class SQLitePaperExposureReservationBook:
                     result["status"] = prior["status"]
                     connection.execute("COMMIT")
                     return result
+
+                if expiry <= current:
+                    raise ValueError("expires_at must be in the future")
 
                 existing_ref = connection.execute(
                     """
