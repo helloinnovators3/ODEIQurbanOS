@@ -59,6 +59,26 @@ class PaperExposureReservationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "different command"):
             self.book.reserve(self.command(notional="101"), **self.kwargs)
 
+    def test_rejected_command_is_also_idempotent(self):
+        command = self.command(notional="999")
+        first = self.book.reserve(command, **self.kwargs)
+        second = self.book.reserve(command, **self.kwargs)
+        self.assertEqual(first, second)
+        with self.assertRaisesRegex(ValueError, "different command"):
+            self.book.reserve(command | {"notional": "998"}, **self.kwargs)
+
+    def test_zero_baseline_exposure_and_invalid_currency_types(self):
+        result = self.book.reserve(
+            self.command(instrument_ref="instrument-new"),
+            **(self.kwargs | {"current_exposure": {"instrument-zero": "0"}}),
+        )
+        self.assertEqual(result["status"], "RESERVED")
+        with self.assertRaisesRegex(ValueError, "currency"):
+            self.book.reserve(
+                self.command(reservation_ref="reservation-b", idempotency_key="idem-b", currency=[]),
+                **self.kwargs,
+            )
+
     def test_scope_and_synthetic_provenance_are_required(self):
         with self.assertRaisesRegex(PermissionError, "trusted context"):
             self.book.reserve(self.command(tenant_ref="tenant-b"), **self.kwargs)
