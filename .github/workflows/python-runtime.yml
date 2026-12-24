@@ -28,3 +28,6 @@ jobs:
         run: python -m unittest discover -s tests -p "test_reproducible_experiment_manifest.py" -v && python -m unittest discover -s tests -p "test_experiment_registry.py" -v
       - name: Run OQ-18 paper risk runtime tests
         run: python -m unittest discover -s tests -p "test_paper_exposure_reservations.py" -v && python -m unittest discover -s tests -p "test_sqlite_paper_exposure_reservations.py" -v
+
+      - name: Run OQ-19 SQLite paper-ledger tests
+        run: python -m unittest discover -s tests -p "test_paper_ledger_runtime.py" -v && python -m unittest discover -s tests -p "test_sqlite_paper_ledger.py" -v
