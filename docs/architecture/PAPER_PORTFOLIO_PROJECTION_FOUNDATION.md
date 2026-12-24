@@ -11,13 +11,16 @@
 - Calculates weighted average cost for buys and realized P&L for sells.
 - Rejects sells that would create a short position.
 - Produces deterministic, sorted position output.
+- Values positions from explicit caller-supplied paper marks, enforcing exact tenant/workspace/account scope, currency/instrument matching, timezone-aware timestamps, freshness limits and duplicate/missing-mark rejection.
+- Calculates market value and unrealized P&L per instrument/currency; reports currency totals without implicit FX conversion.
+- Supports closed zero-quantity positions only when their average cost is also zero.
 
 ## Limitations
 
-This is a pure projection function, not a durable portfolio service. It does not authenticate fill provenance, value open positions to market, calculate unrealized P&L, handle shorts, corporate actions, FX conversion, fees, financing, margin, attribution, tax lots, persistence, concurrency, ledger reconciliation or frontend/API integration. The input sequence is authoritative for this reference implementation; production must use a trusted, ordered and replayable event stream.
+This is a pure projection function, not a durable portfolio service. It does not authenticate fill or price provenance, fetch market data, perform FX conversion, handle shorts, corporate actions, fees, financing, margin, attribution, tax lots, persistence, concurrency, ledger reconciliation or frontend/API integration. The caller remains responsible for obtaining marks from an authorized and licensed source and passing the intended valuation timestamp and freshness tolerance. The valuation helper is a pure calculation, not a market-data entitlement decision. The input sequence is authoritative for this reference implementation; production must use a trusted, ordered and replayable event stream.
 
 No broker, customer-asset, custody, payment or live trading access is present.
 
 ## Production acceptance work
 
-Add signed and independently verified fill events, durable event storage and replay checkpoints, idempotent transactional projection updates, price/FX valuation services, fees and corporate actions, short/derivative support where approved, reconciliation against the ledger, portfolio limits and exposure aggregation, observability, API authorization and end-to-end tests.
+Add signed and independently verified fill and mark events, durable event storage and replay checkpoints, idempotent transactional projection updates, licensed price/FX services, fees and corporate actions, short/derivative support where approved, reconciliation against the ledger, portfolio limits and exposure aggregation, observability, API authorization and end-to-end tests.
