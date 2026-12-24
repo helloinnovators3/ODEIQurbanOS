@@ -82,3 +82,6 @@ Additional OQ-01 runtime evidence: the non-production tenant/workspace registry 
 
 
 Additional OQ-23 runtime evidence: a pure subscription entitlement evaluator validates tenant/workspace scope, subscription eligibility, feature/geography permissions, effective dates and quota usage against the versioned contract. It does not provide billing, payment processing, durable metering or atomic quota reservations. See [Subscription Entitlement Evaluator Foundation](architecture/SUBSCRIPTION_ENTITLEMENT_EVALUATOR_FOUNDATION.md); formal module counts remain unchanged.
+
+
+Additional OQ-05 technical evidence: a deterministic market-data entitlement evaluator now consumes the v1 rights-decision contract and checks exact provider/agreement/dataset/venue/subject/use scope, trusted tenant/workspace, geography and effective dates. It does not validate underlying provider contracts, grant rights or meter usage. See [Market Data Entitlement Evaluator Foundation](architecture/MARKET_DATA_ENTITLEMENT_EVALUATOR_FOUNDATION.md). Formal module counts remain unchanged.
