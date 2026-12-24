@@ -53,6 +53,12 @@ class SQLitePaperOrderLifecycleTests(unittest.TestCase):
             idempotency_key=key, next_filled_quantity=filled,
         )
 
+    def test_rejects_invalid_busy_timeout_values(self):
+        for timeout in (True, 0, -1, float("nan"), float("inf"), -float("inf")):
+            with self.subTest(timeout=timeout):
+                with self.assertRaisesRegex(ValueError, "finite and positive"):
+                    SQLitePaperOrderLifecycleStore(self.path, timeout_seconds=timeout)
+
     def test_persists_partial_then_full_fill_across_restart(self):
         partial = self.transition("PARTIALLY_FILLED", filled="3")
         restarted = SQLitePaperOrderLifecycleStore(self.path)
