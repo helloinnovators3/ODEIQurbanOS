@@ -107,3 +107,8 @@ This remains an architecture-neutral draft. It does not mean MAC/MAD, demo-data 
 ## Machine-readable research-to-paper-trading conformance
 
 The [machine-readable contract package](../contracts/README.md) provides the versioned JSON Schema, seven deterministic synthetic message fixtures and a standard-library conformance suite. Acceptance evidence for the first research-to-paper-trading vertical slice must include schema-reference integrity, trusted tenant/workspace context, paper-only environment, synthetic provenance, idempotent commands, exact-intent and unexpired independent risk authorization, nonce replay denial, fill bounds and balanced paper-ledger postings. These tests are contract conformance evidence only; they do not establish that production services exist or satisfy module acceptance.
+
+
+## Identity, tenant and policy decision conformance
+
+The [Identity, Tenant and Policy Decision Contract](architecture/IDENTITY_TENANT_POLICY_CONTRACT.md) and its [machine-readable schema and fixtures](../contracts/README.md) define authenticated actor context, server-resolved tenant/workspace membership, authorization request, exact-scope policy decision, independent approval and redacted audit event. Required negative evidence includes invalid/expired/revoked/wrong-audience sessions, tenant/workspace spoofing, high-risk MFA failure, policy outage/deny/expiry, parameter mutation, nonce replay, requester self-approval, delegation escalation and secret leakage. This contract does not itself implement authentication or authorization services.
