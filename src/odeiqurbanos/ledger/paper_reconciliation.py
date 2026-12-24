@@ -112,8 +112,9 @@ def reconcile_paper_balances(portfolio_snapshot: dict, ledger_snapshot: dict,
             raise ValueError("mapping currency has no explicit tolerance")
         if left["balances"][left_ref]["currency"] != currency or right["balances"][right_ref]["currency"] != currency:
             raise ValueError("mapping currency does not match both source balances")
-        if mapping.get("portfolio_sign") not in (-1, 1) or mapping.get("ledger_sign") not in (-1, 1):
-            raise ValueError("mapping sign conventions must be explicit -1 or 1")
+        if (type(mapping.get("portfolio_sign")) is not int or mapping["portfolio_sign"] not in (-1, 1)
+                or type(mapping.get("ledger_sign")) is not int or mapping["ledger_sign"] not in (-1, 1)):
+            raise ValueError("mapping sign conventions must be explicit integer -1 or 1")
         policy_version = mapping.get("policy_version")
         if not isinstance(policy_version, str) or not policy_version.strip():
             raise ValueError("mapping policy_version is required")
