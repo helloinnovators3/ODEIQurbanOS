@@ -251,3 +251,11 @@ Update this roadmap and module register together whenever status changes. A modu
 - Added standard-library conformance tests for tenant/domain isolation, ledger idempotency and balancing, decimal precision, stale valuation, material-break evidence and independent settlement confirmation.
 - Explicitly prohibited cross-domain writes to ODELPay HUB, customer payment/wallet funds, broker-held assets and OIPTECH corporate treasury. No real-money movement or settlement integration is enabled.
 - Linked the contract package from README, contract index and module acceptance criteria. This is executable contract conformance, not a production portfolio/ledger/treasury implementation. Module counts remain 0 built / 0 in progress / 24 remaining pending approved implementation and acceptance.
+
+
+## Research, strategy and backtest contract decomposition — 2026-12-24
+
+- Added an architecture-neutral OQ-07/08/09/10/12/13 contract for versioned indicators, immutable strategy artifacts and parameters, no-lookahead signal provenance, AI-assisted research boundaries, deterministic backtest inputs and non-executable arbitrage opportunity calculations.
+- Added a versioned JSON Schema and five synthetic fixtures for indicator definitions, strategy versions, research signals, backtest runs and arbitrage opportunities.
+- Added standard-library conformance tests for warm-up/completed-bar semantics, future-event leakage, sandbox network/filesystem/secret/broker denial, AI provenance, immutable cost-model/seed inputs, quote freshness, entitlement and net-edge after costs.
+- No strategy runtime, AI execution, broker connectivity or live trading capability is enabled. This is executable contract conformance, not a production quant engine. Module accounting remains 0 built / 0 in progress / 24 remaining pending approved implementation and acceptance.
