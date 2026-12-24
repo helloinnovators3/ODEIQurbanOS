@@ -126,3 +126,8 @@ Audit records must not expose bank credentials, payment tokens, broker secrets, 
 This is a contract and test baseline, not a production portfolio, ledger, treasury, payment, custody or settlement implementation. No real funds, broker credentials, bank accounts, customer wallets or external settlement instructions are enabled. Product, finance/control, risk/compliance, legal, provider and operations owners must approve accounting policy, chart of accounts, precision, FX, retention, reconciliation tolerances, counterparty evidence and any real-world integration.
 
 Module accounting remains unchanged until actual functionality is merged and passes the relevant acceptance criteria.
+
+
+## 11. Machine-readable v1 package
+
+The [contract package](../../contracts/README.md) contains the versioned schema, synthetic fixtures and conformance tests. Production services must independently enforce financial-domain isolation, account scope, journal balancing, source-event idempotency, reversal lineage and reconciliation evidence. Passing the contract tests does not establish a production ledger or settlement capability.
