@@ -129,3 +129,13 @@ This pure state machine validates bounded delivery attempts, retry scheduling, t
 - Design and limitations: [Paper Aggregate Exposure Foundation](../docs/architecture/PAPER_AGGREGATE_EXPOSURE_FOUNDATION.md)
 
 The evaluator calculates gross and per-instrument marked exposure for one trusted, synthetic paper account in one currency. It fails closed on scope, provenance, timestamp, currency, mark and policy errors. It does not provide cross-account aggregation, FX, margin, VaR, stress, durable reservations or live trading authority.
+
+
+## OQ-23 subscription entitlement contract
+
+- Schema: [subscription-entitlement-v1.message.schema.json](schemas/subscription-entitlement-v1.message.schema.json)
+- Synthetic fixtures: [subscription-entitlement-v1.valid-messages.json](fixtures/subscription-entitlement-v1.valid-messages.json)
+- Conformance tests: [test_subscription_entitlement_contract.py](../tests/test_subscription_entitlement_contract.py)
+- Semantics and limitations: [Subscription Entitlement Contract Foundation](../docs/architecture/SUBSCRIPTION_ENTITLEMENT_CONTRACT_FOUNDATION.md)
+
+The contract defines tenant/workspace-scoped feature and quota decisions. It does not process payments, collect payment credentials, or infer paid status without trusted billing evidence.
