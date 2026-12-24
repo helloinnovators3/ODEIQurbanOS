@@ -9,6 +9,7 @@
 
 - [Version 1.0 complete platform blueprint](blueprints/ODEIQURBANOS_PLATFORM_BLUEPRINT_V1.md)
 - [Version 2.0 mandatory enhancements](blueprints/ODEIQURBANOS_PLATFORM_BLUEPRINT_V2.md)
+- [MAC, MAD, demo-data and environment operations contract](architecture/MAC_MAD_DEMO_DATA_OPERATIONS_CONTRACT.md)
 
 Version 2.0 extends Version 1.0. It retains the original requirements and is authoritative for MAC, MAD, environment-variable governance, Vercel synchronization and demo-data lifecycle.
 
