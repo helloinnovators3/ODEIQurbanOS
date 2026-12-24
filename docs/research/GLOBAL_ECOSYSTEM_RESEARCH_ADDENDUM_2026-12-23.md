@@ -196,4 +196,4 @@ Current repository accounting is unchanged:
 - Modules in progress: 0
 - Remaining/blocked: 24
 
-The next safe implementation work is architecture-neutral: data-rights schemas and conformance fixtures, AI/model inventory schemas, regulatory-source/effective-date records, synthetic order-control tests and module evidence automation. Runtime integration remains gated by approved requirements, architecture, accountable owners and relevant legal/provider approvals.
+The first architecture-neutral market-data entitlement contract, four synthetic decision fixtures and fail-closed conformance tests are now committed under `contracts/` and `tests/test_market_data_entitlement_contract.py`. This is a contract/test deliverable, not an OQ module implementation. Remaining safe work includes AI/model inventory schemas, regulatory-source/effective-date records, synthetic order-control tests and module evidence automation. Runtime integration remains gated by approved requirements, architecture, accountable owners and relevant legal/provider approvals.
