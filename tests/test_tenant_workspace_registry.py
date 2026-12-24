@@ -109,6 +109,16 @@ class TenantWorkspaceRegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "all workspaces"):
             self.apply_event(message)
 
+    def test_unhashable_enum_and_environment_values_fail_closed(self):
+        message = event()
+        message["payload"]["action"] = []
+        with self.assertRaisesRegex(ValueError, "transition fields"):
+            self.apply_event(message)
+        message = event()
+        message["environment"] = []
+        with self.assertRaisesRegex(ValueError, "unsupported environment"):
+            self.apply_event(message)
+
     def test_invalid_timestamp_and_version_types_fail_closed(self):
         message = event()
         message["occurred_at"] = "2026-12-24T15:00:00"
