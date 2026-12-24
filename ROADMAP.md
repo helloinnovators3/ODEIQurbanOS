@@ -26,6 +26,8 @@
 
 - **Merged PR #158:** OQ-06 file-backed market-intelligence metadata registry with tenant/workspace-scoped identity, exact replay, changed-payload conflict detection, restart-safe reads and bounded listing. Metadata only; it does not ingest article bodies, verify data rights or grant licences.
 - **Merged PR #160:** OQ-20 paper-only settlement instruction lifecycle with independent approval, evidence-reference requirements, version checks and terminal-state controls. It records synthetic workflow state only; it does not transfer funds/assets or connect to payment infrastructure.
+- **Merged PR #168:** OQ-02 file-backed SQLite authorization audit sink with transactional append, tenant/workspace-scoped bounded reads, deterministic connection closure and fail-closed authorization integration. SQLite persistence is not tamper-evident against a privileged database operator; immutable retention and production identity controls remain outstanding.
+- **Open PR #169:** OQ-17 file-backed SQLite synthetic paper-portfolio persistence. Python runtime and repository documentation/frontend checks passed on the tested PR head, including Chromium browser interaction tests. The branch is one commit behind `main` and must be synchronized and revalidated before merge. It remains paper-only and does not authenticate broker fills, perform FX, post ledger journals or connect to custody/live trading.
 
 These remain non-production technical foundations. The formal 24-module register remains 0/24 production-complete, 0 formally in progress and 24 remaining/blocked.
 
@@ -458,8 +460,8 @@ This remains synthetic paper-simulation persistence only. It does not transfer f
 
 ## OQ-17 SQLite paper portfolio persistence — 2026-12-24
 
-- PR #165 adds a file-backed SQLite adapter for explicitly scoped synthetic paper fills, transactional append, scoped uniqueness, exact idempotent replay, changed-payload rejection and restart-safe reads.
+- PR #169 adds a file-backed SQLite adapter for explicitly scoped synthetic paper fills, transactional append, scoped uniqueness, exact idempotent replay, changed-payload rejection and restart-safe reads.
 - Each candidate fill is validated together with the existing ordered fill history by the established long-only paper position projection before commit. Tests cover restart projection, replay, changed payload, duplicate identity, scope mismatch, short-sale rejection and bounded reads.
-- Python runtime CI passed, including the new OQ-17 test step. Documentation validation and frontend browser E2E checks are still pending; PR #165 remains open and must not be merged until all required checks pass.
+- Python runtime CI passed, including the new OQ-17 test step. Documentation validation and frontend browser E2E checks are still pending; PR #169 remains open and must not be merged until all required checks pass.
 - This remains paper-only local persistence. It does not authenticate broker fills, fetch valuation marks, perform FX, post ledger journals, reconcile external accounts or access custody/live trading. Projection is bounded to 1,000 fills.
 - Formal module status remains Blocked; this is one active technical implementation stream, not production acceptance.
