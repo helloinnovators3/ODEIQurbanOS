@@ -319,3 +319,14 @@ This is a non-production technical foundation for OQ-17/OQ-19/OQ-20. It does not
 - [ ] Keep financial break closure separate from any journal adjustment, reversal or settlement workflow.
 
 This extends the OQ-17/OQ-19 reconciliation foundation only. It does not mutate source balances or automatically clear breaks and does not change formal module accounting (0 production-complete / 0 formally in progress / 24 remaining and blocked).
+
+
+## OQ-21 paper strategy marketplace listing foundation — 2026-12-24
+
+- [x] Add workspace-only paper listing manifest validation with immutable strategy version/digest, owner scope, explicit licence and evidence references, geography and risk disclosure.
+- [x] Restrict the initial listing foundation to synthetic paper-only, workspace-only distribution with no execution authority.
+- [x] Add versioned review transitions: submit, independently approve with evidence, suspend, independently reinstate with evidence, and retire.
+- [x] Add regression tests for scope, digest, prohibited live/public execution, approval independence, evidence, stale versions, duplicate events and timestamps.
+- [ ] Productionize only after product/legal approval of marketplace scope, seller rights, distribution licences, jurisdictions, moderation, commercial terms, billing/tax/refunds, appeals, durable storage, identity and audit.
+
+This is a non-production OQ-21 governance foundation, not a functioning commercial marketplace. It does not distribute or execute strategy artifacts and does not change formal module accounting (0 production-complete / 0 formally in progress / 24 remaining and blocked).
