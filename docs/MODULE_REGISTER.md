@@ -63,3 +63,10 @@ MAC and MAD are mandatory Version 2.0 platform-wide capabilities. They do not ch
 - **Deferred:** explicitly postponed by a recorded product decision.
 
 Update this register and [ROADMAP.md](../ROADMAP.md) together. The detailed acceptance criteria and proposed dependency graph are decomposed in [MODULE_ACCEPTANCE_CRITERIA.md](MODULE_ACCEPTANCE_CRITERIA.md); product-owner, architecture and control-owner review, owner assignment and approval remain required before module delivery.
+
+
+## Verified technical foundations that do not change module status
+
+- **OQ-17:** synthetic position projection/valuation and explicit portfolio reconciliation snapshot adapters are present; no production portfolio service is accepted.
+- **OQ-19:** synthetic journal/trial-balance projection, explicit ledger snapshot adapter and paper-only reconciliation break disposition state machine are present; no durable production accounting service is accepted.
+- **OQ-21:** workspace-only paper strategy listing manifest and review lifecycle foundation is under PR #131; it does not provide public distribution, commercial marketplace or execution.
