@@ -138,6 +138,9 @@ def reconcile_paper_balances(portfolio_snapshot: dict, ledger_snapshot: dict,
         seen_left.add(left_ref)
         seen_right.add(right_ref)
 
+    if seen_left != set(left["balances"]) or seen_right != set(right["balances"]):
+        raise ValueError("every source balance must be explicitly mapped exactly once")
+
     breaks = sum(item["status"] == "BREAK" for item in comparisons)
     return {
         "status": "MATCHED" if breaks == 0 else "BREAKS",
