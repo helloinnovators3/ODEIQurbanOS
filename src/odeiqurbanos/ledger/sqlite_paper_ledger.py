@@ -7,6 +7,7 @@ custody or corporate ledgers.
 from __future__ import annotations
 
 import json
+import math
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -32,8 +33,13 @@ class SQLitePaperLedger:
     def __init__(self, database_path: str | Path, *, timeout_seconds: float = 10.0):
         if str(database_path) == ":memory:":
             raise ValueError("SQLite paper ledger requires a file-backed database")
-        if isinstance(timeout_seconds, bool) or not isinstance(timeout_seconds, (int, float)) or timeout_seconds <= 0:
-            raise ValueError("timeout_seconds must be positive")
+        if (
+            isinstance(timeout_seconds, bool)
+            or not isinstance(timeout_seconds, (int, float))
+            or not math.isfinite(timeout_seconds)
+            or timeout_seconds <= 0
+        ):
+            raise ValueError("timeout_seconds must be finite and positive")
         self.database_path = str(database_path)
         self.timeout_seconds = float(timeout_seconds)
         self._initialize()
