@@ -1,0 +1,142 @@
+{
+  "authenticated_context": {
+    "tenant_ref": "tenant-demo-001",
+    "workspace_ref": "workspace-demo-001"
+  },
+  "messages": [
+    {
+      "schema_version": "1.0.0",
+      "message_type": "ModelInventoryRecord",
+      "message_id": "ai-inventory-001",
+      "occurred_at": "2026-12-24T12:00:00Z",
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-demo-001",
+      "environment": "paper-simulation",
+      "correlation_id": "ai-governance-001",
+      "payload": {
+        "model_ref": "model-research-assistant",
+        "version": "1.0.0",
+        "provider_ref": "approved-provider-pending",
+        "model_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "use_case": "research_assistance",
+        "risk_tier": "moderate",
+        "data_classification": "synthetic",
+        "approved_environment": "paper-simulation",
+        "human_owner_ref": "owner-001",
+        "status": "evaluation_required",
+        "tool_permissions": [
+          "read_approved_research",
+          "read_synthetic_data",
+          "write_research_artifact"
+        ],
+        "forbidden_capabilities": [
+          "broker_access",
+          "direct_order_submission",
+          "risk_override",
+          "compliance_override",
+          "credential_access",
+          "payment_or_custody",
+          "policy_mutation"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_type": "ModelEvaluation",
+      "message_id": "ai-evaluation-001",
+      "occurred_at": "2026-12-24T12:10:00Z",
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-demo-001",
+      "environment": "paper-simulation",
+      "correlation_id": "ai-governance-001",
+      "payload": {
+        "model_ref": "model-research-assistant",
+        "model_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "evaluation_suite_ref": "synthetic-eval-suite-v1",
+        "evaluation_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "evaluated_at": "2026-12-24T12:10:00Z",
+        "evaluator_ref": "independent-evaluator-001",
+        "metrics": [
+          {
+            "metric": "groundedness",
+            "value": 0.97,
+            "threshold": 0.9,
+            "passed": true
+          }
+        ],
+        "data_rights_verified": true,
+        "security_review_ref": "security-review-pending",
+        "limitations": [
+          "synthetic evaluation only",
+          "not approved for investment advice or execution"
+        ],
+        "outcome": "conditional"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_type": "ModelApproval",
+      "message_id": "ai-approval-001",
+      "occurred_at": "2026-12-24T12:20:00Z",
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-demo-001",
+      "environment": "paper-simulation",
+      "correlation_id": "ai-governance-001",
+      "payload": {
+        "model_ref": "model-research-assistant",
+        "model_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "evaluation_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "approver_ref": "independent-approver-001",
+        "requester_ref": "owner-001",
+        "approval_ref": "approval-record-001",
+        "approved_use_case": "research_assistance",
+        "environment": "paper-simulation",
+        "expires_at": "2026-12-25T12:20:00Z",
+        "decision": "approved"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_type": "ModelMonitoringEvent",
+      "message_id": "ai-monitor-001",
+      "occurred_at": "2026-12-24T12:30:00Z",
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-demo-001",
+      "environment": "paper-simulation",
+      "correlation_id": "ai-governance-001",
+      "payload": {
+        "model_ref": "model-research-assistant",
+        "model_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "window_start": "2026-12-24T12:00:00Z",
+        "window_end": "2026-12-24T12:30:00Z",
+        "drift_detected": false,
+        "data_quality_passed": true,
+        "policy_violations": 0,
+        "human_review_required": false,
+        "action": "continue"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_type": "ModelIncident",
+      "message_id": "ai-incident-001",
+      "occurred_at": "2026-12-24T12:40:00Z",
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-demo-001",
+      "environment": "paper-simulation",
+      "correlation_id": "ai-governance-001",
+      "payload": {
+        "incident_ref": "incident-demo-001",
+        "model_ref": "model-research-assistant",
+        "model_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "severity": "moderate",
+        "category": "unsafe_output",
+        "detected_at": "2026-12-24T12:40:00Z",
+        "reported_by": "monitoring-service-001",
+        "containment": "suspended",
+        "remediation_owner": "ai-risk-owner-001",
+        "status": "contained"
+      }
+    }
+  ]
+}
