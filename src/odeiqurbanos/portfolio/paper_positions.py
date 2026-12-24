@@ -9,7 +9,7 @@ from __future__ import annotations
 from decimal import Decimal, InvalidOperation
 import re
 
-_DECIMAL = re.compile(r"^(0|[1-9][0-9]*)(\\.[0-9]+)?$")
+_DECIMAL = re.compile(r"^(0|[1-9][0-9]*)(\.[0-9]+)?$")
 _DIGEST = re.compile(r"^sha256:[a-f0-9]{64}$")
 
 
