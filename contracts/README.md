@@ -72,3 +72,13 @@ The contract records provider/agreement/dataset scope, subject identity, request
 - Conformance tests: [test_demo_data_lifecycle_contract.py](../tests/test_demo_data_lifecycle_contract.py)
 
 The seven actions are TURN_ON, TURN_OFF, HIDE, SHOW, SEED, RESET and REMOVE. Commands are restricted to development/test, trusted tenant/workspace context, synthetic-only data and no external side effects. SEED requires a dataset reference; RESET/REMOVE require independent approval. This package is a contract and test harness, not a production MAC implementation.
+
+
+## AI model governance v1
+
+- Human-readable semantics: [AI Model Governance Contract](../docs/architecture/AI_MODEL_GOVERNANCE_CONTRACT.md)
+- Schema: [ai-model-governance-v1.message.schema.json](schemas/ai-model-governance-v1.message.schema.json)
+- Synthetic examples: [ai-model-governance-v1.valid-messages.json](fixtures/ai-model-governance-v1.valid-messages.json)
+- Conformance tests: [test_ai_model_governance_contract.py](../tests/test_ai_model_governance_contract.py)
+
+The five evidence families are model inventory, evaluation, independent approval, monitoring and incident response. Tests enforce tenant/workspace and non-production boundaries, immutable model digests, explicit data-rights evidence, no self-approval, bounded tool authority, monitoring escalation and incident containment. This is not a production model registry, evaluation runtime or AI deployment approval service.
