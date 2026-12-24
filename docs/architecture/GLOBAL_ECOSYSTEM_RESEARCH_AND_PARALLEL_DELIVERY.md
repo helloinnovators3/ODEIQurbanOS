@@ -251,3 +251,16 @@ When this research is accepted and merged:
 - Create separate ADRs for technology/provider choices only after requirements and constraints are approved.
 - Update the research register with source review dates and decision outcomes.
 - Change module status only after merged implementation and its acceptance evidence pass.
+
+
+## 12. Research refresh — 24 December 2026
+
+The latest update adds the Bank of England AI Consortium report, FSB final responsible-AI practices, RBI December AI guidance, FCA agentic-finance direction, LSE/Cboe AI and non-display data licensing, LSEG licensing-intelligence developments, ESMA algorithmic-trading supervision, DORA operational resilience and Uganda CMA/BoU perimeter considerations.
+
+Implementation priorities arising from this research:
+- Agent identity, delegated authority, action-level autonomy tiers, tool allowlists, continuous assurance and revocation.
+- Data-use entitlement across display, non-display, research, backtest, AI inference/training, derived data and redistribution.
+- Pre-trade controls, deterministic testing, change evidence, incident response, continuity and supplier exit plans.
+- Jurisdiction- and activity-specific licensing assessment before any regulated live service.
+
+Detailed sources and requirements are in [Global Ecosystem Research Addendum — 2026-12-24 refresh](../research/GLOBAL_ECOSYSTEM_RESEARCH_ADDENDUM_2026-12-23.md). These sources do not imply that a provider has been selected or that ODEIQurbanOS has obtained regulatory authorization.
