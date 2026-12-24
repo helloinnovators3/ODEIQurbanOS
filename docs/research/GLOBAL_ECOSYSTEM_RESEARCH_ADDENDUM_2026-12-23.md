@@ -197,3 +197,49 @@ Current repository accounting is unchanged:
 - Remaining/blocked: 24
 
 The first architecture-neutral market-data entitlement contract, four synthetic decision fixtures and fail-closed conformance tests are now committed under `contracts/` and `tests/test_market_data_entitlement_contract.py`. This is a contract/test deliverable, not an OQ module implementation. Remaining safe work includes AI/model inventory schemas, regulatory-source/effective-date records, synthetic order-control tests and module evidence automation. Runtime integration remains gated by approved requirements, architecture, accountable owners and relevant legal/provider approvals.
+
+
+## Global research refresh — 24 December 2026
+
+This update adds evidence published or verified after the prior addendum. It is engineering research, not jurisdiction-specific legal advice or a determination that ODEIQurbanOS is licensed or regulated.
+
+### AI adoption, governance and agentic systems
+
+The Cambridge Centre for Alternative Finance's 2026 Global AI in Financial Services Report, produced with BIS, IMF, WEF, IDB, CGAP, AMF and other partners, reports broad AI adoption but a material gap between deployment and organisational transformation. It highlights privacy, unreliable outputs, operational resilience, opacity, human oversight, adversarial threats and third-party dependency as major concerns. It also identifies data quality, skills and legacy systems as scaling constraints. These findings support prioritising internal research, software-assistance and controlled operations use cases before autonomous financial decisions. Source: https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/2026-global-ai-in-financial-services-report/ .
+
+MAS issued its AI Risk Management Guidelines on 7 October 2026. They apply to financial institutions and all AI technologies, take effect 7 October 2027, and are phased through 7 October 2028. Core expectations include board/senior-management oversight, use-case inventories and risk materiality, lifecycle controls, data governance, testing, human oversight, cybersecurity, monitoring, change management and third-party AI assurance. Source: https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions .
+
+The Bank of England's July 2026 Financial Stability Report notes that trading firms currently use autonomous AI primarily for research, coding support and surveillance rather than fully autonomous trading, and highlights the difficulty of validating and bounding systems as market conditions change. This reinforces a simulation-first, human-supervised AI posture. Source: https://www.bankofengland.co.uk/financial-stability-report/2026/july-2026/ .
+
+### Algorithmic trading and market connectivity
+
+ESMA's 26 February 2026 supervisory briefing focuses on pre-trade controls, governance, testing frameworks, outsourcing and AI-related risks in algorithmic trading under MiFID II. ODEIQurbanOS should implement independent pre-trade limits, deterministic kill-switches, algorithm versioning, test evidence, production release approval and provider oversight before any live routing. Source: https://www.esma.europa.eu/press-news/esma-news/esma-issues-supervisory-briefing-algorithmic-trading .
+
+The FIX Trading Community describes FIX as a reusable application-layer business messaging standard spanning market data, order/execution and post-trade workflows, while remaining transport-independent. ODEIQurbanOS should model canonical order/execution events and isolate FIX and proprietary REST/WebSocket adapters behind provider-specific gateways. Source: https://fixtrading.org/standards/fix-protocol/ .
+
+### Market-data rights and licensing automation
+
+The London Stock Exchange's 2026 policy states that its data licensing terms apply regardless of delivery technology; derived data, real-time use in trading and non-trading applications, redistribution and AI/non-display uses may be licensable. Technical entitlements, unique user/device controls, monitoring and auditability are important operational requirements. Source: https://docs.londonstockexchange.com/sites/default/files/documents/market-data-policy-guidelines-2026_1.pdf .
+
+LSEG's 8 October 2026 announcement describes authenticated, entitlement-scoped REST API and MCP access to licensing inventory, permissions, usage terms and invoice line items. This is a provider-specific capability and potential integration pattern, not a universal market-data entitlement. Source: https://www.lseg.com/en/about-us/new-at-lseg/making-market-data-administration-simpler-with-ai-ready-licensing-intelligence .
+
+### Third-party risk and operational resilience
+
+The European Banking Authority's 18 September 2026 final third-party-risk guidelines address critical or important functions and lifecycle controls including due diligence, contracting, subcontracting, monitoring, documentation and exit strategies, aligned with DORA. The BIS operational resilience principles also stress business continuity, third-party dependency management and resilient ICT/cybersecurity. ODEIQurbanOS needs a provider/service inventory, criticality tier, nth-party mapping, incident notification, tested exit/portability and recovery plans. Sources: https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-its-final-guidelines-management-third-party-risk-delivering-more-proportionate-and and https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/orr/20 .
+
+### Uganda capital-markets context
+
+The Uganda Capital Markets Authority's third-quarter 2026 bulletin lists approved and licensed persons and categories of capital-markets services. This supports a product boundary that distinguishes technology tooling from regulated dealing, investment advice, fund management, custody and exchange activities. Before offering such services in Uganda, obtain current local legal analysis and verify the exact activity and entity licensing position with CMA. Sources: https://cmauganda.co.ug/wp-content/uploads/2026/08/Capital-Markets-Quarterly-Bulletin-3Q-2026.pdf .
+
+### Architecture consequences and parallel priorities
+
+1. **OQ-01/OQ-02/OQ-03:** trusted identity context, tenant/workspace isolation, policy decision binding, step-up MFA, separation of duties, audit and privileged-access control.
+2. **OQ-04/OQ-18:** independent governance/risk authority, pre-trade controls, deterministic limits, kill-switches and evidence retention.
+3. **OQ-05/OQ-06:** provider-specific licensing, dataset-purpose entitlements, usage metering, AI/non-display permissions and invoice reconciliation.
+4. **OQ-07/OQ-08/OQ-09/OQ-10/OQ-12:** reproducible research, data provenance, model inventory, independent evaluation/approval, monitoring and human review.
+5. **OQ-11/OQ-13/OQ-14/OQ-15/OQ-16:** simulation-first event-driven trading, replay-safe order lifecycles, adapter isolation, pre-trade controls and explicit live-trading gates.
+6. **OQ-17/OQ-19/OQ-20:** double-entry ledger, idempotent posting, reconciliation, custody/client-money segregation and settlement exception handling.
+7. **OQ-21/OQ-22/OQ-23/OQ-24:** marketplace due diligence, developer API governance, transparent billing, tenant isolation and institution-specific assurance.
+8. **Cross-cutting:** third-party criticality, supply-chain inventory, recovery/exit plans, cyber resilience, privacy, audit and tested incident response.
+
+The 2026 AI-model governance and identity-policy runtime foundations committed to the repository are limited non-production slices; they do not establish regulatory compliance or production readiness.
