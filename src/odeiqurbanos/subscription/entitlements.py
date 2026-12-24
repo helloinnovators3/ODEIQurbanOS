@@ -65,9 +65,14 @@ def evaluate_entitlement(message: dict, *, trusted_tenant_ref: str,
     }
     if not isinstance(payload, dict) or set(payload) != fields:
         raise ValueError("subscription entitlement payload is invalid")
-    for field in ("subscription_ref", "plan_ref", "policy_version"):
+    for field in ("subscription_ref", "plan_ref", "policy_version", "requested_feature"):
         if not isinstance(payload[field], str) or not payload[field].strip():
             raise ValueError(f"{field} is required")
+    if payload["billing_account_ref"] is not None and (
+        not isinstance(payload["billing_account_ref"], str)
+        or not payload["billing_account_ref"].strip()
+    ):
+        raise ValueError("billing_account_ref must be a non-empty string or null")
     if not isinstance(payload["decision"], str) or payload["decision"] not in {"allow", "deny"}:
         raise ValueError("unsupported entitlement decision")
     if (not isinstance(payload["subscription_status"], str) or payload["subscription_status"] not in {
