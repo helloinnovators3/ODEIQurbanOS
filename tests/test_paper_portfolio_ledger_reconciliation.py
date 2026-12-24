@@ -89,6 +89,10 @@ class PaperReconciliationTests(unittest.TestCase):
         changed[0]["portfolio_sign"] = 0
         with self.assertRaisesRegex(ValueError, "sign conventions"):
             self.run_reconciliation(mappings=changed)
+        changed = copy.deepcopy(self.mappings)
+        changed[0]["portfolio_sign"] = True
+        with self.assertRaisesRegex(ValueError, "integer"):
+            self.run_reconciliation(mappings=changed)
 
     def test_rejects_unknown_or_reused_source_balance(self):
         changed = copy.deepcopy(self.mappings)
