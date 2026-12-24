@@ -308,3 +308,14 @@ Update this roadmap and module register together whenever status changes. A modu
 - [ ] Productionize only after finance/control approves chart-of-accounts mappings, normal-balance signs, tolerances, source provenance, durable run storage, concurrency, break ownership and independent closure approvals.
 
 This is a non-production technical foundation for OQ-17/OQ-19/OQ-20. It does not change the formal module accounting (0 built / 0 in progress / 24 remaining and blocked) and cannot post, adjust, reverse or settle financial entries.
+
+
+## Paper reconciliation break disposition foundation — 2026-12-24
+
+- [x] Add explicit creation of synthetic paper break records from reconciliation `BREAK` comparisons, with exact caller-supplied one-to-one break references.
+- [x] Add versioned append-only disposition transitions: acknowledge, resolve with evidence and independent approval reference, and reopen with new evidence.
+- [x] Reject stale versions, duplicate event/evidence references, invalid transitions, malformed timestamps and cross-scope reconciliation results.
+- [ ] Productionize with durable append-only storage, authenticated actor/approver identities, verified approval workflow, transaction/concurrency guarantees, evidence retention and MAC/MAD operator interfaces.
+- [ ] Keep financial break closure separate from any journal adjustment, reversal or settlement workflow.
+
+This extends the OQ-17/OQ-19 reconciliation foundation only. It does not mutate source balances or automatically clear breaks and does not change formal module accounting (0 production-complete / 0 formally in progress / 24 remaining and blocked).
