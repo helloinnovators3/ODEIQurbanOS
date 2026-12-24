@@ -91,3 +91,12 @@ The five evidence families are model inventory, evaluation, independent approval
 - Runtime semantics: [Paper Portfolio-to-Ledger Reconciliation Foundation](../docs/architecture/PAPER_PORTFOLIO_LEDGER_RECONCILIATION_RUNTIME_FOUNDATION.md)
 
 The read-only synthetic runtime compares caller-supplied portfolio and ledger balances using explicit account mappings, sign conventions, per-currency decimal tolerances and a shared as-of cut-off. It rejects cross-scope/non-paper snapshots, implicit sign policy, reused or unknown references, mixed currencies and non-canonical decimal inputs. It never posts journals, infers accounting policy, converts FX or clears breaks. This is a technical foundation only; OQ-17/OQ-19/OQ-20 remain formally blocked and the module counts do not change.
+
+
+### Market-data rights and AI use — implementation interpretation
+
+The entitlement contract's distinct `ai_inference`, `ai_training`, `research`, `non_display_trading`, `derived_data` and `redistribution` purposes must be evaluated independently against the exact provider agreement and dataset. A grant for one purpose does not imply a grant for another. In particular, do not infer that display, research or inference permission authorizes training/fine-tuning, retrieval grounding, third-party model submission, commercial derived-data output or redistribution.
+
+Provider rights may depend on the user/device/service identity, venue, territory, product, display/non-display classification, AI hosting arrangement, downstream recipient and agreement version. Production entitlement enforcement must therefore bind the decision to the applicable agreement and evidence, fail closed when rights are unknown, expired or revoked, and record the specific use decision. Provider policy and agreement terms control; this contract does not grant rights.
+
+This interpretation is informed by the London Stock Exchange 2026 Market Data Policy Guidelines, LSEG's October 2026 machine-readable licensing initiative and Cboe's Market Data Policies. See the [Global Ecosystem Research Addendum](../docs/research/GLOBAL_ECOSYSTEM_RESEARCH_ADDENDUM_2026-12-23.md#15-cross-jurisdiction-ai-governance-developments--octoberdecember-2026).
