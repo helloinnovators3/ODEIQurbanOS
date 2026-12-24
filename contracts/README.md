@@ -139,3 +139,13 @@ The evaluator calculates gross and per-instrument marked exposure for one truste
 - Semantics and limitations: [Subscription Entitlement Contract Foundation](../docs/architecture/SUBSCRIPTION_ENTITLEMENT_CONTRACT_FOUNDATION.md)
 
 The contract defines tenant/workspace-scoped feature and quota decisions. It does not process payments, collect payment credentials, or infer paid status without trusted billing evidence.
+
+
+## OQ-01 tenant/workspace lifecycle contract
+
+- Schema: [tenant-workspace-lifecycle-v1.message.schema.json](schemas/tenant-workspace-lifecycle-v1.message.schema.json)
+- Synthetic fixtures: [tenant-workspace-lifecycle-v1.valid-messages.json](fixtures/tenant-workspace-lifecycle-v1.valid-messages.json)
+- Conformance tests: [test_tenant_workspace_lifecycle_contract.py](../tests/test_tenant_workspace_lifecycle_contract.py)
+- Semantics and limitations: [Tenant and Workspace Lifecycle Contract Foundation](../docs/architecture/TENANT_WORKSPACE_LIFECYCLE_CONTRACT_FOUNDATION.md)
+
+The event contract specifies explicit lifecycle transitions, tenant/workspace scope, version advancement, idempotency, policy evidence and independent approval for sensitive state changes. It does not provision resources or grant access.
