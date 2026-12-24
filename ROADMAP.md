@@ -344,6 +344,13 @@ This is a non-production OQ-21 governance foundation, not a functioning commerci
 This is an OQ-22 technical foundation only. It does not implement an HTTP server, outbound delivery worker, durable deduplication, credential lifecycle or production API gateway. Formal module accounting remains 0 production-complete / 0 formally in progress / 24 remaining and blocked.
 
 
+## OQ-22 authenticated webhook replay guard foundation — 2026-12-24
+- [x] Verify the exact raw-body HMAC signature before delivery-ID claim.
+- [x] Atomically claim delivery IDs scoped to tenant/workspace/endpoint within one process.
+- [x] Reject duplicates, fail closed on capacity exhaustion, prune expired replay entries and test concurrent duplicate submissions.
+- [ ] Replace the process-local replay index with a durable shared transactional store; integrate endpoint authorization, secret rotation, durable inbox/queue, SSRF-safe dispatch and audit.
+- Evidence: [webhook delivery lifecycle and replay guard foundation](docs/architecture/DEVELOPER_PLATFORM_WEBHOOK_DELIVERY_LIFECYCLE.md).
+
 ## OQ-22 webhook delivery lifecycle foundation — 2026-12-24
 
 - [x] Add a pure delivery lifecycle state machine: pending, in-flight, retry scheduled, delivered and dead-letter.
