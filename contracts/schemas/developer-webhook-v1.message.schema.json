@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odeiqurbanos.example/contracts/developer-webhook-v1.message.schema.json",
+  "title": "ODEIQurbanOS Developer Platform Webhook Delivery v1",
+  "description": "Versioned webhook delivery envelope. Authentication and replay protection are enforced by the receiving service, not by schema validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "message_type",
+    "event_id",
+    "delivery_id",
+    "occurred_at",
+    "delivered_at",
+    "api_version",
+    "event_type",
+    "tenant_ref",
+    "workspace_ref",
+    "payload",
+    "signature"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "message_type": {
+      "const": "DeveloperWebhookDelivery"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]+$"
+    },
+    "delivery_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]+$"
+    },
+    "occurred_at": {
+      "$ref": "#/$defs/instant"
+    },
+    "delivered_at": {
+      "$ref": "#/$defs/instant"
+    },
+    "api_version": {
+      "type": "string",
+      "pattern": "^v[1-9][0-9]*$"
+    },
+    "event_type": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9]+)+$"
+    },
+    "tenant_ref": {
+      "$ref": "#/$defs/ref"
+    },
+    "workspace_ref": {
+      "$ref": "#/$defs/ref"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "key_id",
+        "timestamp",
+        "digest"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "hmac-sha256"
+        },
+        "key_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]+$"
+    },
+    "instant": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

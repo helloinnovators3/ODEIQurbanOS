@@ -100,3 +100,14 @@ The entitlement contract's distinct `ai_inference`, `ai_training`, `research`, `
 Provider rights may depend on the user/device/service identity, venue, territory, product, display/non-display classification, AI hosting arrangement, downstream recipient and agreement version. Production entitlement enforcement must therefore bind the decision to the applicable agreement and evidence, fail closed when rights are unknown, expired or revoked, and record the specific use decision. Provider policy and agreement terms control; this contract does not grant rights.
 
 This interpretation is informed by the London Stock Exchange 2026 Market Data Policy Guidelines, LSEG's October 2026 machine-readable licensing initiative and Cboe's Market Data Policies. See the [Global Ecosystem Research Addendum](../docs/research/GLOBAL_ECOSYSTEM_RESEARCH_ADDENDUM_2026-12-23.md#15-cross-jurisdiction-ai-governance-developments--octoberdecember-2026).
+
+
+## Developer Platform webhook delivery v1
+
+- Schema: [developer-webhook-v1.message.schema.json](schemas/developer-webhook-v1.message.schema.json)
+- Synthetic example: [developer-webhook-v1.valid-messages.json](fixtures/developer-webhook-v1.valid-messages.json)
+- Conformance tests: [test_developer_webhook_contract.py](../tests/test_developer_webhook_contract.py)
+- Runtime verifier: [webhooks.py](../src/odeiqurbanos/developer/webhooks.py)
+- Human-readable semantics: [Developer Platform Webhook Security Contract](../docs/architecture/DEVELOPER_PLATFORM_WEBHOOK_CONTRACT.md)
+
+The envelope separates event identity from delivery-attempt identity and binds API major version, event type and tenant/workspace references. The bounded verifier authenticates timestamp plus exact raw request bytes with HMAC-SHA256, checks a timezone-aware timestamp window and uses constant-time digest comparison. It does not provide endpoint authorization, secret storage/rotation, durable replay protection, queueing, retries or a production delivery service.
