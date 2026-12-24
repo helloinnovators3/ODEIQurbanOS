@@ -9,7 +9,7 @@ from decimal import Decimal, InvalidOperation
 import re
 
 _DIGEST = re.compile(r"^sha256:[a-f0-9]{64}$")
-_DECIMAL = re.compile(r"^(0|[1-9][0-9]*)(\\.[0-9]+)?$")
+_DECIMAL = re.compile(r"^(0|[1-9][0-9]*)(\.[0-9]+)?$")
 
 
 def _decimal(value: object, field: str) -> Decimal:
