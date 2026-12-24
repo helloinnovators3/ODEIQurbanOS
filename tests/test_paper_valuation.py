@@ -105,5 +105,28 @@ class PaperValuationTests(unittest.TestCase):
             self.value(marks=changed)
 
 
+    def test_rejects_noncanonical_or_non_string_realized_pnl(self):
+        for value in ("1e2", "+12", "NaN", "-Infinity", 12, 12.5):
+            projection = dict(self.projection)
+            projection["positions"] = [dict(self.projection["positions"][0], realized_pnl=value)]
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError, "canonical signed decimal"):
+                    self.value(projection=projection)
+
+    def test_accepts_canonical_negative_realized_pnl(self):
+        projection = dict(self.projection)
+        projection["positions"] = [dict(self.projection["positions"][0], realized_pnl="-12.50")]
+        result = self.value(projection=projection)
+        self.assertEqual(result["positions"][0]["realized_pnl"], "-12.50")
+
+    def test_rejects_invalid_projected_position_identity(self):
+        for field, value in (("instrument_ref", []), ("currency", "usd"), ("currency", None)):
+            projection = dict(self.projection)
+            projection["positions"] = [dict(self.projection["positions"][0], **{field: value})]
+            with self.subTest(field=field, value=value):
+                with self.assertRaises(ValueError):
+                    self.value(projection=projection)
+
+
 if __name__ == "__main__":
     unittest.main()
