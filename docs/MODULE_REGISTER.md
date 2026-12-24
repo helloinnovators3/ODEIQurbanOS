@@ -2,7 +2,7 @@
 
 **Inventory source:** Supplied ODEIQurbanOS Version 1.0/2.0 platform blueprints.  
 **Register status:** 24 target modules transcribed; draft acceptance criteria and proposed dependencies are recorded separately; product-owner and architecture approval plus owner assignments remain pending.  
-**Last reconciled:** 2026-12-23.
+**Last reconciled:** 2026-12-24.
 
 ## Current counts
 
@@ -14,7 +14,7 @@
 | Remaining | 24 | 24 target modules minus 0 built |
 | Blocked | 24 | All 24 module records are blocked pending approved requirements, architecture and ownership |
 
-**Status note:** All 24 modules are target-scope entries, not approved implementation completions. Draft acceptance criteria exist in [MODULE_ACCEPTANCE_CRITERIA.md](MODULE_ACCEPTANCE_CRITERIA.md); cross-module interface evidence is mapped in the [Global Ecosystem Research](architecture/GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_DELIVERY.md), [Research-to-Paper-Trading Integration Contracts](architecture/RESEARCH_TO_PAPER_TRADING_CONTRACTS.md) and [machine-readable contract package](../contracts/README.md). The criteria, proposed dependencies, owner assignments and product baseline still require approval. Do not mark a module Built because a screen, route, scaffold or placeholder exists.
+**Status note:** All 24 modules are target-scope entries, not approved implementation completions. Draft acceptance criteria exist in [MODULE_ACCEPTANCE_CRITERIA.md](MODULE_ACCEPTANCE_CRITERIA.md); cross-module interface evidence is mapped in the [Global Ecosystem Research](architecture/GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_DELIVERY.md), [Research-to-Paper-Trading Integration Contracts](architecture/RESEARCH_TO_PAPER_TRADING_CONTRACTS.md) and [machine-readable contract package](../contracts/README.md), [identity/tenant/policy contract](architecture/IDENTITY_TENANT_POLICY_CONTRACT.md), [portfolio/ledger/treasury contract](architecture/FINANCIAL_LEDGER_PORTFOLIO_RECONCILIATION_CONTRACT.md), and [research/strategy reproducibility contract](architecture/RESEARCH_STRATEGY_REPRODUCIBILITY_CONTRACT.md). The criteria, proposed dependencies, owner assignments and product baseline still require approval. Do not mark a module Built because a screen, route, scaffold or placeholder exists.
 
 ## Module inventory
 
