@@ -51,6 +51,23 @@ class DemoDataRuntimeTests(unittest.TestCase):
                 trusted_workspace_ref="workspace-a", authorize=lambda _: True,
                 approval_valid=lambda *_: True, synthetic_dataset_exists=lambda _: True, store=self.store)
 
+    def test_unhashable_enum_values_fail_with_validation_errors(self):
+        for overrides, message in (
+            ({"action": []}, "unsupported demo-data action"),
+            ({"scope": {}}, "unsupported demo-data scope"),
+            ({"environment": []}, "development and test"),
+        ):
+            with self.subTest(overrides=overrides), self.assertRaisesRegex(ValueError, message):
+                self.run_command(**overrides)
+
+    def test_invalid_callbacks_and_negative_state_version_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "must be callable"):
+            execute_demo_data_command(self.command, trusted_tenant_ref="tenant-a",
+                trusted_workspace_ref="workspace-a", authorize=None,
+                approval_valid=lambda *_: True, synthetic_dataset_exists=lambda _: True, store=self.store)
+        with self.assertRaisesRegex(ValueError, "non-negative integer"):
+            self.run_command(expected_state_version=-1)
+
     def test_tenant_workspace_and_environment_are_restricted(self):
         cmd = {**self.command, "tenant_ref": "tenant-b"}
         with self.assertRaisesRegex(ValueError, "trusted tenant/workspace"):
@@ -59,6 +76,26 @@ class DemoDataRuntimeTests(unittest.TestCase):
                 approval_valid=lambda *_: True, synthetic_dataset_exists=lambda _: True, store=self.store)
         with self.assertRaisesRegex(ValueError, "development and test"):
             self.run_command(environment="production")
+
+    def test_policy_and_approval_callbacks_require_literal_true(self):
+        with self.assertRaisesRegex(PermissionError, "current policy"):
+            execute_demo_data_command(self.command, trusted_tenant_ref="tenant-a",
+                trusted_workspace_ref="workspace-a", authorize=lambda _: "allow",
+                approval_valid=lambda *_: True, synthetic_dataset_exists=lambda _: True, store=self.store)
+        destructive = {**self.command, "payload": {**self.command["payload"],
+            "action": "REMOVE", "approval_ref": "approval-independent"}}
+        with self.assertRaisesRegex(PermissionError, "independent approval"):
+            execute_demo_data_command(destructive, trusted_tenant_ref="tenant-a",
+                trusted_workspace_ref="workspace-a", authorize=lambda _: True,
+                approval_valid=lambda *_: "approved", synthetic_dataset_exists=lambda _: True, store=self.store)
+
+    def test_seed_dataset_callback_requires_literal_true(self):
+        cmd = {**self.command, "payload": {**self.command["payload"], "action": "SEED",
+            "dataset_ref": "fixture-synthetic-v1"}}
+        with self.assertRaisesRegex(ValueError, "known synthetic dataset"):
+            execute_demo_data_command(cmd, trusted_tenant_ref="tenant-a",
+                trusted_workspace_ref="workspace-a", authorize=lambda _: True,
+                approval_valid=lambda *_: True, synthetic_dataset_exists=lambda _: "yes", store=self.store)
 
     def test_policy_denial_fails_closed(self):
         with self.assertRaises(PermissionError):
