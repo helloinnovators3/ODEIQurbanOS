@@ -122,3 +122,78 @@ This document is research, not implementation. The repository's authoritative mo
 - Remaining/blocked: 24
 
 The browser prototype, contracts, fixtures, tests and documentation are useful foundations but do not constitute production modules or an operational financial service. Update module status only when approved functionality is merged and its acceptance evidence passes.
+
+
+## 9. Global regulatory and market-data research refresh — 2026-12-24
+
+This refresh adds primary-source developments published after the original research baseline. Applicability remains entity-, activity- and jurisdiction-specific; this section is engineering research, not legal advice or an assertion that ODEIQurbanOS is regulated in every cited jurisdiction.
+
+### 9.1 Singapore — AI risk-management guidelines issued
+
+The Monetary Authority of Singapore (MAS) published its *Guidelines on Artificial Intelligence Risk Management for Financial Institutions* on 7 October 2026. MAS states that the guidelines apply to financial institutions and all forms of AI technology, with a risk-proportionate approach, and take effect on 7 October 2027.
+
+Engineering implications for ODEIQurbanOS:
+- Maintain an inventory of AI use cases, models, model versions, purposes, data sources, owners, dependencies and lifecycle state.
+- Perform documented inherent and residual risk assessments before deployment and after material change.
+- Define board/senior-management and operational control ownership, third-party AI oversight and model lifecycle responsibilities.
+- Require validation, monitoring, incident handling, change control and human escalation appropriate to risk.
+- Keep agent tool permissions least-privilege and segregate research assistance from financial authorization.
+
+Official sources:
+- MAS, *Guidelines on Artificial Intelligence Risk Management for Financial Institutions* (published 7 October 2026; effective 7 October 2027): https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions
+- MAS, *MAS Sets Out Supervisory Expectations on Responsible AI Adoption by Financial Institutions* (7 October 2026): https://www.mas.gov.sg/news/media-releases/2026/mas-sets-out-supervisory-expectations-on-responsible-ai-adoption-by-financial-institutions
+- MAS, *MindForge AI Risk Management Toolkit* announcement (20 March 2026): https://www.mas.gov.sg/news/media-releases/2026/mas-partners-industry-to-develop-ai-risk-management-toolkit-for-the-financial-sector
+
+### 9.2 Australia — automated and AI-enabled trading safeguards
+
+ASIC announced amendments to its Market Integrity Rules for securities and futures markets in 2026. The reforms strengthen participant obligations around testing, monitoring and governance of trading systems and algorithms, including AI/ML-enabled algorithms. ASIC states the changes take effect in 2028; the associated consultation on updated guidance had a stated submission deadline of 5 November 2026.
+
+Engineering implications:
+- Treat algorithm and model governance as an end-to-end lifecycle, including code/configuration versions, testing, approval, production monitoring and incident evidence.
+- Require pre-deployment conformance and failure-mode tests for all automated order-generation paths.
+- Keep anomaly detection, market-integrity surveillance and kill/suspend controls independent from strategy logic.
+- Maintain jurisdiction-specific rule profiles and effective dates rather than hard-coding one global compliance interpretation.
+
+Official source:
+- ASIC, *26-226MR ASIC strengthens AI trading safeguards and streamlines market integrity rules*: https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-226mr-asic-strengthens-ai-trading-safeguards-and-streamlines-market-integrity-rules
+
+### 9.3 Market-data licensing operations are becoming machine-readable
+
+LSEG announced on 8 October 2026 a partnership with DataBP to provide customers programmatic access to licensing and billing information through a REST API and MCP server. The announcement describes authenticated, entitlement-scoped access to licensing inventory, permissions, usage terms and invoice information.
+
+This is a provider-specific commercial offering, not an available ODEIQurbanOS integration or a substitute for negotiating data rights. It reinforces a platform design direction: licensing, entitlements and usage should be represented as structured, queryable records rather than unstructured notes or static PDFs alone.
+
+Engineering implications:
+- Define a provider-neutral market-data rights registry with licence owner, agreement/product identifiers, venue, dataset, permitted users/devices, display/non-display use, redistribution, derived-data, AI/ML processing, geography, retention, reporting and expiry.
+- Store evidence references and effective dates; require policy evaluation before data access, display, export, model ingestion or redistribution.
+- Keep provider-specific licensing adapters isolated; do not assume one exchange's licence taxonomy applies to another.
+- Reconcile declared entitlements, observed access and invoices, with exception workflows and audit evidence.
+- Fail closed when rights are unknown, expired, outside scope or not technically enforceable.
+
+Official sources:
+- LSEG, *Making market data administration simpler with AI-ready licensing intelligence* (8 October 2026): https://www.lseg.com/en/about-us/new-at-lseg/making-market-data-administration-simpler-with-ai-ready-licensing-intelligence
+- London Stock Exchange, *Market Data Policy Guidelines 2026*: https://docs.londonstockexchange.com/sites/default/files/documents/market-data-policy-guidelines-2026_1.pdf
+
+### 9.4 Updated research-to-architecture actions
+
+| Action | Affected domains | Required evidence before release |
+|---|---|---|
+| AI use-case and model inventory | OQ-09, OQ-10, MAC/MAD, OQ-04 | Named owner, use purpose, risk rating, data lineage, validation, approval and monitoring record |
+| Algorithm governance and pre-trade safeguards | OQ-11, OQ-15, OQ-18, OQ-16 | Tested limits, order-path authorization, kill/suspend test, monitoring and retained audit evidence |
+| Jurisdiction-aware effective-date policy | OQ-04, OQ-02, OQ-03 | Qualified legal assessment, scope rationale, owner, source version, effective date and approval |
+| Machine-readable data rights | OQ-05, OQ-06, OQ-08, OQ-09 | Provider agreement, dataset entitlements, technical access enforcement and usage/audit evidence |
+| Provider and third-party AI oversight | OQ-09, OQ-16, OQ-22 | Due diligence, contractual rights, data handling, change notice, incident obligations and exit plan |
+
+The first vertical slice remains synthetic-data and paper-only. None of these research findings authorizes production AI deployment, market-data redistribution, regulated financial services or live execution.
+
+## 10. Research status and implementation boundary — 2026-12-24
+
+The global research baseline now includes Uganda market-entry diligence, EU algorithmic-trading supervision, Singapore AI risk-management guidance, Australian automated-trading rule changes and exchange market-data licensing/AI use. These are reference jurisdictions and supervisory signals, not a declaration that all regimes apply to ODEIQurbanOS.
+
+Current repository accounting is unchanged:
+- Target modules: 24
+- Verified production modules built: 0
+- Modules in progress: 0
+- Remaining/blocked: 24
+
+The next safe implementation work is architecture-neutral: data-rights schemas and conformance fixtures, AI/model inventory schemas, regulatory-source/effective-date records, synthetic order-control tests and module evidence automation. Runtime integration remains gated by approved requirements, architecture, accountable owners and relevant legal/provider approvals.
