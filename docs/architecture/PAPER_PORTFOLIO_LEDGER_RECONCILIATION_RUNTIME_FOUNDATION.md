@@ -40,3 +40,16 @@ The public package export is `reconcile_paper_balances` from `src.odeiqurbanos.l
 Both adapters validate paper-only financial domain, trusted tenant/workspace/account scope, timezone-aware ISO-8601 cut-offs, unique and complete mappings, currencies and canonical decimal amounts. The ledger adapter preserves debit-minus-credit signs and does not infer normal-balance conventions. Callers must still supply approved cross-source reconciliation mappings and sign policies to `reconcile_paper_balances`.
 
 These adapters are deterministic transformations, not a durable snapshot service. They do not establish the provenance or freshness of upstream marks/journals, include cash or liabilities automatically, perform FX, post journals or close breaks.
+
+
+## Paper reconciliation break disposition state machine
+
+`src/odeiqurbanos/ledger/paper_reconciliation_breaks.py` adds an append-only, in-memory operator disposition foundation:
+
+- `create_paper_reconciliation_breaks` creates one review record for each `BREAK` comparison, using an explicit one-to-one mapping reference supplied by the caller. Matched comparisons are not turned into breaks.
+- `apply_paper_reconciliation_break_disposition` supports `ACKNOWLEDGE` (`OPEN` → `UNDER_REVIEW`), `RESOLVE` (`UNDER_REVIEW` → `RESOLVED`) and `REOPEN` (`RESOLVED` → `UNDER_REVIEW`).
+- Every event requires a unique event reference, actor, reason and timezone-aware timestamp. Expected-version checks reject stale updates.
+- Resolution requires evidence references, an enumerated resolution code, an approval reference and a distinct approver. Reopening requires new evidence.
+- The original reconciliation comparison is retained unchanged in the break record.
+
+This is a pure state transition foundation, not durable workflow infrastructure. It does not authenticate actors, verify approval references against an approval service, guarantee transactional concurrency, assign work queues, post adjustments, modify source snapshots or automatically clear breaks. A production implementation still needs durable append-only storage, authorization and independent approval integration, event signing, concurrency controls, evidence retention and operator/MAD interfaces.
