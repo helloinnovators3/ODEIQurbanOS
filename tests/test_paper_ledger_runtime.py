@@ -104,6 +104,49 @@ class PaperLedgerTests(unittest.TestCase):
         ]
         self.assertEqual(self.post(reversal)["status"], "POSTED_PAPER")
 
+    def test_original_journal_can_only_be_reversed_once(self):
+        self.post()
+        reversal = copy.deepcopy(self.message)
+        reversal['message_id'] = 'ledger-msg-2'
+        reversal['idempotency_key'] = 'idem-2'
+        reversal['payload']['journal_ref'] = 'journal-2'
+        reversal['payload']['source_event_ref'] = 'reversal-event-1'
+        reversal['payload']['reversal_of'] = 'journal-1'
+        reversal['payload']['entries'] = [
+            {'account_ref': 'paper-position', 'side': 'credit', 'amount': '500.00'},
+            {'account_ref': 'paper-cash', 'side': 'debit', 'amount': '500.00'},
+        ]
+        self.post(reversal)
+        second = copy.deepcopy(reversal)
+        second['message_id'] = 'ledger-msg-3'
+        second['idempotency_key'] = 'idem-3'
+        second['payload']['journal_ref'] = 'journal-3'
+        second['payload']['source_event_ref'] = 'reversal-event-2'
+        with self.assertRaisesRegex(ValueError, 'already been reversed'):
+            self.post(second)
+
+    def test_reversal_journal_cannot_itself_be_reversed(self):
+        self.post()
+        reversal = copy.deepcopy(self.message)
+        reversal['message_id'] = 'ledger-msg-2'
+        reversal['idempotency_key'] = 'idem-2'
+        reversal['payload']['journal_ref'] = 'journal-2'
+        reversal['payload']['source_event_ref'] = 'reversal-event-1'
+        reversal['payload']['reversal_of'] = 'journal-1'
+        reversal['payload']['entries'] = [
+            {'account_ref': 'paper-position', 'side': 'credit', 'amount': '500.00'},
+            {'account_ref': 'paper-cash', 'side': 'debit', 'amount': '500.00'},
+        ]
+        self.post(reversal)
+        second = copy.deepcopy(self.message)
+        second['message_id'] = 'ledger-msg-3'
+        second['idempotency_key'] = 'idem-3'
+        second['payload']['journal_ref'] = 'journal-3'
+        second['payload']['source_event_ref'] = 'reversal-event-2'
+        second['payload']['reversal_of'] = 'journal-2'
+        with self.assertRaisesRegex(ValueError, 'cannot itself be reversed'):
+            self.post(second)
+
     def test_reversal_cannot_change_original_values(self):
         self.post()
         reversal = copy.deepcopy(self.message)
