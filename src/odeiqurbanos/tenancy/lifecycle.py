@@ -87,9 +87,9 @@ def _validate(message: dict) -> dict:
     for field in ("message_id", "correlation_id", "tenant_ref", "actor_ref"):
         if not isinstance(message[field], str) or not message[field].strip():
             raise ValueError(f"{field} is required")
-    if message["environment"] not in {
+    if (not isinstance(message["environment"], str) or message["environment"] not in {
         "development", "test", "paper-simulation", "production"
-    }:
+    }):
         raise ValueError("unsupported environment")
     try:
         occurred = datetime.fromisoformat(message["occurred_at"].replace("Z", "+00:00"))
@@ -105,6 +105,11 @@ def _validate(message: dict) -> dict:
     }
     if not isinstance(payload, dict) or set(payload) != fields:
         raise ValueError("lifecycle payload is invalid")
+    if (not isinstance(payload["target_type"], str)
+            or not isinstance(payload["action"], str)
+            or (payload["before_status"] is not None and not isinstance(payload["before_status"], str))
+            or not isinstance(payload["after_status"], str)):
+        raise ValueError("lifecycle transition fields have invalid types")
     transition = (payload["target_type"], payload["action"],
                   payload["before_status"], payload["after_status"])
     if transition not in TRANSITIONS:
