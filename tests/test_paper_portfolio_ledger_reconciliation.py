@@ -131,6 +131,19 @@ class PaperReconciliationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "does not match"):
             self.run_reconciliation(mappings=changed, tolerances={"USD": "0.01", "EUR": "0.01"})
 
+    def test_rejects_negative_currency_tolerances(self):
+        for tolerance in ("-0.01", "-1"):
+            with self.subTest(tolerance=tolerance), self.assertRaisesRegex(
+                ValueError, "non-negative"
+            ):
+                self.run_reconciliation(tolerances={"USD": tolerance})
+
+    def test_accepts_zero_currency_tolerance(self):
+        changed = copy.deepcopy(self.ledger)
+        changed["balances"][0]["amount"] = "-1000.00"
+        result = self.run_reconciliation(ledger=changed, tolerances={"USD": "0"})
+        self.assertEqual(result["comparisons"][0]["status"], "MATCHED")
+
     def test_rejects_float_exponent_and_noncanonical_amounts(self):
         for value in (1000.0, "1e3", "NaN", "+1000", "01.00"):
             changed = copy.deepcopy(self.portfolio)

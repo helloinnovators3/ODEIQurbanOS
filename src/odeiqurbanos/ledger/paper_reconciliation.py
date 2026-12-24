@@ -94,7 +94,10 @@ def reconcile_paper_balances(portfolio_snapshot: dict, ledger_snapshot: dict,
     for currency, value in tolerances.items():
         if not isinstance(currency, str) or not re.fullmatch(r"[A-Z]{3}", currency):
             raise ValueError("tolerance currency is invalid")
-        parsed_tolerances[currency] = _decimal(value, "currency tolerance")
+        tolerance = _decimal(value, "currency tolerance", signed=True)
+        if tolerance < 0:
+            raise ValueError("currency tolerance must be non-negative")
+        parsed_tolerances[currency] = tolerance
 
     seen_mappings, seen_left, seen_right = set(), set(), set()
     comparisons = []
