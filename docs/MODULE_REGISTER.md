@@ -73,3 +73,6 @@ Update this register and [ROADMAP.md](../ROADMAP.md) together. The detailed acce
 
 
 Additional OQ-23 evidence: a versioned subscription entitlement decision schema, synthetic fixtures and fail-closed conformance tests are documented in [Subscription Entitlement Contract Foundation](architecture/SUBSCRIPTION_ENTITLEMENT_CONTRACT_FOUNDATION.md). This is a contract foundation only; the OQ-23 module remains unbuilt under the formal acceptance register.
+
+
+Additional OQ-01 evidence: the tenant/workspace lifecycle event schema, synthetic fixtures and conformance tests are documented in [Tenant and Workspace Lifecycle Contract Foundation](architecture/TENANT_WORKSPACE_LIFECYCLE_CONTRACT_FOUNDATION.md). This does not change the formal module status.
