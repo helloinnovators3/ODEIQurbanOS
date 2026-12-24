@@ -32,6 +32,8 @@ jobs:
         run: python -m unittest discover -s tests -p "test_market_intelligence_events.py" -v && python -m unittest discover -s tests -p "test_sqlite_market_intelligence_registry.py" -v
       - name: Run OQ-17 SQLite paper portfolio tests
         run: python -m unittest discover -s tests -p "test_sqlite_paper_portfolio.py" -v
+      - name: Run OQ-17 SQLite paper portfolio store tests
+        run: python -m unittest discover -s tests -p "test_sqlite_paper_portfolio_store.py" -v
       - name: Run OQ-20 SQLite settlement store tests
         run: python -m unittest discover -s tests -p "test_sqlite_paper_settlement_store.py" -v
       - name: Run OQ-20 paper settlement lifecycle tests
