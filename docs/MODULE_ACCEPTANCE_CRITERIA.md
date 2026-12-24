@@ -102,3 +102,8 @@ This cross-module contract is a draft engineering interface, not a signed archit
 The [MAC, MAD, Demo-Data and Environment Operations Contract](architecture/MAC_MAD_DEMO_DATA_OPERATIONS_CONTRACT.md) decomposes Version 2.0 cross-cutting requirements into server-side privileged access, dual approval, the seven distinct demo-data actions, metadata-only environment-variable inventory, secret-manager/KMS boundaries, conditional Vercel synchronization, evidence-derived MAD accounting and isolated autonomous test orchestration. Its negative tests cover cross-tenant/environment access, approval replay, secret leakage, production-target denial, demo cleanup and stale evidence.
 
 This remains an architecture-neutral draft. It does not mean MAC/MAD, demo-data lifecycle, secrets synchronization or autonomous orchestration are implemented. Product, security, operations, finance, risk and compliance approvals remain required.
+
+
+## Machine-readable research-to-paper-trading conformance
+
+The [machine-readable contract package](../contracts/README.md) provides the versioned JSON Schema, seven deterministic synthetic message fixtures and a standard-library conformance suite. Acceptance evidence for the first research-to-paper-trading vertical slice must include schema-reference integrity, trusted tenant/workspace context, paper-only environment, synthetic provenance, idempotent commands, exact-intent and unexpired independent risk authorization, nonce replay denial, fill bounds and balanced paper-ledger postings. These tests are contract conformance evidence only; they do not establish that production services exist or satisfy module acceptance.
