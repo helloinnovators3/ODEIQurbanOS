@@ -16,8 +16,9 @@ reopening the registry.
 - Trusted tenant/workspace/account scope is part of every primary and unique key.
 - Gross and per-instrument limits include unexpired reservations plus the
   caller-supplied current exposure snapshot.
-- Exact command replay returns the persisted original result; changed payloads
-  under the same scoped idempotency key are rejected.
+- Exact command replay preserves the original decision evidence while returning
+  the current lifecycle status (including later EXPIRED or RELEASED transitions);
+  changed payloads under the same scoped idempotency key are rejected.
 - Reservation state, expiry and release references persist across instances.
 - Release and reads are scope-bound; exact repeated release with the original
   release reference is idempotent, while a changed release reference is rejected.
