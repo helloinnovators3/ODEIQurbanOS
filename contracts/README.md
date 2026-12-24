@@ -22,3 +22,13 @@ The test suite is not a full JSON Schema validator and is not a production OMS/r
 - Unknown major versions are rejected.
 - Fixtures and conformance tests must be updated with each contract change.
 - Tenant scope is always taken from authenticated server context; caller-supplied scope is only checked, never trusted as authority.
+
+
+## Identity, tenant and policy v1
+
+- Human-readable semantics: [Identity, Tenant and Policy Decision Contract](../docs/architecture/IDENTITY_TENANT_POLICY_CONTRACT.md)
+- Schema: [identity-policy-v1.message.schema.json](schemas/identity-policy-v1.message.schema.json)
+- Valid examples: [identity-policy-v1.valid-messages.json](fixtures/identity-policy-v1.valid-messages.json)
+- Conformance tests: [test_identity_tenant_policy_contract.py](../tests/test_identity_tenant_policy_contract.py)
+
+The five message families are authenticated actor context, authorization request, policy decision, approval record and security audit event. Tests exercise session/audience/expiry, trusted tenant/workspace scope, high-risk MFA, exact action/resource/environment/parameter binding, deny and expiry behavior, nonce replay, independent approval and secret-free redacted audit evidence. These tests are not a production identity provider or policy engine.
