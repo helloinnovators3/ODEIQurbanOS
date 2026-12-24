@@ -54,7 +54,7 @@ def execute_demo_data_command(command: dict, *, trusted_tenant_ref: str,
     if not all(isinstance(value, str) and value.strip() for value in
                (trusted_tenant_ref, trusted_workspace_ref)):
         raise ValueError("trusted tenant and workspace are required")
-    if command.get("environment") not in {"development", "test"}:
+    if command.get("environment") not in ("development", "test") or not isinstance(command.get("environment"), str):
         raise ValueError("demo data is restricted to development and test")
     if command.get("tenant_ref") != trusted_tenant_ref or command.get("workspace_ref") != trusted_workspace_ref:
         raise ValueError("command does not match trusted tenant/workspace")
@@ -64,28 +64,32 @@ def execute_demo_data_command(command: dict, *, trusted_tenant_ref: str,
     if not isinstance(payload, dict):
         raise ValueError("demo-data command payload must be an object")
     action = payload.get("action")
-    if action not in ACTIONS:
+    if not isinstance(action, str) or action not in ACTIONS:
         raise ValueError("unsupported demo-data action")
     for key in ("command_ref", "namespace_ref", "idempotency_key", "policy_decision_ref", "reason"):
         if not isinstance(payload.get(key), str) or not payload[key].strip():
             raise ValueError(f"missing command field: {key}")
     if len(payload["idempotency_key"]) < 16 or len(payload["reason"]) < 8:
         raise ValueError("idempotency key or reason is too short")
-    if payload.get("scope") not in {"workspace", "tenant"}:
+    if not isinstance(payload.get("scope"), str) or payload["scope"] not in ("workspace", "tenant"):
         raise ValueError("unsupported demo-data scope")
     if not isinstance(payload.get("namespace_ref"), str) or not payload["namespace_ref"].strip():
         raise ValueError("namespace reference is required")
-    if not isinstance(payload.get("expected_state_version"), int) or isinstance(payload.get("expected_state_version"), bool):
-        raise ValueError("expected state version must be an integer")
+    if (not isinstance(payload.get("expected_state_version"), int)
+            or isinstance(payload.get("expected_state_version"), bool)
+            or payload["expected_state_version"] < 0):
+        raise ValueError("expected state version must be a non-negative integer")
+    if not callable(authorize) or not callable(approval_valid) or not callable(synthetic_dataset_exists):
+        raise ValueError("demo-data policy, approval and dataset validators must be callable")
     if not authorize(command):
         raise PermissionError("current policy does not permit demo-data command")
     if action in DESTRUCTIVE:
         approval = payload.get("approval_ref")
-        if not approval or not approval_valid(approval, action):
+        if not isinstance(approval, str) or not approval.strip() or not approval_valid(approval, action):
             raise PermissionError("independent approval is required")
     if action == "SEED":
         dataset = payload.get("dataset_ref")
-        if not dataset or not synthetic_dataset_exists(dataset):
+        if not isinstance(dataset, str) or not dataset.strip() or not synthetic_dataset_exists(dataset):
             raise ValueError("SEED requires a known synthetic dataset")
 
     tenant = trusted_tenant_ref
