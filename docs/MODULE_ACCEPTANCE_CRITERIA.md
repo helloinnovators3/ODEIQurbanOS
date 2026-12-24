@@ -117,3 +117,8 @@ The [Identity, Tenant and Policy Decision Contract](architecture/IDENTITY_TENANT
 ## Portfolio, Quant Ledger and Treasury conformance
 
 The [financial separation contract](architecture/FINANCIAL_LEDGER_PORTFOLIO_RECONCILIATION_CONTRACT.md) and [machine-readable financial-control package](../contracts/README.md) define derived portfolio projections, immutable balanced journals, idempotent source-event posting, linked reversals, reconciliation breaks and simulated settlement references. Acceptance evidence must cover tenant/account/domain isolation, decimal precision, per-currency balancing, stale valuation, material-break resolution evidence, counterparty settlement confirmation and no ODELPay HUB/customer/broker/corporate-ledger side effects. These are contract tests, not production finance services.
+
+
+## Research, strategy and backtest reproducibility
+
+The [research and strategy contract](architecture/RESEARCH_STRATEGY_REPRODUCIBILITY_CONTRACT.md) and [machine-readable package](../contracts/README.md) define versioned indicators, immutable strategy artifacts and parameters, no-lookahead signal provenance, bounded AI research outputs, reproducible backtest inputs and non-executable arbitrage estimates. Acceptance evidence must cover warm-up/completed-bar semantics, future-event leakage, sandbox network/filesystem/secret/broker denial, model/prompt provenance, cost-model and seed capture, deterministic replay, stale quote and entitlement denial, and positive net edge after costs. These contract tests do not implement a production research or execution engine.
