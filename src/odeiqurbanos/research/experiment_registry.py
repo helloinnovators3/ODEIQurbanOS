@@ -6,6 +6,7 @@ supply trusted tenant/workspace scope from an authenticated policy boundary.
 from __future__ import annotations
 
 import json
+import math
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -32,8 +33,13 @@ class SQLiteExperimentRegistry:
         self._database = str(database)
         if not self._database or self._database == ":memory:":
             raise ValueError("a file-backed SQLite database path is required")
-        if timeout_seconds <= 0:
-            raise ValueError("timeout_seconds must be positive")
+        if (
+            isinstance(timeout_seconds, bool)
+            or not isinstance(timeout_seconds, (int, float))
+            or not math.isfinite(timeout_seconds)
+            or timeout_seconds <= 0
+        ):
+            raise ValueError("timeout_seconds must be a finite positive number")
         self._timeout = float(timeout_seconds)
         with closing(self._connect()) as connection:
             connection.execute(
@@ -149,7 +155,7 @@ class SQLiteExperimentRegistry:
             raise ValueError("trusted_tenant_ref must be a non-empty string")
         if not isinstance(trusted_workspace_ref, str) or not trusted_workspace_ref.strip():
             raise ValueError("trusted_workspace_ref must be a non-empty string")
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             row = connection.execute(
                 """
                 SELECT manifest_json FROM research_experiments
