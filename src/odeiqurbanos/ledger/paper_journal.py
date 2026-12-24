@@ -166,3 +166,83 @@ def post_paper_journal(message: dict, *, tenant_ref: str, workspace_ref: str,
     if reversal_of is not None:
         store.reversed_journals[(*scope, reversal_of)] = payload["journal_ref"]
     return deepcopy(accepted)
+
+
+def project_paper_trial_balance(store: InMemoryPaperLedger, *, tenant_ref: str,
+                                workspace_ref: str, account_scope_ref: str,
+                                currency: str) -> dict:
+    """Derive a deterministic paper trial balance from accepted immutable journals.
+
+    The output reports gross debits, gross credits and debit-minus-credit per
+    account. It deliberately does not infer normal account balances or combine
+    currencies, tenants, workspaces or account scopes.
+    """
+    if not isinstance(store, InMemoryPaperLedger):
+        raise ValueError("an in-memory paper ledger store is required")
+    if not all(isinstance(value, str) and value.strip() for value in
+               (tenant_ref, workspace_ref, account_scope_ref)):
+        raise ValueError("trusted tenant, workspace and account scope are required")
+    if not isinstance(currency, str) or not re.fullmatch(r"[A-Z]{3}", currency):
+        raise ValueError("trial balance currency is invalid")
+
+    totals: dict[str, dict[str, Decimal]] = {}
+    journal_refs: set[str] = set()
+    entry_count = 0
+    scope = (tenant_ref, workspace_ref, "paper-simulation")
+    for journal_key, message in store.by_journal_ref.items():
+        if not isinstance(journal_key, tuple) or journal_key[:3] != scope:
+            continue
+        if not isinstance(message, dict):
+            raise ValueError("stored paper journal is malformed")
+        payload = message.get("payload")
+        if not isinstance(payload, dict):
+            raise ValueError("stored paper journal payload is malformed")
+        if payload.get("account_scope_ref") != account_scope_ref:
+            continue
+        if payload.get("currency") != currency:
+            continue
+        validated = validate_paper_journal(
+            message, tenant_ref=tenant_ref, workspace_ref=workspace_ref
+        )
+        if journal_key[3:] != (validated["journal_ref"],):
+            raise ValueError("stored paper journal reference does not match its index")
+        journal_refs.add(validated["journal_ref"])
+        for entry in payload["entries"]:
+            account = entry["account_ref"]
+            state = totals.setdefault(account, {
+                "debits": Decimal("0"), "credits": Decimal("0")
+            })
+            amount = _amount(entry["amount"], payload["currency_precision"])
+            if entry["side"] == "debit":
+                state["debits"] += amount
+            else:
+                state["credits"] += amount
+            entry_count += 1
+
+    accounts = []
+    grand_debits = Decimal("0")
+    grand_credits = Decimal("0")
+    for account_ref, state in sorted(totals.items()):
+        debits, credits = state["debits"], state["credits"]
+        grand_debits += debits
+        grand_credits += credits
+        accounts.append({
+            "account_ref": account_ref,
+            "debits": format(debits, "f"),
+            "credits": format(credits, "f"),
+            "net_debit_less_credit": format(debits - credits, "f"),
+        })
+    return {
+        "status": "PROJECTED_PAPER_TRIAL_BALANCE",
+        "tenant_ref": tenant_ref,
+        "workspace_ref": workspace_ref,
+        "account_scope_ref": account_scope_ref,
+        "financial_domain": "paper-simulation",
+        "currency": currency,
+        "journal_count": len(journal_refs),
+        "entry_count": entry_count,
+        "total_debits": format(grand_debits, "f"),
+        "total_credits": format(grand_credits, "f"),
+        "is_balanced": grand_debits == grand_credits,
+        "accounts": accounts,
+    }
