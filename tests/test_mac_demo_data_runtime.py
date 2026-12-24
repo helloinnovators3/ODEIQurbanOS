@@ -33,6 +33,24 @@ class DemoDataRuntimeTests(unittest.TestCase):
         self.assertTrue(replay.replayed)
         self.assertEqual(first.namespace.version, replay.namespace.version)
 
+    def test_reused_idempotency_key_with_changed_command_is_rejected(self):
+        self.run_command()
+        with self.assertRaisesRegex(ValueError, "idempotency key reused"):
+            self.run_command(action="TURN_OFF")
+        with self.assertRaisesRegex(ValueError, "idempotency key reused"):
+            self.run_command(reason="Change the command intent")
+
+    def test_command_and_payload_must_be_objects(self):
+        with self.assertRaisesRegex(ValueError, "command must be an object"):
+            execute_demo_data_command(None, trusted_tenant_ref="tenant-a",
+                trusted_workspace_ref="workspace-a", authorize=lambda _: True,
+                approval_valid=lambda *_: True, synthetic_dataset_exists=lambda _: True, store=self.store)
+        malformed = {**self.command, "payload": []}
+        with self.assertRaisesRegex(ValueError, "payload must be an object"):
+            execute_demo_data_command(malformed, trusted_tenant_ref="tenant-a",
+                trusted_workspace_ref="workspace-a", authorize=lambda _: True,
+                approval_valid=lambda *_: True, synthetic_dataset_exists=lambda _: True, store=self.store)
+
     def test_tenant_workspace_and_environment_are_restricted(self):
         cmd = {**self.command, "tenant_ref": "tenant-b"}
         with self.assertRaisesRegex(ValueError, "trusted tenant/workspace"):
