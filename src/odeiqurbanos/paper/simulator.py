@@ -6,6 +6,7 @@ Risk approval must be supplied by an independent trusted service.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Callable
 
@@ -65,6 +66,14 @@ def submit_paper_order(intent: dict, risk_decision: dict, *,
         raise PermissionError("risk decision does not bind the exact order intent")
     if risk.get("account_scope_ref") != order.get("account_scope_ref"):
         raise PermissionError("risk decision account scope mismatch")
+    try:
+        issued_at = datetime.fromisoformat(risk["issued_at"].replace("Z", "+00:00"))
+        expires_at = datetime.fromisoformat(risk["expires_at"].replace("Z", "+00:00"))
+    except (KeyError, TypeError, ValueError) as exc:
+        raise PermissionError("risk decision timestamps are invalid") from exc
+    now = datetime.now(timezone.utc)
+    if issued_at.tzinfo is None or expires_at.tzinfo is None or issued_at > now or expires_at <= now:
+        raise PermissionError("risk decision is not currently valid")
     if not authorize(intent, risk_decision):
         raise PermissionError("current authorization policy does not permit paper order")
     if order.get("side") not in {"buy", "sell"}:
