@@ -40,6 +40,7 @@ def project_paper_positions(fills: list[dict], *, tenant_ref: str,
         raise ValueError("fills must be a list")
 
     seen: set[str] = set()
+    seen_source_events: set[str] = set()
     positions: dict[tuple[str, str], dict] = {}
     for fill in fills:
         if not isinstance(fill, dict):
@@ -62,6 +63,12 @@ def project_paper_positions(fills: list[dict], *, tenant_ref: str,
             raise ValueError("instrument reference is required")
         if not isinstance(currency, str) or not re.fullmatch(r"[A-Z]{3}", currency):
             raise ValueError("currency is invalid")
+        source_event_ref = fill.get("source_event_ref")
+        if not isinstance(source_event_ref, str) or not source_event_ref.strip():
+            raise ValueError("source event reference is required")
+        if source_event_ref in seen_source_events:
+            raise ValueError("duplicate source event reference")
+        seen_source_events.add(source_event_ref)
         digest = fill.get("source_event_digest")
         if not isinstance(digest, str) or not _DIGEST.fullmatch(digest):
             raise ValueError("source event digest is invalid")
