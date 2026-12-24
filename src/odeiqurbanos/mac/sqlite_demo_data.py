@@ -141,38 +141,39 @@ class SQLiteDemoDataStore:
                     synthetic_dataset_exists=synthetic_dataset_exists,
                     store=memory,
                 )
-                namespace = result.namespace
-                connection.execute(
-                    """INSERT INTO mac_demo_namespaces (
-                        tenant_ref, workspace_ref, namespace_ref, enabled, visible,
-                        dataset_ref, removed, version
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                    ON CONFLICT (tenant_ref, workspace_ref, namespace_ref) DO UPDATE SET
-                        enabled=excluded.enabled, visible=excluded.visible,
-                        dataset_ref=excluded.dataset_ref, removed=excluded.removed,
-                        version=excluded.version""",
-                    (
+                if not result.replayed:
+                    namespace = result.namespace
+                    connection.execute(
+                        """INSERT INTO mac_demo_namespaces (
+                            tenant_ref, workspace_ref, namespace_ref, enabled, visible,
+                            dataset_ref, removed, version
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                        ON CONFLICT (tenant_ref, workspace_ref, namespace_ref) DO UPDATE SET
+                            enabled=excluded.enabled, visible=excluded.visible,
+                            dataset_ref=excluded.dataset_ref, removed=excluded.removed,
+                            version=excluded.version""",
+                        (
+                            namespace.tenant_ref, namespace.workspace_ref, namespace.namespace_ref,
+                            int(namespace.enabled), int(namespace.visible), namespace.dataset_ref,
+                            int(namespace.removed), namespace.version,
+                        ),
+                    )
+                    idem_key = (
                         namespace.tenant_ref, namespace.workspace_ref, namespace.namespace_ref,
-                        int(namespace.enabled), int(namespace.visible), namespace.dataset_ref,
-                        int(namespace.removed), namespace.version,
-                    ),
-                )
-                idem_key = (
-                    namespace.tenant_ref, namespace.workspace_ref, namespace.namespace_ref,
-                    command["payload"]["idempotency_key"],
-                )
-                digest, original = memory.idempotency[idem_key]
-                connection.execute(
-                    """INSERT OR IGNORE INTO mac_demo_idempotency (
-                        tenant_ref, workspace_ref, namespace_ref, idempotency_key,
-                        command_digest, result_json
-                    ) VALUES (?, ?, ?, ?, ?, ?)""",
-                    (
-                        *idem_key, digest,
-                        json.dumps({"namespace": asdict(original.namespace)},
-                                   sort_keys=True, separators=(",", ":"), allow_nan=False),
-                    ),
-                )
+                        command["payload"]["idempotency_key"],
+                    )
+                    digest, original = memory.idempotency[idem_key]
+                    connection.execute(
+                        """INSERT INTO mac_demo_idempotency (
+                            tenant_ref, workspace_ref, namespace_ref, idempotency_key,
+                            command_digest, result_json
+                        ) VALUES (?, ?, ?, ?, ?, ?)""",
+                        (
+                            *idem_key, digest,
+                            json.dumps({"namespace": asdict(original.namespace)},
+                                       sort_keys=True, separators=(",", ":"), allow_nan=False),
+                        ),
+                    )
                 connection.execute("COMMIT")
                 return result
             except Exception:
