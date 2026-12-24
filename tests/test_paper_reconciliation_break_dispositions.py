@@ -161,6 +161,28 @@ class PaperReconciliationBreakDispositionTests(unittest.TestCase):
             self.apply_action(self.record, "ACKNOWLEDGE",
                               evidence_refs=["evidence-1", "evidence-1"])
 
+    def test_rejects_event_timestamp_before_creation_or_previous_event(self):
+        with self.assertRaisesRegex(ValueError, "cannot move backwards"):
+            self.apply_action(self.record, "ACKNOWLEDGE",
+                              event_at="2026-12-24T10:00:59Z")
+        acknowledged = self.apply_action(self.record, "ACKNOWLEDGE")
+        with self.assertRaisesRegex(ValueError, "cannot move backwards"):
+            self.apply_action(acknowledged, "RESOLVE",
+                              event_at="2026-12-24T10:01:59Z",
+                              evidence_refs=["evidence-1"],
+                              resolution_code="SOURCE_CORRECTED",
+                              approver_ref="supervisor-b",
+                              approval_ref="approval-1")
+
+    def test_rejects_nonchronological_stored_event_history(self):
+        corrupted = copy.deepcopy(self.record)
+        corrupted["events"] = [{
+            "event_ref": "event-old",
+            "event_at": "2026-12-24T09:59:00Z",
+        }]
+        with self.assertRaisesRegex(ValueError, "not chronological"):
+            self.apply_action(corrupted, "ACKNOWLEDGE")
+
     def test_source_comparison_remains_unchanged_after_disposition(self):
         updated = self.apply_action(self.record, "ACKNOWLEDGE")
         self.assertEqual(updated["comparison"], self.record["comparison"])
