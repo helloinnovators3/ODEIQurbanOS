@@ -41,7 +41,7 @@ def validate_event(message):
     transition=(payload["target_type"],payload["action"],payload["before_status"],payload["after_status"])
     if transition not in TRANSITIONS:
         raise ValueError("invalid lifecycle state transition")
-    if message["tenant_ref"].strip()=="" or not isinstance(message["tenant_ref"],str):
+    if not isinstance(message["tenant_ref"],str) or not message["tenant_ref"].strip():
         raise ValueError("trusted tenant reference is required")
     if payload["target_type"]=="tenant" and message["workspace_ref"] is not None:
         raise ValueError("tenant lifecycle event must not claim workspace scope")
@@ -49,15 +49,11 @@ def validate_event(message):
         raise ValueError("workspace target must match envelope workspace scope")
     expected=payload["expected_state_version"]
     resulting=payload["resulting_state_version"]
-    if isinstance(expected,bool) or not isinstance(expected,int) or expected<0 or resulting!=expected+1:
+    if (isinstance(expected,bool) or not isinstance(expected,int) or expected<0\n            or isinstance(resulting,bool) or not isinstance(resulting,int) or resulting!=expected+1):
         raise ValueError("state version must advance exactly once")
     if not isinstance(payload["idempotency_key"],str) or len(payload["idempotency_key"])<16:
         raise ValueError("idempotency key is too short")
-    if not payload["policy_decision_ref"] or not payload["reason"] or len(payload["reason"])<8 or not payload["evidence_refs"]:
-        raise ValueError("policy, reason and evidence are required")
-    if payload["action"] in APPROVAL_ACTIONS and not payload["approval_ref"]:
-        raise ValueError("independent approval is required")
-    datetime.fromisoformat(message["occurred_at"].replace("Z","+00:00"))
+    if (not isinstance(payload["policy_decision_ref"],str) or not payload["policy_decision_ref"].strip()\n            or not isinstance(payload["reason"],str) or len(payload["reason"])<8\n            or not isinstance(payload["evidence_refs"],list) or not payload["evidence_refs"]\n            or any(not isinstance(item,str) or not item.strip() for item in payload["evidence_refs"])):\n        raise ValueError("policy, reason and evidence are required")\n    if payload["action"] in APPROVAL_ACTIONS and (not isinstance(payload["approval_ref"],str) or not payload["approval_ref"].strip()):\n        raise ValueError("independent approval is required")\n    occurred=datetime.fromisoformat(message["occurred_at"].replace("Z","+00:00"))\n    if occurred.tzinfo is None or occurred.utcoffset() is None:\n        raise ValueError("event timestamp must include a timezone")
     return True
 
 
@@ -102,7 +98,7 @@ class TenantWorkspaceLifecycleContractTests(unittest.TestCase):
         event=deepcopy(EVENTS[0]);event["payload"]["resulting_state_version"]=3
         with self.assertRaisesRegex(ValueError,"advance exactly once"): validate_event(event)
 
-    def test_policy_evidence_and_idempotency_are_required(self):
+    def test_malformed_tenant_version_and_timestamp_types_fail_closed(self):\n        event=deepcopy(EVENTS[0]);event["tenant_ref"]=7\n        with self.assertRaisesRegex(ValueError,"tenant reference"): validate_event(event)\n        event=deepcopy(EVENTS[0]);event["payload"]["resulting_state_version"]=True\n        with self.assertRaisesRegex(ValueError,"advance exactly once"): validate_event(event)\n        event=deepcopy(EVENTS[0]);event["occurred_at"]="2026-12-24T12:00:00"\n        with self.assertRaisesRegex(ValueError,"timezone"): validate_event(event)\n\n    def test_policy_evidence_and_idempotency_are_required(self):
         event=deepcopy(EVENTS[0]);event["payload"]["idempotency_key"]="short"
         with self.assertRaisesRegex(ValueError,"too short"): validate_event(event)
         event=deepcopy(EVENTS[0]);event["payload"]["evidence_refs"]=[]
