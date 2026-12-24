@@ -6,6 +6,7 @@ Risk approval must be supplied by an independent trusted service.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Callable
@@ -29,7 +30,8 @@ class InMemoryPaperOrderStore:
     """Test-only store; replace with transactional persistence before production."""
     def __init__(self):
         self.orders: dict[tuple[str, str, str], PaperOrder] = {}
-        self.idempotency: dict[tuple[str, str, str, str], PaperOrder] = {}
+        self.idempotency: dict[tuple[str, str, str], PaperOrder] = {}
+        self.idempotency_payloads: dict[tuple[str, str, str], str] = {}
 
 
 def _positive_decimal(value: str, field: str) -> Decimal:
@@ -88,8 +90,14 @@ def submit_paper_order(intent: dict, risk_decision: dict, *,
         if not isinstance(order.get(field), str) or not order[field].strip():
             raise ValueError(f"missing order field: {field}")
     key = (trusted_tenant_ref, trusted_workspace_ref, order["order_ref"])
-    idem = (*key, order["idempotency_key"])
+    idem = (trusted_tenant_ref, trusted_workspace_ref, order["idempotency_key"])
+    canonical_intent = json.dumps(
+        intent, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+        allow_nan=False,
+    )
     if idem in store.idempotency:
+        if store.idempotency_payloads.get(idem) != canonical_intent:
+            raise ValueError("idempotency key was reused with a different order intent")
         return store.idempotency[idem]
     if key in store.orders:
         raise ValueError("order reference already exists with another idempotency key")
@@ -101,4 +109,5 @@ def submit_paper_order(intent: dict, risk_decision: dict, *,
     )
     store.orders[key] = accepted
     store.idempotency[idem] = accepted
+    store.idempotency_payloads[idem] = canonical_intent
     return accepted
