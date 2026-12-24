@@ -1,0 +1,62 @@
+{
+  "authenticated_context": {
+    "tenant_ref": "tenant-demo-001",
+    "workspace_ref": null
+  },
+  "events": [
+    {
+      "schema_version": "1.0.0",
+      "message_type": "TenantWorkspaceLifecycleEvent",
+      "message_id": "tenant-event-001",
+      "occurred_at": "2026-12-24T12:00:00Z",
+      "correlation_id": "tenant-onboarding-001",
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": null,
+      "actor_ref": "provisioning-service-demo",
+      "environment": "test",
+      "payload": {
+        "target_type": "tenant",
+        "target_ref": "tenant-demo-001",
+        "action": "TENANT_ACTIVATED",
+        "before_status": "pending",
+        "after_status": "active",
+        "expected_state_version": 0,
+        "resulting_state_version": 1,
+        "idempotency_key": "tenant-activate-key-0001",
+        "policy_decision_ref": "policy-tenant-activate-001",
+        "approval_ref": null,
+        "reason": "Activate verified synthetic tenant",
+        "evidence_refs": [
+          "synthetic-kyb-fixture-001"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_type": "TenantWorkspaceLifecycleEvent",
+      "message_id": "workspace-event-001",
+      "occurred_at": "2026-12-24T12:01:00Z",
+      "correlation_id": "workspace-onboarding-001",
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-demo-001",
+      "actor_ref": "provisioning-service-demo",
+      "environment": "test",
+      "payload": {
+        "target_type": "workspace",
+        "target_ref": "workspace-demo-001",
+        "action": "WORKSPACE_ACTIVATED",
+        "before_status": "draft",
+        "after_status": "active",
+        "expected_state_version": 0,
+        "resulting_state_version": 1,
+        "idempotency_key": "workspace-activate-key-0001",
+        "policy_decision_ref": "policy-workspace-activate-001",
+        "approval_ref": null,
+        "reason": "Activate isolated synthetic workspace",
+        "evidence_refs": [
+          "synthetic-workspace-fixture-001"
+        ]
+      }
+    }
+  ]
+}
