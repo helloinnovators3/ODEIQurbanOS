@@ -46,7 +46,11 @@ def verify_webhook_signature(
         raise ValueError("now must be a timezone-aware datetime")
     if abs((current - parsed).total_seconds()) > tolerance_seconds:
         raise ValueError("timestamp outside permitted tolerance")
-    expected = hmac.new(secret, timestamp.encode("ascii") + b"." + raw_body, hashlib.sha256).digest()
+    try:
+        timestamp_bytes = timestamp.encode("ascii")
+    except UnicodeEncodeError as exc:
+        raise ValueError("timestamp must contain ASCII characters") from exc
+    expected = hmac.new(secret, timestamp_bytes + b"." + raw_body, hashlib.sha256).digest()
     if not hmac.compare_digest(expected, supplied):
         raise ValueError("signature mismatch")
     return True
