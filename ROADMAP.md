@@ -210,3 +210,11 @@ Update this roadmap and module register together whenever status changes. A modu
 - Mapped OQ-01 through OQ-24 to external/internal ecosystem dependencies and ten parallel workstreams, with a research-to-paper-trading vertical slice.
 - Linked the research from README and documented provider evaluation criteria, jurisdiction-specific approval gates and explicit non-claims.
 - This is research and delivery planning only. No provider, jurisdiction, legal entity, hosting stack or production technology was selected; no production module status changed.
+
+
+## Research-to-paper-trading contract decomposition — 2026-12-23
+
+- Added [Research-to-Paper-Trading Integration Contracts](docs/architecture/RESEARCH_TO_PAPER_TRADING_CONTRACTS.md), an architecture-neutral contract for trusted tenant context, market-data provenance, immutable research datasets, strategy versions, reproducible backtests, independent risk decisions, paper-only OMS state transitions, simulated fills, portfolio projections, balanced paper-ledger postings, idempotency, error handling and negative acceptance scenarios.
+- Linked the contract from README and mapped its evidence requirements to all related OQ module acceptance rows.
+- This enables parallel contract review, synthetic-fixture design and test planning across foundation, controls, data, research, AI, simulation and finance lanes. It does not choose an application stack or provider and does not implement production services.
+- Required approvals remain outstanding. Live execution, real funds, custody, settlement and external provider calls remain out of scope. Verified module accounting remains **0 built / 0 in progress / 24 remaining / 24 blocked**.
