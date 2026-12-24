@@ -76,7 +76,7 @@
         "quotas": [],
         "effective_from": "2026-12-01T00:00:00Z",
         "effective_until": "2027-01-01T00:00:00Z",
-        "grace_until": "2026-12-10T00:00:00Z",
+        "grace_until": "2027-01-05T00:00:00Z",
         "geography": [
           "UG"
         ],
