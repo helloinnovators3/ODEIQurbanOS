@@ -25,3 +25,8 @@ No broker, customer-asset, custody, payment or live trading access is present.
 ## Production acceptance work
 
 Add signed and independently verified fill and mark events, durable event storage and replay checkpoints, idempotent transactional projection updates, licensed price/FX services, fees and corporate actions, short/derivative support where approved, reconciliation against the ledger, portfolio limits and exposure aggregation, observability, API authorization and end-to-end tests.
+
+
+## Ordered source-event provenance
+
+Each projected position now retains the ordered fill references and source-event references that contributed to it. The order is the caller-supplied processing order because weighted-average cost and realised P&L are sequence-sensitive. The projection does not mutate input fills. This provenance is an audit aid; it does not independently authenticate fills or create ledger postings.
