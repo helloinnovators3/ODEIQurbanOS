@@ -86,6 +86,19 @@ class PaperValuationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "timezone"):
             self.value(as_of="2026-12-24T12:01:00")
 
+    def test_values_closed_zero_quantity_position(self):
+        projection = dict(self.projection)
+        projection["positions"] = [dict(self.projection["positions"][0],
+            quantity="0", average_cost="0")]
+        result = self.value(projection=projection)
+        self.assertEqual(result["positions"][0]["market_value"], "0")
+        self.assertEqual(result["positions"][0]["unrealized_pnl"], "0")
+
+    def test_rejects_noncanonical_mark_price(self):
+        changed = [dict(self.marks[0], price="1e2")]
+        with self.assertRaisesRegex(ValueError, "canonical decimal"):
+            self.value(marks=changed)
+
     def test_rejects_non_paper_mark(self):
         changed = [dict(self.marks[0], financial_domain="live")]
         with self.assertRaisesRegex(ValueError, "paper-simulation"):
