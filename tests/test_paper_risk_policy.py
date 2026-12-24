@@ -64,6 +64,15 @@ class PaperRiskPolicyTests(unittest.TestCase):
         result = self.evaluate(intent=intent)
         self.assertIn("REFERENCE_PRICE_REQUIRED", result["payload"]["reason_codes"])
 
+    def test_rejects_unversioned_policy(self):
+        result = self.evaluate(policy=self.policy | {"policy_version": ""})
+        self.assertIn("POLICY_VERSION_REQUIRED", result["payload"]["reason_codes"])
+
+    def test_rejects_missing_order_type(self):
+        intent = self.intent | {"payload": self.intent["payload"] | {"order_type": None}}
+        result = self.evaluate(intent=intent)
+        self.assertIn("REFERENCE_PRICE_REQUIRED", result["payload"]["reason_codes"])
+
     def test_rejects_invalid_policy_instead_of_approving(self):
         result = self.evaluate(policy={"allowed_instruments": ["instrument-x"]})
         self.assertEqual(result["payload"]["outcome"], "REJECT")
