@@ -77,6 +77,23 @@ class SQLitePaperPortfolioStoreTests(unittest.TestCase):
             self.assertEqual(first.result(timeout=10), second.result(timeout=10))
         self.assertEqual(len(self.store.list_fills(**self.scope)), 1)
 
+    def test_projection_refuses_oversized_history_instead_of_truncating(self):
+        import sqlite3
+        with sqlite3.connect(self.path) as connection:
+            connection.executemany(
+                """INSERT INTO paper_portfolio_fills
+                (tenant_ref, workspace_ref, account_scope_ref, fill_ref, source_event_ref,
+                 idempotency_key, request_digest, fill_json)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                [
+                    ("tenant-a", "workspace-a", "account-a", f"fill-{i}", f"event-{i}",
+                     f"key-{i}", "digest", "{}")
+                    for i in range(10001)
+                ],
+            )
+        with self.assertRaisesRegex(ValueError, "exceeds the 10000-fill limit"):
+            self.store.project(**self.scope)
+
     def test_input_is_not_mutated(self):
         original=dict(self.buy); self.append(original,"key-1")
         self.assertEqual(original,self.buy)
