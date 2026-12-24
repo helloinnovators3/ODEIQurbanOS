@@ -283,3 +283,65 @@ Section 50 of Uganda's Capital Markets Authority Act lists capacities requiring 
 | Uganda Act specifies approved market activities | Jurisdiction-by-feature release gate | Qualified legal assessment, CMA correspondence/approval where applicable |
 
 The global research baseline remains a research and architecture input. No provider, exchange, broker, legal entity, cloud stack or regulated operating model is selected or approved by this research refresh.
+
+
+## 12. Global research refresh — 24 December 2026
+
+This refresh adds current cross-market evidence and translates it into platform requirements. It does not replace jurisdiction-specific legal advice, provider agreements or approved product requirements.
+
+### 12.1 AI adoption: operational productivity first, governed autonomy later
+
+The Cambridge Centre for Alternative Finance's 2026 Global AI in Financial Services Report, produced with BIS, IMF, WEF, IDB, CGAP and other partners, reports that current deployments concentrate on internal operations: process automation (79%), data visualisation (75%), software engineering (75%) and data/knowledge management (69%). Data quality, completeness, talent, legacy architecture and data-sharing restrictions remain major barriers. The report also highlights privacy, accountability and human oversight as areas of broad agreement.
+
+The September 2026 IIF-EY survey of 65 financial institutions across eight regions identifies GenAI and agentic AI adoption, ROI and cost pressures, formal risk management, third-party model validation and layered governance as key themes.
+
+**ODEIQurbanOS implication:** prioritise AI for engineering, research workflows, reporting and operational support first. Require model inventory, evaluation, purpose limitation, scoped tools, data-rights checks, independent authorization for consequential actions, human oversight, audit and rollback. Do not grant an agent direct access to credentials, payment/custody functions, policy overrides or live order submission.
+
+Sources: [CCAF 2026 Global AI in Financial Services Report](https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/2026-global-ai-in-financial-services-report/); [IIF-EY 2026 Global Annual Survey](https://www.iif.com/Publications/ID/6722/2026-IIF-EY-Global-Annual-Survey-Report-on-AI-Use-in-Financial-Services).
+
+### 12.2 Algorithmic trading: AI changes require controlled validation
+
+ESMA's February 2026 supervisory briefing explicitly addresses AI in algorithmic trading, including the risk that repeated small model recalibrations can accumulate into material output changes without adequate testing. It points to annual self-assessment and validation, governance/accountability, business continuity and explainability expectations under the existing RTS 6 framework.
+
+**ODEIQurbanOS implication:** version models, prompts, strategies, parameters, datasets and execution configurations; bind every approval to exact artifact digests; require regression and stress testing after changes; maintain independent kill/suspend authority and a full decision trail. Strategy/AI output remains a proposal until an independent control boundary authorizes it.
+
+Source: [ESMA Supervisory Briefing on Algorithmic Trading in the EU (February 2026)](https://www.esma.europa.eu/sites/default/files/2026-02/ESMA74-1505669079-10311_Supervisory_Briefing_on_Algorithmic_Trading_in_the_EU.pdf).
+
+### 12.3 ICT third-party concentration and operational resilience
+
+DORA requires financial entities within its scope to remain responsible for compliance when relying on ICT providers, manage third-party ICT risk proportionately, and maintain records of contractual ICT arrangements. EBA's 2026 risk assessment also connects AI deployment with DORA oversight, incident reporting and resilience testing, and flags risks from highly capable models in cybersecurity.
+
+**ODEIQurbanOS implication:** maintain a provider/service inventory, criticality classification, data-location and subprocessor map, contractual rights, incident escalation, concentration analysis, exit strategy and tested recovery. Treat cloud, model, data, identity, broker and payment dependencies as distinct critical-service relationships. Confirm DORA applicability to each entity and service rather than assuming it applies universally.
+
+Sources: [DORA, Article 28 and Chapter V](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32022R2554); [EBA Risk Assessment Report, June 2026](https://www.eba.europa.eu/publications-and-media/publications/risk-assessment-report-june-2026).
+
+### 12.4 Market-data and AI rights
+
+The 2026 LSE Market Data Policy Guidelines clarify that licensable uses are technology-agnostic and include derived-data creation, real-time use in trading/non-trading applications, redistribution and AI/ML use. The guidance calls for technical entitlement controls, monitoring and audit, and addresses third-party AI processing where customers lack control over the data.
+
+**ODEIQurbanOS implication:** the OQ-05 entitlement model must separate display, non-display, derived analytics, redistribution, model training, inference and third-party processing rights. Each entitlement needs source/product, contract, purpose, user/device, territory, term, retention, downstream distribution and audit evidence. Provider/API access alone is not evidence of permission.
+
+Source: [London Stock Exchange Market Data Policy Guidelines 2026](https://docs.londonstockexchange.com/sites/default/files/documents/market-data-policy-guidelines-2026_1.pdf).
+
+### 12.5 Uganda market-entry and regulated-activity gate
+
+The Uganda CMA's published list of licensed firms states that section 50(1) prohibits engaging in listed regulated capacities without the relevant licence or approval. The CMA identifies itself as the statutory authority for a fair, efficient and orderly capital markets industry.
+
+**ODEIQurbanOS implication:** complete a Uganda feature-by-feature perimeter assessment covering advice, dealing, order routing, fund/portfolio management, custody, marketplace distribution and customer asset flows. Obtain qualified local legal advice and engage the CMA where appropriate before launch. Software development and synthetic paper simulation can proceed separately; regulated services and real-money operations remain disabled until their specific approvals and operating controls are evidenced.
+
+Sources: [Uganda Capital Markets Authority — Licensed Firms](https://cmauganda.co.ug/licensed-firms-2/); [Capital Markets Authority Act, section 50 (ULII)](https://ulii.org/en/akn/ug/act/statute/1996/1/eng%402023-12-31).
+
+### 12.6 Updated cross-ecosystem delivery implications
+
+| Ecosystem capability | Research-driven requirement | Current repository evidence / next gap |
+|---|---|---|
+| AI Quant and agents | Layered governance, tool scopes, evaluation, human oversight and third-party model controls | Governance contract exists; runtime, model registry and monitoring remain absent |
+| Market data and intelligence | Purpose-based licensing, lineage, quality, entitlements and AI-use restrictions | Entitlement contract exists; licensed provider agreements and enforcement remain absent |
+| Research and strategy | Reproducible data/model/parameter versions and change validation | Research/strategy contracts and synthetic backtesting exist; production experiment platform remains absent |
+| Algorithmic execution | Independent pre-trade authorization, versioned algorithms, kill/suspend and validation | Paper risk and OMS foundations exist; live gateway remains disabled |
+| Portfolio and ledger | Immutable source lineage, balanced journals, scope-isolated trial balance and reconciliation | Synthetic position/valuation and journal/trial-balance foundations exist; durable accounting and reconciliation remain absent |
+| Treasury and settlement | Separate financial domains, independent confirmations and settlement-break workflows | Architecture contract only; no payment, custody or settlement execution |
+| Security and resilience | Provider inventory, least privilege, incident response, recovery and exit testing | Partial identity/audit foundation; production controls and exercises remain outstanding |
+| Uganda and global regulatory scope | Entity/service/jurisdiction mapping and release gates | Research baseline only; legal assessment and approvals remain outstanding |
+
+No research finding constitutes approval to launch a regulated activity, use a provider's data, deploy an AI model with customer data, or connect live trading.
