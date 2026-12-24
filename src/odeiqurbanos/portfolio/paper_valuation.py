@@ -10,6 +10,7 @@ from decimal import Decimal, InvalidOperation
 import re
 
 _DECIMAL = re.compile(r"^(0|[1-9][0-9]*)(\.[0-9]+)?$")
+_SIGNED_DECIMAL = re.compile(r"^-?(0|[1-9][0-9]*)(\.[0-9]+)?$")
 
 
 def _positive_decimal(value: object, field: str) -> Decimal:
@@ -115,6 +116,10 @@ def value_paper_positions(projection: dict, marks: list[dict], *,
         if not isinstance(position, dict):
             raise ValueError("each position must be an object")
         instrument, currency = position.get("instrument_ref"), position.get("currency")
+        if not isinstance(instrument, str) or not instrument.strip():
+            raise ValueError("projected position instrument reference is required")
+        if not isinstance(currency, str) or not re.fullmatch(r"[A-Z]{3}", currency):
+            raise ValueError("projected position currency is invalid")
         key = (instrument, currency)
         if key in expected_keys:
             raise ValueError("duplicate projected position")
@@ -126,7 +131,13 @@ def value_paper_positions(projection: dict, marks: list[dict], *,
         average_cost = _nonnegative_decimal(position.get("average_cost"), "average cost")
         if (quantity == 0) != (average_cost == 0):
             raise ValueError("zero-quantity positions must have zero average cost")
-        realized = Decimal(position.get("realized_pnl", "0"))
+        realized_raw = position.get("realized_pnl", "0")
+        if not isinstance(realized_raw, str) or not _SIGNED_DECIMAL.fullmatch(realized_raw):
+            raise ValueError("realized P&L must be a canonical signed decimal string")
+        try:
+            realized = Decimal(realized_raw)
+        except InvalidOperation as exc:
+            raise ValueError("realized P&L is invalid") from exc
         if not realized.is_finite():
             raise ValueError("realized P&L must be finite")
         market_value = quantity * mark["price"]
