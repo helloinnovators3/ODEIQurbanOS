@@ -33,3 +33,5 @@ jobs:
         run: python -m unittest discover -s tests -p "test_paper_simulator_runtime.py" -v && python -m unittest discover -s tests -p "test_sqlite_paper_orders.py" -v
       - name: Run OQ-19 SQLite paper-ledger tests
         run: python -m unittest discover -s tests -p "test_paper_ledger_runtime.py" -v && python -m unittest discover -s tests -p "test_sqlite_paper_ledger.py" -v
+      - name: Run OQ-15 SQLite paper OMS lifecycle tests
+        run: python -m unittest discover -s tests -p "test_paper_order_lifecycle.py" -v && python -m unittest discover -s tests -p "test_sqlite_paper_order_lifecycle.py" -v
