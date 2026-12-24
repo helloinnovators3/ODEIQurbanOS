@@ -394,3 +394,65 @@ Official source:
 
 Related global evidence:
 - The 2026 IIF-EY survey of 65 institutions across eight regions reports measurable AI benefits and describes more formal, layered governance accompanying adoption. See [IIF-EY, Financial Firms Accelerate AI Adoption as Experience Compounds (18 September 2026)](https://www.iif.com/About-Us/Press/View/ID/6724/Financial-Firms-Accelerate-AI-Adoption-as-Experience-Compounds).
+
+
+## 15. Cross-jurisdiction AI governance developments — October–December 2026
+
+The late-2026 supervisory picture is converging on lifecycle governance, bounded agent autonomy, accountability, third-party dependencies, customer protection, testing, incident response and operational resilience. These are separate jurisdictional instruments and should not be collapsed into one global legal obligation.
+
+### Singapore — MAS AI Risk Management Guidelines (7 October 2026)
+
+MAS issued its *Guidelines on Artificial Intelligence Risk Management for Financial Institutions* on 7 October 2026. The official publication states that the Guidelines apply to all financial institutions within its stated perimeter and all forms of AI, with risk-proportionate implementation; they take effect on 7 October 2027. MAS describes expectations for AI risk management across different institutional profiles and use scales.
+
+**ODEIQurbanOS implications:** maintain a jurisdiction-specific applicability assessment; AI inventory and materiality assessment; board/senior-management accountability; lifecycle risk controls; third-party AI oversight; incident monitoring; and evidence of the institution's capability to manage the systems it deploys. Treat the published effective date as a planning milestone, not as evidence that ODEIQurbanOS itself is within scope.
+
+Official sources:
+- [MAS Guidelines on Artificial Intelligence Risk Management for Financial Institutions (7 October 2026)](https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions)
+- [MAS media release on responsible AI adoption (7 October 2026)](https://www.mas.gov.sg/news/media-releases/2026/mas-sets-out-supervisory-expectations-on-responsible-ai-adoption-by-financial-institutions)
+
+### India — RBI Guidance on Responsible Adoption of AI (10 December 2026)
+
+The Reserve Bank of India published its *Guidance on Responsible Adoption of Artificial Intelligence in the Financial Sector, 2026* on 10 December 2026. The RBI describes a principle-based framework addressing institutional AI strategy and policy, experimentation, AI lifecycle management, third-party AI and dependencies, evolving capabilities, customer protection, security and resilience, monitoring and independent oversight. It is guidance for entities in the Indian financial-sector AI value chain; it does not replace their existing legal obligations.
+
+**ODEIQurbanOS implications:** include AI suppliers and other value-chain participants in provider risk mapping; explicitly define agent autonomy and allowed tools/actions; implement human approval thresholds for consequential actions; test customer harm and security scenarios; and maintain independent monitoring and intervention. These are useful design controls, but legal applicability is limited by the RBI guidance's scope and relevant Indian entity/service relationships.
+
+Official sources:
+- [RBI press release — Guidance on Responsible Adoption of AI (10 December 2026)](https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64170)
+- [RBI Notification RBI/2026-27/327 — RAAI Guidance (10 December 2026)](https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0)
+
+### United Kingdom — Bank of England/FCA AI survey and financial stability analysis (November 2026)
+
+The Bank of England's November 2026 Financial Stability Report summarizes the 2026 BoE/FCA survey: 86% of respondent firms reported using AI, 80% had deployed AI agents, and 94% expected to do so within 12 months. The report stresses that most reported AI systems were assessed as not high materiality and that agent autonomy remained limited in the surveyed population. It also warns that increased autonomous commercial or trading decisions could increase the speed and scale of market impacts. The report discusses risks from common providers, agent boundary violations, cyber vulnerabilities and multi-agent interactions.
+
+**ODEIQurbanOS implications:** treat agent permissions as enforceable runtime controls rather than prompt instructions; use narrowly scoped credentials and tool allowlists; require approval for high-impact actions; log tool calls and delegated actions; apply rate/transaction limits; monitor agent-to-agent handoffs; test unauthorized-action and prompt-injection scenarios; and maintain suspend/rollback and provider-exit capabilities. Shared cloud/AI providers should be assessed for concentration and correlated outage risk.
+
+Official source:
+- [Bank of England — Financial Stability Report, November 2026](https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026)
+
+### Global market-data rights — AI-ready licensing and non-display use
+
+LSEG announced on 8 October 2026 a partnership to expose structured licensing inventory, permissions and billing history through programmatic interfaces, including an MCP interface for AI assistants. This is a signal that licensing records themselves are becoming machine-readable operational data. The LSE 2026 Market Data Policy Guidelines state that licensing applies technology-neutrally to AI use and discuss derived data, non-display use, redistribution and technical entitlement controls. Cboe's market-data policy describes enterprise-derived uses that include AI/ML/LLM systems and non-display use cases such as risk, OMS, portfolio valuation and AI access to data.
+
+**ODEIQurbanOS implications:**
+- Extend provider agreements and entitlements into a machine-readable rights registry: provider, agreement, dataset, venue, geography, permitted purpose, subject/device, display/non-display, AI inference, AI training, derived-data and redistribution rights.
+- Do not assume that a right to display data grants rights to train, fine-tune, ground or expose data to third-party models.
+- Evaluate each data flow into AI tools, including retrieval and embeddings, against the governing provider agreement.
+- Enforce permissions at the service/device/user boundary, record usage and preserve audit evidence.
+- Distinguish licensed source data from derived outputs and downstream redistributed data.
+- Support provider-specific restrictions and expiry/revocation, rather than encoding one universal licensing assumption.
+
+Official sources:
+- [LSEG — AI-ready market-data licensing intelligence (8 October 2026)](https://www.lseg.com/en/about-us/new-at-lseg/making-market-data-administration-simpler-with-ai-ready-licensing-intelligence)
+- [London Stock Exchange — Market Data Policy Guidelines 2026](https://docs.londonstockexchange.com/sites/default/files/documents/market-data-policy-guidelines-2026_1.pdf)
+- [Cboe — Market Data Policies](https://cdn.cboe.com/resources/membership/Market_Data_Policies.pdf)
+
+### Research conclusions for the ODEIQurbanOS architecture
+
+1. AI governance needs a lifecycle inventory and jurisdiction-aware applicability record, not only model-level metadata.
+2. Agent permissions must be bounded by identity, tenant, workspace, purpose, tool and action, with independently enforced approval for consequential operations.
+3. Human oversight requires real intervention mechanisms: pause, revoke, suspend, rollback and escalation.
+4. Provider concentration and third-party AI dependencies belong in operational resilience and exit planning.
+5. Market-data rights must be checked for the precise use (display, non-display, research, inference, training, derived data or redistribution) at the point of access.
+6. Logs and evidence should connect model/version, data provenance, tool call, actor, approval, decision and outcome without exposing secrets or licensed data unnecessarily.
+
+**Scope qualification:** the MAS guidelines, RBI guidance, BoE/FCA survey and exchange policies have different legal effects, entity perimeters and effective dates. They inform product controls and jurisdiction-specific assessment; none establishes that all obligations apply to every ODEIQurbanOS deployment.
