@@ -27,3 +27,10 @@ Before production, integrate an approved identity provider and cryptographic tok
 Run python -m unittest tests.test_identity_policy_runtime tests.test_identity_tenant_policy_contract.
 
 The runtime tests cover tenant/workspace isolation, session/audience checks, high-risk MFA, exact request binding, policy outcomes, expiry and nonce replay. The test nonce store is deliberately not production-safe.
+
+
+## Audited authorization boundary
+
+The runtime now includes `identity/audit.py` and `identity/service.py`. The orchestration validates a supplied policy decision, creates a canonical SHA-256 digest of the request, appends a permit/deny audit event, and only then returns a successful authorization result. Audit-sink failures propagate and prevent a permit from being returned. Denial evidence is appended before the original denial is re-raised.
+
+The included `InMemoryAuditSink` is test-only. Production still requires durable tamper-evident storage, atomic append semantics, independent access controls, retention/erasure policy, monitoring and integration with a trusted identity provider. The service does not execute the protected business action; callers must keep authorization and execution in one trusted server-side boundary to avoid time-of-check/time-of-use gaps.
