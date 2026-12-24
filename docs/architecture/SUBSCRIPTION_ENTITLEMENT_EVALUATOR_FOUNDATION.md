@@ -12,6 +12,10 @@
 - Quota validation and caller-supplied usage checks, including unlimited periods.
 - Fail-closed timestamp, duplicate quota, malformed numeric and scope validation.
 
+## Verification
+
+The regression suite covers explicit denial, tenant/workspace binding, feature and geography restrictions, half-open effective windows, quota exhaustion, unlimited quota periods, malformed enum and timestamp types, and duplicate quota codes.
+
 ## Boundaries
 
 This evaluator does not create subscriptions or plans, process payments, collect payment credentials, issue invoices, persist entitlements, meter usage, reserve quotas atomically, settle billing accounts or provide production authorization middleware. Caller-supplied usage can be stale and is not a reservation. Production requires a durable plan/catalogue and subscription service, authoritative billing/payment integration, transactional quota reservations, idempotent usage ingestion, audit and reconciliation, entitlements API, operational controls and security review.
