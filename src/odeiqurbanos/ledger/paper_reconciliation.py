@@ -6,6 +6,7 @@ financial breaks.
 """
 from __future__ import annotations
 
+from datetime import datetime
 from decimal import Decimal, InvalidOperation
 import re
 
@@ -39,6 +40,12 @@ def _scope(snapshot: object, *, tenant_ref: str, workspace_ref: str,
     for field in ("snapshot_ref", "as_of"):
         if not isinstance(snapshot.get(field), str) or not snapshot[field].strip():
             raise ValueError(f"{side} snapshot {field} is required")
+    try:
+        as_of = datetime.fromisoformat(snapshot["as_of"].replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise ValueError(f"{side} snapshot as_of must be an ISO-8601 timestamp") from exc
+    if as_of.tzinfo is None or as_of.utcoffset() is None:
+        raise ValueError(f"{side} snapshot as_of must include a timezone")
     balances = snapshot.get("balances")
     if not isinstance(balances, list):
         raise ValueError(f"{side} snapshot balances must be a list")
