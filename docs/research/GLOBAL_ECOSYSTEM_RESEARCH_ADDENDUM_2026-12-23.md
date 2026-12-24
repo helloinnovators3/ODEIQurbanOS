@@ -345,3 +345,25 @@ Sources: [Uganda Capital Markets Authority — Licensed Firms](https://cmauganda
 | Uganda and global regulatory scope | Entity/service/jurisdiction mapping and release gates | Research baseline only; legal assessment and approvals remain outstanding |
 
 No research finding constitutes approval to launch a regulated activity, use a provider's data, deploy an AI model with customer data, or connect live trading.
+
+
+## 13. EU ICT and broader third-party risk — EBA final guidelines, 18 September 2026
+
+The European Banking Authority published final Guidelines on the management of third-party risk on 18 September 2026. The guidelines focus on third-party arrangements supporting critical or important functions and cover the lifecycle of third-party arrangements: risk assessment and due diligence, contracting, subcontracting, ongoing monitoring, documentation and exit strategies. The EBA describes the framework as aligned with DORA and notes a two-year transitional period.
+
+**ODEIQurbanOS implications:**
+- Maintain a service-level register for every ICT and non-ICT provider, including service owner, legal entity, function supported, criticality, data classification, processing locations, subcontractors and concentration dependencies.
+- Distinguish a provider from each service it supplies; assess criticality and impact at the service/function level rather than relying only on vendor-wide labels.
+- Require due diligence and documented risk acceptance before onboarding, with contract clauses for security, access/audit, incident notification, subcontracting, continuity, data return/deletion and termination.
+- Track material subcontractor changes, concentration and substitutability; maintain tested exit and portability plans for critical services.
+- Monitor service performance, incidents, control evidence and unresolved remediation throughout the contract lifecycle.
+- Map applicability by legal entity and regulated activity. The EBA guidelines are not a blanket declaration that every ODEIQurbanOS entity or service is within scope.
+
+**Affected platform areas:** OQ-01/OQ-03 provider registry and governance; OQ-04 compliance evidence; OQ-09 model and AI service providers; OQ-16 broker/exchange connectivity; OQ-22 developer/cloud services; MAC/MAD provider inventory, approval and incident dashboard; cross-cutting security, resilience and procurement controls.
+
+**Acceptance evidence:** approved provider/service inventory; criticality and concentration assessments; completed due diligence; executed contracts and subprocessor register; incident and performance monitoring; tested continuity/exit evidence; accountable owner and periodic reassessment.
+
+Official source:
+- European Banking Authority, [Final Guidelines on the management of third-party risk (18 September 2026)](https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-its-final-guidelines-management-third-party-risk-delivering-more-proportionate-and)
+
+This research update does not establish legal applicability, compliance or provider approval. It does not change the module register or production module count.
