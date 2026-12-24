@@ -18,7 +18,8 @@ class DemoDataRuntimeTests(unittest.TestCase):
         }
 
     def run_command(self, **overrides):
-        cmd = {**self.command, "payload": {**self.command["payload"], **overrides}}
+        environment = overrides.pop("environment", self.command["environment"])
+        cmd = {**self.command, "environment": environment, "payload": {**self.command["payload"], **overrides}}
         return execute_demo_data_command(
             cmd, trusted_tenant_ref="tenant-a", trusted_workspace_ref="workspace-a",
             authorize=lambda _: True, approval_valid=lambda ref, action: ref == "approval-independent",
