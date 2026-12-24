@@ -14,7 +14,7 @@
 | Remaining | 24 | 24 target modules minus 0 built |
 | Blocked | 24 | All 24 module records are blocked pending approved requirements, architecture and ownership |
 
-**Status note:** All 24 modules are target-scope entries, not approved implementation completions. Draft acceptance criteria exist in [MODULE_ACCEPTANCE_CRITERIA.md](MODULE_ACCEPTANCE_CRITERIA.md); cross-module interface evidence is mapped in the [Global Ecosystem Research](architecture/GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_DELIVERY.md) and [Research-to-Paper-Trading Integration Contracts](architecture/RESEARCH_TO_PAPER_TRADING_CONTRACTS.md). The criteria, proposed dependencies, owner assignments and product baseline still require approval. Do not mark a module Built because a screen, route, scaffold or placeholder exists.
+**Status note:** All 24 modules are target-scope entries, not approved implementation completions. Draft acceptance criteria exist in [MODULE_ACCEPTANCE_CRITERIA.md](MODULE_ACCEPTANCE_CRITERIA.md); cross-module interface evidence is mapped in the [Global Ecosystem Research](architecture/GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_DELIVERY.md), [Research-to-Paper-Trading Integration Contracts](architecture/RESEARCH_TO_PAPER_TRADING_CONTRACTS.md) and [machine-readable contract package](../contracts/README.md). The criteria, proposed dependencies, owner assignments and product baseline still require approval. Do not mark a module Built because a screen, route, scaffold or placeholder exists.
 
 ## Module inventory
 
