@@ -1,6 +1,6 @@
 # MAC Demo-Data Runtime Foundation
 
-**Status:** Deterministic in-memory development/test state machine; not a production MAC service.
+**Status:** Deterministic in-memory state machine plus a proposed file-backed SQLite metadata adapter (PR #179); not a production MAC service.
 
 ## Implemented behavior
 
@@ -16,9 +16,9 @@
 
 ## Explicit limitations
 
-The store is in-memory and not transactional, durable, concurrent-safe, tamper-evident or suitable for multi-process deployments. Idempotency digest binding prevents accidental changed-payload replay within this store, but is not a substitute for a durable transactional uniqueness constraint. Authorization and approval are injected callbacks, not identity or approval implementations. There is no actual fixture loader, database deletion worker, retention/legal-hold engine, scheduler, MAC UI, MAD projection, cleanup proof or production monitoring. The state machine records metadata transitions only; it does not seed or delete records.
+The original in-memory store is process-local and not durable. PR #179 adds a separate SQLite adapter with WAL/FULL, BEGIN IMMEDIATE, unique scoped idempotency constraints, atomic namespace/result commits, restart-safe replay and cross-connection serialization. This remains single-host metadata persistence, not tamper-evident audit or distributed multi-region infrastructure. Authorization and approval are injected callbacks, not identity or approval implementations. There is no actual fixture loader, database deletion worker, retention/legal-hold engine, scheduler, MAC UI, MAD projection, cleanup proof or production monitoring. The state machine records metadata transitions only; it does not seed or delete records.
 
-Before production use, replace the store with transactional tenant-isolated persistence, integrate verified identity and independent approval, enforce retention/legal holds, implement a synthetic fixture loader and verified cleanup worker, append durable audit evidence, and complete security/privacy/operations acceptance.
+Before production use, independently validate the SQLite adapter through CI and security review; integrate verified identity and independent approval, enforce retention/legal holds, implement a synthetic fixture loader and verified cleanup worker, append tamper-evident audit evidence, add access controls/backup/recovery/monitoring, and complete security/privacy/operations acceptance.
 
 
 ## In-process atomicity hardening — 2026-12-24

@@ -8,7 +8,7 @@
 **Status:** Target architecture and requirements; not evidence of implemented application functionality  
 **Last reconciled against repository:** 2026-12-24
 
-> **Important status statement:** The repository currently documents 24 target modules. The verified application-module count is 0 built, 0 in progress and 24 remaining/blocked. MAC, MAD, environment synchronization, demo-data controls and autonomous application-test orchestration are requirements, not implemented product capabilities. This document must never be interpreted as proof of deployment or completed functionality.
+> **Important status statement:** The repository currently documents 24 target modules. The verified application-module count is 0 built, 0 in progress and 24 remaining/blocked. MAC, MAD, environment synchronization and autonomous application-test orchestration remain requirements, not implemented product capabilities. Demo-data lifecycle has a development/test metadata state machine and a proposed durable SQLite adapter (PR #179), but no production MAC UI, fixture loader or verified cleanup worker. This document must never be interpreted as proof of deployment or completed functionality.
 
 ## 0. Latest implementation reconciliation — 24 December 2026
 
