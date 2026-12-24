@@ -2,7 +2,7 @@
 import copy
 import unittest
 from src.odeiqurbanos.ledger.paper_journal import (
-    InMemoryPaperLedger, post_paper_journal, validate_paper_journal,
+    InMemoryPaperLedger, post_paper_journal, project_paper_trial_balance, validate_paper_journal,
 )
 
 
@@ -158,6 +158,73 @@ class PaperLedgerTests(unittest.TestCase):
         reversal["payload"]["entries"][1]["amount"] = "499.00"
         with self.assertRaisesRegex(ValueError, "exactly reverse"):
             self.post(reversal)
+
+
+    def test_trial_balance_projects_account_totals_without_mutating_journals(self):
+        self.post()
+        before = copy.deepcopy(self.store.by_journal_ref)
+        result = project_paper_trial_balance(
+            self.store, tenant_ref="tenant-a", workspace_ref="workspace-a",
+            account_scope_ref="paper-account-a", currency="USD",
+        )
+        self.assertEqual(result["journal_count"], 1)
+        self.assertEqual(result["entry_count"], 2)
+        self.assertEqual(result["total_debits"], "500.00")
+        self.assertEqual(result["total_credits"], "500.00")
+        self.assertTrue(result["is_balanced"])
+        self.assertEqual(result["accounts"], [
+            {"account_ref": "paper-cash", "debits": "0", "credits": "500.00",
+             "net_debit_less_credit": "-500.00"},
+            {"account_ref": "paper-position", "debits": "500.00", "credits": "0",
+             "net_debit_less_credit": "500.00"},
+        ])
+        self.assertEqual(self.store.by_journal_ref, before)
+
+    def test_trial_balance_includes_reversal_as_immutable_offset(self):
+        self.post()
+        reversal = copy.deepcopy(self.message)
+        reversal["message_id"] = "ledger-msg-2"
+        reversal["idempotency_key"] = "idem-2"
+        reversal["payload"]["journal_ref"] = "journal-2"
+        reversal["payload"]["source_event_ref"] = "reversal-event-1"
+        reversal["payload"]["reversal_of"] = "journal-1"
+        reversal["payload"]["entries"] = [
+            {"account_ref": "paper-position", "side": "credit", "amount": "500.00"},
+            {"account_ref": "paper-cash", "side": "debit", "amount": "500.00"},
+        ]
+        self.post(reversal)
+        result = project_paper_trial_balance(
+            self.store, tenant_ref="tenant-a", workspace_ref="workspace-a",
+            account_scope_ref="paper-account-a", currency="USD",
+        )
+        self.assertEqual(result["journal_count"], 2)
+        self.assertEqual(result["total_debits"], "1000.00")
+        self.assertEqual(result["total_credits"], "1000.00")
+        self.assertTrue(all(row["net_debit_less_credit"] == "0.00"
+                            for row in result["accounts"]))
+
+    def test_trial_balance_does_not_mix_account_scopes(self):
+        self.post()
+        other = copy.deepcopy(self.message)
+        other["message_id"] = "ledger-msg-2"
+        other["idempotency_key"] = "idem-2"
+        other["payload"]["journal_ref"] = "journal-other"
+        other["payload"]["source_event_ref"] = "fill-other"
+        other["payload"]["account_scope_ref"] = "paper-account-b"
+        self.post(other)
+        result = project_paper_trial_balance(
+            self.store, tenant_ref="tenant-a", workspace_ref="workspace-a",
+            account_scope_ref="paper-account-b", currency="USD",
+        )
+        self.assertEqual(result["journal_count"], 1)
+        self.assertEqual(result["total_debits"], "500.00")
+
+    def test_trial_balance_rejects_invalid_currency(self):
+        with self.assertRaisesRegex(ValueError, "currency"):
+            project_paper_trial_balance(
+                self.store, tenant_ref="tenant-a", workspace_ref="workspace-a",
+                account_scope_ref="paper-account-a", currency="usd",
+            )
 
 
 if __name__ == "__main__":
