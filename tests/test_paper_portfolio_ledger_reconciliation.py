@@ -104,6 +104,11 @@ class PaperReconciliationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "only once"):
             self.run_reconciliation(mappings=changed)
 
+    def test_rejects_unmapped_source_balances(self):
+        changed = copy.deepcopy(self.mappings[:1])
+        with self.assertRaisesRegex(ValueError, "every source balance"):
+            self.run_reconciliation(mappings=changed)
+
     def test_rejects_missing_currency_tolerance_and_cross_currency_mapping(self):
         with self.assertRaisesRegex(ValueError, "no explicit tolerance"):
             self.run_reconciliation(tolerances={"EUR": "0.01"})
