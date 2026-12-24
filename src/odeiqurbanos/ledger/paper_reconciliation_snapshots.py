@@ -10,8 +10,8 @@ from decimal import Decimal, InvalidOperation
 import re
 
 
-_UNSIGNED = re.compile(r"^(0|[1-9][0-9]*)(\\.[0-9]+)?$")
-_SIGNED = re.compile(r"^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$")
+_UNSIGNED = re.compile(r"^(0|[1-9][0-9]*)(\.[0-9]+)?$")
+_SIGNED = re.compile(r"^-?(0|[1-9][0-9]*)(\.[0-9]+)?$")
 
 
 def _required(value: object, field: str) -> str:
