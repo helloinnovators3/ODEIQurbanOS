@@ -26,8 +26,8 @@ STATE_CHANGING = {"PaperOrderIntent", "PaperOrderLifecycle", "PaperLedgerPosting
 
 
 def as_decimal(value):
-    if not isinstance(value, str):
-        raise ValueError("financial quantities must be decimal strings")
+    if not isinstance(value, str) or not re.fullmatch(r"(0|[1-9][0-9]*)(\.[0-9]+)?", value):
+        raise ValueError("financial quantities must be plain decimal strings")
     try:
         number = Decimal(value)
     except InvalidOperation as exc:
@@ -106,8 +106,10 @@ def validate_message(message, authenticated_context):
     elif kind == "PaperLedgerPosting":
         if message["environment"] != "paper-simulation" or message["provenance"].get("synthetic") is not True:
             raise ValueError("ledger postings must be synthetic paper-simulation events")
-        if payload.get("currency") != message["payload"].get("currency"):
+        if not re.fullmatch(r"[A-Z]{3}", payload.get("currency", "")):
             raise ValueError("ledger currency is required")
+        if any(as_decimal(entry["amount"]) <= 0 for entry in payload["entries"]):
+            raise ValueError("ledger entries must have positive amounts")
         debits = sum((as_decimal(entry["amount"]) for entry in payload["entries"] if entry["side"] == "debit"), Decimal("0"))
         credits = sum((as_decimal(entry["amount"]) for entry in payload["entries"] if entry["side"] == "credit"), Decimal("0"))
         if debits <= 0 or debits != credits:
