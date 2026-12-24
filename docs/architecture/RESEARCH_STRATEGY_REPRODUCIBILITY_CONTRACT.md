@@ -93,3 +93,8 @@ An opportunity is not an executable order. It is rejected or marked unavailable 
 This is a research contract and test baseline, not an implemented quant research engine, strategy runtime, AI agent, arbitrage engine or backtester. No market-data provider, strategy marketplace, AI model, broker, venue, runtime or production technology is selected. Provider licensing, investment-advice perimeter, strategy review and any execution authority require separate approval.
 
 Module accounting remains unchanged until actual functionality is merged and passes the relevant acceptance criteria.
+
+
+## 10. Machine-readable v1 package
+
+The [contract package](../../contracts/README.md) contains the versioned schema, synthetic fixtures and conformance tests. Production research services must preserve immutable source provenance and reproduce the no-lookahead, sandbox, entitlement and cost-model checks server-side. Passing these tests does not establish a production quant or strategy runtime.
