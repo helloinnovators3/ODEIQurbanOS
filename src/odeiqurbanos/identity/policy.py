@@ -60,7 +60,9 @@ def evaluate_authorization(
         "session_status", "issued_at", "expires_at", "environment",
         "mfa_satisfied", "assurance_level",
     )
-    if any(not actor_context.get(key) for key in required_actor):
+    if any(key not in actor_context or actor_context[key] is None for key in required_actor):
+        raise ValueError("trusted actor context is incomplete")
+    if any(isinstance(actor_context[key], str) and not actor_context[key].strip() for key in required_actor):
         raise ValueError("trusted actor context is incomplete")
     if actor_context["session_status"] != "active":
         raise ValueError("session is not active")
@@ -86,6 +88,8 @@ def evaluate_authorization(
         if req[key] != actor_context[key]:
             raise ValueError("request does not match trusted actor scope")
 
+    if req["risk_class"] not in {"low", "medium", "high", "critical"}:
+        raise ValueError("unknown risk class")
     if req["risk_class"] in _HIGH_RISK and not (
         actor_context["mfa_satisfied"] is True
         and actor_context["assurance_level"] == "high"
