@@ -268,3 +268,12 @@ Update this roadmap and module register together whenever status changes. A modu
 - Frontend browser coverage still tests the prototype and its 24 screens; it does not mark the 24 production modules Built.
 - Verified module accounting remains **0 built / 0 in progress / 24 remaining / 24 blocked** pending approved requirements, architecture, accountable owners and production acceptance evidence.
 - Repository administration remains outstanding: `main` is unprotected and the repository has no rulesets. The connected integration cannot apply branch protection/rulesets or delete refs; the repository owner must complete those administrative actions.
+
+
+## MAC demo-data lifecycle contract foundation — 2026-12-24
+
+- Added a versioned command schema, four synthetic fixtures, standard-library fail-closed conformance tests and human-readable lifecycle contract for MAC actions TURN_ON, TURN_OFF, HIDE, SHOW, SEED, RESET and REMOVE.
+- Safety boundaries: development/test only; trusted tenant/workspace scope; synthetic-only data; no external side effects; SEED requires a dataset reference; RESET/REMOVE require independent approval; all commands require policy decision, state version, idempotency key and auditable reason.
+- This is contract/test foundation work only. MAC runtime, persistent state machine, authorization adapter, seed/reset/removal workers, retention/legal-hold enforcement, audit storage and MAD evidence projection are not implemented.
+- Module accounting remains **0 built / 0 in progress / 24 remaining / 24 blocked**. Do not count a contract package as a completed application module.
+- CI verification: [run #324](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/51568262665) passed after the entitlement test-message fix. New lifecycle-contract CI [run #329](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/51569259687) was queued at the time of this update; verify its final result before treating these tests as passing.
