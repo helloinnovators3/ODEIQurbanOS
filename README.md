@@ -12,6 +12,7 @@ The canonical project and repository identity is **ODEIQurbanOS**. Original supp
 - [Global ecosystem research and parallel module delivery plan](docs/architecture/GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_DELIVERY.md)
 - [Research-to-paper-trading integration contracts](docs/architecture/RESEARCH_TO_PAPER_TRADING_CONTRACTS.md)
 - [Machine-readable contracts, fixtures and conformance tests](contracts/README.md)
+- [Identity, tenant and policy decision contract](docs/architecture/IDENTITY_TENANT_POLICY_CONTRACT.md)
 - [MAC, MAD, demo-data and environment operations contract](docs/architecture/MAC_MAD_DEMO_DATA_OPERATIONS_CONTRACT.md)
 - [Platform blueprint index](docs/blueprints/README.md)
 - [Complete platform blueprint — Version 1.0](docs/blueprints/ODEIQURBANOS_PLATFORM_BLUEPRINT_V1.md)
