@@ -330,3 +330,13 @@ This extends the OQ-17/OQ-19 reconciliation foundation only. It does not mutate 
 - [ ] Productionize only after product/legal approval of marketplace scope, seller rights, distribution licences, jurisdictions, moderation, commercial terms, billing/tax/refunds, appeals, durable storage, identity and audit.
 
 This is a non-production OQ-21 governance foundation, not a functioning commercial marketplace. It does not distribute or execute strategy artifacts and does not change formal module accounting (0 production-complete / 0 formally in progress / 24 remaining and blocked).
+
+
+## OQ-22 developer webhook security foundation — 2026-12-24
+
+- [x] Add a versioned, closed JSON Schema for webhook delivery envelopes with separate event and delivery identifiers, API major version, event type, tenant/workspace references and HMAC signature metadata.
+- [x] Add a synthetic delivery fixture and standard-library conformance tests for schema references, scope binding, exact-body HMAC verification, malformed signatures and timestamp tolerance.
+- [x] Add a bounded HMAC-SHA256 verifier that authenticates exact raw request bytes, enforces timezone-aware timestamps and uses constant-time comparison.
+- [ ] Productionize endpoint registration, identity-bound tenant authorization, secret-manager key resolution/rotation, durable replay prevention, transactional inbox, retry/dead-letter queue, SSRF controls, rate limits, delivery observability, SDKs, OpenAPI docs and security/operational acceptance.
+
+This is an OQ-22 technical foundation only. It does not implement an HTTP server, outbound delivery worker, durable deduplication, credential lifecycle or production API gateway. Formal module accounting remains 0 production-complete / 0 formally in progress / 24 remaining and blocked.
