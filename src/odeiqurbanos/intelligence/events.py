@@ -56,9 +56,9 @@ def validate_market_intelligence_event(message: dict, *, trusted_tenant_ref: str
         raise PermissionError("tenant scope mismatch")
     if message["workspace_ref"] != _text(trusted_workspace_ref, "trusted_workspace_ref"):
         raise PermissionError("workspace scope mismatch")
-    if message["environment"] not in {"development", "test", "paper-simulation", "production"}:
+    if not isinstance(message["environment"], str) or message["environment"] not in {"development", "test", "paper-simulation", "production"}:
         raise ValueError("unsupported environment")
-    if message["data_classification"] not in {"public", "internal", "confidential", "restricted"}:
+    if not isinstance(message["data_classification"], str) or message["data_classification"] not in {"public", "internal", "confidential", "restricted"}:
         raise ValueError("unsupported data classification")
     occurred = _time(message["occurred_at"], "occurred_at")
     recorded = _time(message["recorded_at"], "recorded_at")
@@ -82,7 +82,7 @@ def validate_market_intelligence_event(message: dict, *, trusted_tenant_ref: str
     if not isinstance(payload, dict) or set(payload) != fields:
         raise ValueError("event payload has missing or unknown fields")
     _text(payload["event_ref"], "event_ref")
-    if payload["event_category"] not in CATEGORIES:
+    if not isinstance(payload["event_category"], str) or payload["event_category"] not in CATEGORIES:
         raise ValueError("unsupported event category")
     _text(payload["headline"], "headline", maximum=500)
     _text(payload["summary"], "summary", maximum=2000)
@@ -90,18 +90,18 @@ def validate_market_intelligence_event(message: dict, *, trusted_tenant_ref: str
     observed = _time(payload["observed_at"], "observed_at")
     if observed < published:
         raise ValueError("observed_at cannot precede published_at")
-    if payload["impact"] not in {"unknown", "low", "medium", "high", "critical"}:
+    if not isinstance(payload["impact"], str) or payload["impact"] not in {"unknown", "low", "medium", "high", "critical"}:
         raise ValueError("unsupported impact")
-    if payload["sentiment"] not in {"unknown", "negative", "neutral", "positive", "mixed"}:
+    if not isinstance(payload["sentiment"], str) or payload["sentiment"] not in {"unknown", "negative", "neutral", "positive", "mixed"}:
         raise ValueError("unsupported sentiment")
     for field in ("instrument_refs", "geography", "permitted_uses"):
         values = payload[field]
-        if not isinstance(values, list) or len(values) != len(set(values)):
+        if not isinstance(values, list) or any(not isinstance(value, str) or not value.strip() for value in values):
+            raise ValueError(f"{field} contains an invalid value")
+        if len(values) != len(set(values)):
             raise ValueError(f"{field} must be a unique list")
         if not values and field != "instrument_refs":
             raise ValueError(f"{field} cannot be empty")
-        if any(not isinstance(value, str) or not value.strip() for value in values):
-            raise ValueError(f"{field} contains an invalid value")
     if any(len(region) < 2 for region in payload["geography"]):
         raise ValueError("geography entries must be region codes")
     if any(use not in USES for use in payload["permitted_uses"]):
