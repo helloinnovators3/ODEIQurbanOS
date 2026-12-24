@@ -82,9 +82,12 @@ class DemoDataRuntimeTests(unittest.TestCase):
             execute_demo_data_command(self.command, trusted_tenant_ref="tenant-a",
                 trusted_workspace_ref="workspace-a", authorize=lambda _: "allow",
                 approval_valid=lambda *_: True, synthetic_dataset_exists=lambda _: True, store=self.store)
+        destructive = {**self.command, "payload": {**self.command["payload"],
+            "action": "REMOVE", "approval_ref": "approval-independent"}}
         with self.assertRaisesRegex(PermissionError, "independent approval"):
-            self.run_command(action="REMOVE", approval_ref="approval-independent",
-                expected_state_version=0)
+            execute_demo_data_command(destructive, trusted_tenant_ref="tenant-a",
+                trusted_workspace_ref="workspace-a", authorize=lambda _: True,
+                approval_valid=lambda *_: "approved", synthetic_dataset_exists=lambda _: True, store=self.store)
 
     def test_seed_dataset_callback_requires_literal_true(self):
         cmd = {**self.command, "payload": {**self.command["payload"], "action": "SEED",
