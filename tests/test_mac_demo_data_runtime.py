@@ -26,6 +26,34 @@ class DemoDataRuntimeTests(unittest.TestCase):
             synthetic_dataset_exists=lambda ref: ref == "fixture-synthetic-v1", store=self.store,
         )
 
+
+    def test_concurrent_same_command_is_idempotent(self):
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(lambda _: self.run_command(), range(8)))
+        self.assertEqual(sum(not item.replayed for item in results), 1)
+        self.assertEqual(sum(item.replayed for item in results), 7)
+        self.assertEqual({item.namespace.version for item in results}, {1})
+
+    def test_concurrent_stale_writers_cannot_overwrite_each_other(self):
+        from concurrent.futures import ThreadPoolExecutor
+        def invoke(action, key):
+            return self.run_command(action=action, idempotency_key=key)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futures = [
+                pool.submit(invoke, "TURN_ON", "concurrent-key-0001"),
+                pool.submit(invoke, "HIDE", "concurrent-key-0002"),
+            ]
+        outcomes = []
+        for future in futures:
+            try:
+                outcomes.append(future.result())
+            except ValueError as exc:
+                outcomes.append(exc)
+        self.assertEqual(sum(not isinstance(item, Exception) for item in outcomes), 1)
+        self.assertEqual(sum(isinstance(item, ValueError) for item in outcomes), 1)
+        self.assertEqual(next(iter(self.store.namespaces.values())).version, 1)
+
     def test_turn_on_and_idempotent_replay(self):
         first = self.run_command()
         self.assertTrue(first.namespace.enabled)
