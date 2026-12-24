@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -34,7 +35,7 @@ class SQLiteExperimentRegistry:
         if timeout_seconds <= 0:
             raise ValueError("timeout_seconds must be positive")
         self._timeout = float(timeout_seconds)
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             connection.execute(
                 """
                 CREATE TABLE IF NOT EXISTS research_experiments (
@@ -89,7 +90,7 @@ class SQLiteExperimentRegistry:
         experiment = manifest["experiment_ref"]
         run = manifest["run_ref"]
 
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             connection.execute("BEGIN IMMEDIATE")
             existing = connection.execute(
                 """
