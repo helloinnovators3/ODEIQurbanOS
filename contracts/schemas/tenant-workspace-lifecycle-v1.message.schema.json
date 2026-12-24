@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odeiqurbanos.invalid/contracts/tenant-workspace-lifecycle/v1/message.schema.json",
+  "title": "ODEIQurbanOS tenant/workspace lifecycle event v1",
+  "description": "Versioned tenant and workspace lifecycle event envelope. Does not provision infrastructure, authenticate actors or grant permissions.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "message_type": {
+      "const": "TenantWorkspaceLifecycleEvent"
+    },
+    "message_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tenant_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "actor_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "enum": [
+        "development",
+        "test",
+        "paper-simulation",
+        "production"
+      ]
+    },
+    "payload": {
+      "$ref": "#/$defs/event"
+    }
+  },
+  "required": [
+    "schema_version",
+    "message_type",
+    "message_id",
+    "occurred_at",
+    "correlation_id",
+    "tenant_ref",
+    "workspace_ref",
+    "actor_ref",
+    "environment",
+    "payload"
+  ],
+  "$defs": {
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "target_type": {
+          "enum": [
+            "tenant",
+            "workspace"
+          ]
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "enum": [
+            "TENANT_ACTIVATED",
+            "TENANT_SUSPENDED",
+            "TENANT_REACTIVATED",
+            "TENANT_CLOSED",
+            "WORKSPACE_ACTIVATED",
+            "WORKSPACE_SUSPENDED",
+            "WORKSPACE_REACTIVATED",
+            "WORKSPACE_ARCHIVED"
+          ]
+        },
+        "before_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "after_status": {
+          "enum": [
+            "active",
+            "suspended",
+            "closed",
+            "archived"
+          ]
+        },
+        "expected_state_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resulting_state_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 16
+        },
+        "policy_decision_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 8
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "target_type",
+        "target_ref",
+        "action",
+        "before_status",
+        "after_status",
+        "expected_state_version",
+        "resulting_state_version",
+        "idempotency_key",
+        "policy_decision_ref",
+        "approval_ref",
+        "reason",
+        "evidence_refs"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "enum": [
+                  "TENANT_SUSPENDED",
+                  "TENANT_CLOSED",
+                  "WORKSPACE_SUSPENDED",
+                  "WORKSPACE_ARCHIVED"
+                ]
+              }
+            },
+            "required": [
+              "action"
+            ]
+          },
+          "then": {
+            "properties": {
+              "approval_ref": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
