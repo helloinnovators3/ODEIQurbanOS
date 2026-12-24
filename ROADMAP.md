@@ -500,3 +500,14 @@ This remains synthetic paper-simulation persistence only. It does not transfer f
 - [ ] Bind revocation to authenticated actor evidence, durable audit, backup/recovery and multi-node consistency controls.
 
 This is a revocation persistence primitive only. It does not authenticate users, verify tokens, revoke upstream identity-provider credentials or provide distributed consensus. OQ-02 remains formally Blocked.
+
+
+## OQ-19 reconciliation break event chronology — 2026-12-24
+
+- [x] Enforce monotonically non-decreasing event timestamps from break creation through every appended disposition.
+- [x] Reject a new event earlier than the most recent stored event.
+- [x] Validate stored event chronology before extending a break history.
+- [x] Add regression tests for pre-creation events, out-of-order transitions and corrupted stored history.
+- [ ] Preserve chronology guarantees in the future durable transactional break-event store and authenticated MAC/MAD workflow.
+
+This hardens the synthetic paper OQ-19 break-disposition foundation. It does not authenticate timestamps or actors and does not make the workflow production complete.

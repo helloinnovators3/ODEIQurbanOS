@@ -48,7 +48,7 @@ These adapters are deterministic transformations, not a durable snapshot service
 
 - `create_paper_reconciliation_breaks` creates one review record for each `BREAK` comparison, using an explicit one-to-one mapping reference supplied by the caller. Matched comparisons are not turned into breaks.
 - `apply_paper_reconciliation_break_disposition` supports `ACKNOWLEDGE` (`OPEN` → `UNDER_REVIEW`), `RESOLVE` (`UNDER_REVIEW` → `RESOLVED`) and `REOPEN` (`RESOLVED` → `UNDER_REVIEW`).
-- Every event requires a unique event reference, actor, reason and timezone-aware timestamp. Expected-version checks reject stale updates.
+- Every event requires a unique event reference, actor, reason and timezone-aware timestamp. Expected-version checks reject stale updates. Event timestamps must be chronological from break creation through every appended disposition; out-of-order or corrupted history is rejected.
 - Resolution requires evidence references, an enumerated resolution code, an approval reference and a distinct approver. Reopening requires new evidence.
 - The original reconciliation comparison is retained unchanged in the break record.
 

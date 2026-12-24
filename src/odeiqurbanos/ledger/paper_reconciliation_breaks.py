@@ -202,6 +202,18 @@ def apply_paper_reconciliation_break_disposition(
     if event_ref in {event.get("event_ref") for event in events}:
         raise ValueError("event_ref has already been used")
 
+    created_at = _timestamp(break_record.get("created_at"), "created_at")
+    previous_instant = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+    for stored_event in events:
+        stored_at = _timestamp(stored_event.get("event_at"), "stored event_at")
+        stored_instant = datetime.fromisoformat(stored_at.replace("Z", "+00:00"))
+        if stored_instant < previous_instant:
+            raise ValueError("stored break event timestamps are not chronological")
+        previous_instant = stored_instant
+    current_instant = datetime.fromisoformat(event_at.replace("Z", "+00:00"))
+    if current_instant < previous_instant:
+        raise ValueError("event timestamp cannot move backwards")
+
     current = break_record.get("status")
     next_status = None
     event = {
