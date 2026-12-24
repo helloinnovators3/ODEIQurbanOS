@@ -13,7 +13,7 @@ import re
 from threading import RLock
 
 
-_DECIMAL = re.compile(r"^(0|[1-9][0-9]*)(\\.[0-9]+)?$")
+_DECIMAL = re.compile(r"^(0|[1-9][0-9]*)(\.[0-9]+)?$")
 
 
 def _amount(value: object, field: str) -> Decimal:
@@ -25,6 +25,18 @@ def _amount(value: object, field: str) -> Decimal:
         raise ValueError(f"{field} is invalid") from exc
     if not amount.is_finite() or amount <= 0:
         raise ValueError(f"{field} must be finite and positive")
+    return amount
+
+
+def _nonnegative(value: object, field: str) -> Decimal:
+    if not isinstance(value, str) or not _DECIMAL.fullmatch(value):
+        raise ValueError(f"{field} must be a canonical non-negative decimal string")
+    try:
+        amount = Decimal(value)
+    except InvalidOperation as exc:
+        raise ValueError(f"{field} is invalid") from exc
+    if not amount.is_finite() or amount < 0:
+        raise ValueError(f"{field} must be finite and non-negative")
     return amount
 
 
@@ -98,7 +110,7 @@ class PaperExposureReservationBook:
         ):
             if not isinstance(command[field], str) or not command[field].strip():
                 raise ValueError(f"{field} is required")
-        if not re.fullmatch(r"[A-Z]{3}", command["currency"]):
+        if not isinstance(command["currency"], str) or not re.fullmatch(r"[A-Z]{3}", command["currency"]):
             raise ValueError("currency must be an ISO-style uppercase currency code")
         if command["environment"] != "paper-simulation" or command["synthetic"] is not True:
             raise PermissionError("synthetic paper-simulation provenance is required")
@@ -120,7 +132,7 @@ class PaperExposureReservationBook:
         for instrument, value in current_exposure.items():
             if not isinstance(instrument, str) or not instrument.strip():
                 raise ValueError("current exposure instrument references must be non-empty")
-            base[instrument] = _amount(value, "current exposure")
+            base[instrument] = _nonnegative(value, "current exposure")
         if sum(base.values(), Decimal("0")) < 0:
             raise ValueError("current exposure cannot be negative")
 
@@ -162,13 +174,29 @@ class PaperExposureReservationBook:
             if next_instrument > instrument_limit:
                 reasons.append("MAX_INSTRUMENT_EXPOSURE_EXCEEDED")
             if reasons:
-                return {
+                result = {
                     "reservation_ref": command["reservation_ref"],
                     "status": "REJECTED",
                     "reason_codes": reasons,
                     "gross_exposure_after_request": format(next_gross, "f"),
                     "instrument_exposure_after_request": format(next_instrument, "f"),
                 }
+                self._reservations[command["reservation_ref"]] = {
+                    "reservation_ref": command["reservation_ref"],
+                    "tenant_ref": trusted_tenant_ref,
+                    "workspace_ref": trusted_workspace_ref,
+                    "account_scope_ref": trusted_account_scope_ref,
+                    "instrument_ref": command["instrument_ref"],
+                    "currency": command["currency"],
+                    "notional": format(notional, "f"),
+                    "expires_at": expiry.isoformat().replace("+00:00", "Z"),
+                    "decision_ref": command["decision_ref"],
+                    "source_event_ref": command["source_event_ref"],
+                    "status": "REJECTED",
+                    "result": result,
+                }
+                self._idempotency[idem_key] = (digest, command["reservation_ref"])
+                return dict(result)
             result = {
                 "reservation_ref": command["reservation_ref"],
                 "status": "RESERVED",
