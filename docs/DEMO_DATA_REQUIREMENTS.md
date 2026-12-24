@@ -46,3 +46,8 @@ These operations are not interchangeable. Hide is not delete; Turn OFF is not de
 This capability cannot be marked **Built** until all seven controls are implemented and server-side permission checked; state transitions are consistent; deterministic seed/reset are idempotent; tenant/workspace/environment isolation is proven across every relevant data path; production mutation and external side effects are prevented by tests; destructive actions have approved recovery semantics; and operator documentation plus audit evidence are available.
 
 Required automated tests include authorized and unauthorized actions for each control, idempotent Seed, repeatable Reset, Hide/Show state preservation, Turn OFF data preservation, Remove scope and recovery, cross-tenant denial, production immutability, background-job isolation and blocked external side effects.
+
+
+## Operational contract cross-reference
+
+See [MAC, MAD, Demo-Data and Environment Operations Contract](architecture/MAC_MAD_DEMO_DATA_OPERATIONS_CONTRACT.md) for the seven distinct lifecycle commands, isolation requirements, authorization/approval rules, audit evidence, idempotency, negative tests and cleanup proof. The contract is a draft and does not claim that a backend demo-data manager exists.
