@@ -66,7 +66,7 @@ def validate_decision(message, authenticated_context, now):
     starts = instant(payload["effective_from"])
     ends = instant(payload["effective_until"]) if payload["effective_until"] else None
     if ends is not None and ends <= starts:
-        raise ValueError("entitlement validity window is inverted")
+        raise ValueError("entitlement is outside its effective window: validity window is inverted")
     if payload["decision"] == "allow":
         if payload["entitlement_status"] != "active":
             raise ValueError("only active entitlements can allow access")
