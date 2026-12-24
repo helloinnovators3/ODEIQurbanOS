@@ -8,7 +8,7 @@ from pathlib import Path
 import sqlite3
 from typing import Any
 
-from .paper_settlement import transition_paper_settlement_instruction
+from .paper_settlement import (\n    create_paper_settlement_instruction,\n    transition_paper_settlement_instruction,\n)
 
 
 class SQLitePaperSettlementStore:
@@ -115,6 +115,19 @@ class SQLitePaperSettlementStore:
             raise ValueError("instruction must be paper-simulation scoped")
         if instruction.get("status") != "DRAFT" or instruction.get("version") != 1:
             raise ValueError("new instruction must be at DRAFT version 1")
+        validated = create_paper_settlement_instruction(
+            instruction_ref=instruction.get("instruction_ref"),
+            tenant_ref=instruction.get("tenant_ref"),
+            workspace_ref=instruction.get("workspace_ref"),
+            account_scope_ref=instruction.get("account_scope_ref"),
+            source_trade_ref=instruction.get("source_trade_ref"),
+            amount=instruction.get("amount"),
+            currency=instruction.get("currency"),
+            settlement_date=instruction.get("settlement_date"),
+            created_at=instruction.get("created_at"),
+        )
+        if instruction != validated:
+            raise ValueError("instruction does not match the canonical DRAFT representation")
         if not isinstance(idempotency_key, str) or not idempotency_key.strip():
             raise ValueError("idempotency_key is required")
         digest = self._digest(instruction)
