@@ -27,3 +27,12 @@ This foundation adds file-backed persistence to the existing synthetic paper-ord
 ## Verification
 
 The test suite covers synthetic acceptance, restart persistence, exact replay, changed-payload replay rejection, duplicate references, tenant/workspace isolation, concurrent exact replay and rejection of in-memory databases.
+
+
+## SQLite busy-timeout validation
+
+The SQLite adapter requires a numeric, non-boolean, finite, positive
+busy-timeout value. Boolean, zero, negative, NaN and positive/negative
+infinity values are rejected during construction, before SQLite connection
+configuration. Automated regression tests cover these invalid boundaries.
+
