@@ -215,6 +215,10 @@ def project_paper_trial_balance(store: InMemoryPaperLedger, *, tenant_ref: str,
         idem_record = store.by_idempotency.get(idem_key)
         source_record = store.by_source.get(source_key)
         if (idem_record is None or source_record is None
+                or not isinstance(idem_record, tuple) or len(idem_record) != 2
+                or not isinstance(source_record, tuple) or len(source_record) != 2
+                or not isinstance(idem_record[1], dict)
+                or not isinstance(source_record[1], dict)
                 or idem_record[0] != digest or source_record[0] != digest
                 or idem_record[1].get("message") != message
                 or source_record[1].get("message") != message):
