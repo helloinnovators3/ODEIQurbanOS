@@ -15,6 +15,15 @@
 
 ## Execution status
 
+### 2026-12-24 delivery reconciliation
+
+- **Merged PR #153:** file-backed SQLite paper-ledger persistence, transactional posting, restart-safe exact replay and deterministic trial-balance projection.
+- **Merged PR #154:** file-backed SQLite synthetic paper-order acceptance, scoped uniqueness, exact replay and concurrent serialization.
+- **Merged PR #155:** deterministic SQLite connection cleanup in paper-ledger posting, trial-balance and count operations, with regression coverage.
+- **PR #156 (validation pending):** append-only SQLite paper OMS lifecycle events, optimistic version checks, scoped idempotency and restart-safe state projection. This is not counted as merged or production-complete until CI and merge complete.
+
+These remain non-production paper-simulation foundations. The 24-module register remains 0/24 production-complete.
+
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
 | Repository bootstrap and documentation CI | Built | Repository governance baseline, documentation validator/tests, CI and Dependabot are present. CI is continuously validated by the [repository documentation workflow](https://github.com/helloinnovators3/ODEIQurbanOS/actions/workflows/repository-docs.yml). Consult its live run history for the latest pull-request and `main` results; a fixed run number or commit SHA is intentionally not duplicated here because it becomes stale after the next merge. The workflow runs the validator unit tests and full project-documentation validation on pull requests and pushes to `main`. |
