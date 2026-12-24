@@ -115,7 +115,7 @@ class PaperReconciliationTests(unittest.TestCase):
         changed = copy.deepcopy(self.mappings)
         changed[0]["currency"] = "EUR"
         with self.assertRaisesRegex(ValueError, "does not match"):
-            self.run_reconciliation(mappings=changed)
+            self.run_reconciliation(mappings=changed, tolerances={"USD": "0.01", "EUR": "0.01"})
 
     def test_rejects_float_exponent_and_noncanonical_amounts(self):
         for value in (1000.0, "1e3", "NaN", "+1000", "01.00"):
