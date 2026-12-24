@@ -243,3 +243,43 @@ The Uganda Capital Markets Authority's third-quarter 2026 bulletin lists approve
 8. **Cross-cutting:** third-party criticality, supply-chain inventory, recovery/exit plans, cyber resilience, privacy, audit and tested incident response.
 
 The 2026 AI-model governance and identity-policy runtime foundations committed to the repository are limited non-production slices; they do not establish regulatory compliance or production readiness.
+
+
+## 11. Primary-source verification refresh — 2026-12-24
+
+This section records additional primary-source facts verified during the current repository audit. It refines architecture and compliance research; it does not establish legal applicability, licensing or provider approval.
+
+### 11.1 Global AI adoption signal
+
+The Cambridge Centre for Alternative Finance's 2026 Global AI in Financial Services Report reports that classical machine learning is used by 75% of surveyed industry respondents, generative AI by 71%, and agentic AI is at some stage of adoption among 52%. It reports agentic AI adoption at 57% for fintechs and 45% for traditional financial institutions, with 23% of industry respondents scaling or transforming and 29% piloting. The report also indicates that current deployment is concentrated in internal operations, including process automation, data visualisation, software engineering and data/knowledge management.
+
+**ODEIQurbanOS implication:** prioritise controlled internal productivity, research assistance and operational workflows with explicit tool permissions, audit and human review. Do not infer that broad industry adoption validates autonomous portfolio or trading decisions. Source: Cambridge Judge Business School / CCAF, [2026 Global AI in Financial Services Report](https://www.jbs.cam.ac.uk/faculty-research/centres/alternative-finance/publications/2026-global-ai-in-financial-services-report/).
+
+### 11.2 Algorithmic trading supervisory focus
+
+ESMA's 26 February 2026 briefing identifies supervisory convergence topics under MiFID II including pre-trade controls, governance arrangements, testing frameworks, outsourcing and AI-related developments. MiFID II Article 17 describes controls for system resilience/capacity, thresholds and limits, erroneous-order prevention, market-integrity safeguards, business continuity, testing and monitoring.
+
+**ODEIQurbanOS implication:** make pre-trade authorization independent of strategies and AI; record algorithm/configuration versions; test order paths and failure modes; implement kill/suspend authority and resilient recovery before any live gateway is considered. Sources: [ESMA supervisory briefing (26 February 2026)](https://www.esma.europa.eu/press-news/esma-news/esma-issues-supervisory-briefing-algorithmic-trading) and [MiFID II Article 17](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifid-ii/article-17-algorithmic-trading).
+
+### 11.3 Market-data licensing applies to AI and derived use
+
+The London Stock Exchange's 2026 Market Data Policy Guidelines state that licensing policy applies regardless of the technology used to process data. The guidance identifies derived-data creation, real-time data use in trading and non-trading applications, redistribution and AI-related use as licensable use cases. It discusses technical entitlement controls, unique user/device scope, monitoring and audit, and restrictions relevant to third-party AI systems. CME Group's derived-data programme similarly requires customers to scope data sources, datasets, derived works and distribution and to execute the appropriate agreement.
+
+**ODEIQurbanOS implication:** implement purpose-specific rights for display, non-display, derived analytics, redistribution, model training/inference and third-party processing. Store agreement/product identifiers, permitted users/devices, geography, effective dates, retention, evidence and usage metering. Never infer AI/ML or redistribution permission from ordinary API access. Sources: [LSE Market Data Policy Guidelines 2026](https://docs.londonstockexchange.com/sites/default/files/documents/market-data-policy-guidelines-2026_1.pdf) and [CME Group Derived Data](https://www.cmegroup.com/market-data/browse-data/derived-data.html).
+
+### 11.4 Uganda regulated-activity perimeter
+
+Section 50 of Uganda's Capital Markets Authority Act lists capacities requiring approval under the Act, including stock broker, dealer, commodities exchange/broker, investment adviser, fund manager, custodian, underwriter and market adviser. Whether any ODEIQurbanOS feature falls within a regulated activity depends on the actual entity, service, customer, instrument, funds/assets flow and operating model; a software platform label does not resolve that question.
+
+**ODEIQurbanOS implication:** maintain a feature-by-feature Uganda legal-perimeter assessment and obtain qualified local advice and CMA engagement where appropriate before offering regulated services. Keep dealing, investment advice, fund management, custody and live order routing disabled until their specific legal and operational gates are satisfied. Source: [Capital Markets Authority Act, section 50 (ULII)](https://ulii.org/en/akn/ug/act/statute/1996/1/eng%402023-12-31).
+
+### 11.5 Research conclusions translated into engineering controls
+
+| Research evidence | Engineering requirement | Verification artifact |
+|---|---|---|
+| Agentic AI adoption is rising, but governance and operational risks remain | Least-privilege tools, human approval boundaries, model inventory and audit | AI governance tests, tool-policy tests, incident records |
+| Algorithmic trading oversight emphasises controls, testing and resilience | Independent pre-trade risk, order thresholds, kill/suspend, versioned release and recovery | Risk decision contract, order-state tests, resilience evidence |
+| Market-data rights depend on use and distribution | Dataset-purpose entitlements including AI, derived data and redistribution | Licence registry, entitlement decisions, access/usage audit |
+| Uganda Act specifies approved market activities | Jurisdiction-by-feature release gate | Qualified legal assessment, CMA correspondence/approval where applicable |
+
+The global research baseline remains a research and architecture input. No provider, exchange, broker, legal entity, cloud stack or regulated operating model is selected or approved by this research refresh.
