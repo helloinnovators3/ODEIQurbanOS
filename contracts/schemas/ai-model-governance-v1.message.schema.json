@@ -1,0 +1,543 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odeiqurbanos.invalid/contracts/ai-model-governance/v1/message.schema.json",
+  "title": "ODEIQurbanOS AI model governance message v1",
+  "description": "Architecture-neutral AI model inventory, evaluation, approval, monitoring and incident evidence. No model execution or trading authority is defined.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "message_type": {
+      "enum": [
+        "ModelInventoryRecord",
+        "ModelEvaluation",
+        "ModelApproval",
+        "ModelMonitoringEvent",
+        "ModelIncident"
+      ]
+    },
+    "message_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tenant_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "enum": [
+        "development",
+        "test",
+        "paper-simulation"
+      ]
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "message_type",
+    "message_id",
+    "occurred_at",
+    "tenant_ref",
+    "workspace_ref",
+    "environment",
+    "correlation_id",
+    "payload"
+  ],
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "use_case": {
+          "enum": [
+            "research_assistance",
+            "signal_analysis",
+            "document_summarization",
+            "code_assistance",
+            "workflow_orchestration"
+          ]
+        },
+        "risk_tier": {
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "prohibited"
+          ]
+        },
+        "data_classification": {
+          "enum": [
+            "synthetic",
+            "public",
+            "licensed",
+            "confidential",
+            "personal",
+            "financial"
+          ]
+        },
+        "approved_environment": {
+          "enum": [
+            "development",
+            "test",
+            "paper-simulation"
+          ]
+        },
+        "human_owner_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "evaluation_required",
+            "approved",
+            "suspended",
+            "retired"
+          ]
+        },
+        "tool_permissions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "read_approved_research",
+              "read_synthetic_data",
+              "write_research_artifact"
+            ]
+          }
+        },
+        "forbidden_capabilities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "broker_access",
+              "direct_order_submission",
+              "risk_override",
+              "compliance_override",
+              "credential_access",
+              "payment_or_custody",
+              "policy_mutation"
+            ]
+          }
+        }
+      },
+      "required": [
+        "model_ref",
+        "version",
+        "provider_ref",
+        "model_digest",
+        "use_case",
+        "risk_tier",
+        "data_classification",
+        "approved_environment",
+        "human_owner_ref",
+        "status",
+        "tool_permissions",
+        "forbidden_capabilities"
+      ]
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "evaluation_suite_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evaluation_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "evaluated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evaluator_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metrics": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "metric": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "number"
+              },
+              "threshold": {
+                "type": "number"
+              },
+              "passed": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "metric",
+              "value",
+              "threshold",
+              "passed"
+            ]
+          }
+        },
+        "data_rights_verified": {
+          "const": true
+        },
+        "security_review_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "outcome": {
+          "enum": [
+            "pass",
+            "fail",
+            "conditional"
+          ]
+        }
+      },
+      "required": [
+        "model_ref",
+        "model_digest",
+        "evaluation_suite_ref",
+        "evaluation_digest",
+        "evaluated_at",
+        "evaluator_ref",
+        "metrics",
+        "data_rights_verified",
+        "security_review_ref",
+        "limitations",
+        "outcome"
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "evaluation_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "approver_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requester_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approved_use_case": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "test",
+            "paper-simulation"
+          ]
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "decision": {
+          "enum": [
+            "approved",
+            "rejected",
+            "suspended"
+          ]
+        }
+      },
+      "required": [
+        "model_ref",
+        "model_digest",
+        "evaluation_digest",
+        "approver_ref",
+        "requester_ref",
+        "approval_ref",
+        "approved_use_case",
+        "environment",
+        "expires_at",
+        "decision"
+      ]
+    },
+    "monitoring": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "window_start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "window_end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "drift_detected": {
+          "type": "boolean"
+        },
+        "data_quality_passed": {
+          "type": "boolean"
+        },
+        "policy_violations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "human_review_required": {
+          "type": "boolean"
+        },
+        "action": {
+          "enum": [
+            "continue",
+            "restrict",
+            "suspend",
+            "rollback"
+          ]
+        }
+      },
+      "required": [
+        "model_ref",
+        "model_digest",
+        "window_start",
+        "window_end",
+        "drift_detected",
+        "data_quality_passed",
+        "policy_violations",
+        "human_review_required",
+        "action"
+      ]
+    },
+    "incident": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "incident_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "critical"
+          ]
+        },
+        "category": {
+          "enum": [
+            "unsafe_output",
+            "data_leakage",
+            "unauthorized_tool_use",
+            "bias_or_fairness",
+            "drift",
+            "availability",
+            "third_party_failure",
+            "policy_bypass"
+          ]
+        },
+        "detected_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reported_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "containment": {
+          "enum": [
+            "none",
+            "restricted",
+            "suspended",
+            "rolled_back"
+          ]
+        },
+        "remediation_owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "open",
+            "investigating",
+            "contained",
+            "resolved"
+          ]
+        }
+      },
+      "required": [
+        "incident_ref",
+        "model_ref",
+        "model_digest",
+        "severity",
+        "category",
+        "detected_at",
+        "reported_by",
+        "containment",
+        "remediation_owner",
+        "status"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "ModelInventoryRecord"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/inventory"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "ModelEvaluation"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/evaluation"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "ModelApproval"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/approval"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "ModelMonitoringEvent"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/monitoring"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "ModelIncident"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/incident"
+          }
+        }
+      }
+    }
+  ]
+}
