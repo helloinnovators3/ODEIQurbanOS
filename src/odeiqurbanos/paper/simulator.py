@@ -67,9 +67,13 @@ def submit_paper_order(intent: dict, risk_decision: dict, *,
     if risk.get("account_scope_ref") != order.get("account_scope_ref"):
         raise PermissionError("risk decision account scope mismatch")
     try:
-        issued_at = datetime.fromisoformat(risk["issued_at"].replace("Z", "+00:00"))
-        expires_at = datetime.fromisoformat(risk["expires_at"].replace("Z", "+00:00"))
-    except (KeyError, TypeError, ValueError) as exc:
+        issued_raw = risk["issued_at"]
+        expires_raw = risk["expires_at"]
+        if not isinstance(issued_raw, str) or not isinstance(expires_raw, str):
+            raise ValueError("timestamps must be strings")
+        issued_at = datetime.fromisoformat(issued_raw.replace("Z", "+00:00"))
+        expires_at = datetime.fromisoformat(expires_raw.replace("Z", "+00:00"))
+    except (KeyError, TypeError, ValueError, AttributeError) as exc:
         raise PermissionError("risk decision timestamps are invalid") from exc
     now = datetime.now(timezone.utc)
     if issued_at.tzinfo is None or expires_at.tzinfo is None or issued_at > now or expires_at <= now:
