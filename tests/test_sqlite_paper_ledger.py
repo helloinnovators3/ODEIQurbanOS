@@ -2,6 +2,7 @@
 import copy
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from src.odeiqurbanos.ledger.sqlite_paper_ledger import SQLitePaperLedger
@@ -104,6 +105,17 @@ class SQLitePaperLedgerTests(unittest.TestCase):
         self.assertEqual(result["journal_count"], 2)
         self.assertTrue(result["is_balanced"])
         self.assertTrue(all(row["net_debit_less_credit"] == "0.00" for row in result["accounts"]))
+
+    def test_concurrent_exact_replays_post_only_once(self):
+        ledgers = [SQLitePaperLedger(self.path) for _ in range(6)]
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            results = list(pool.map(
+                lambda ledger: self.post(ledger=ledger), ledgers
+            ))
+        self.assertTrue(all(result == results[0] for result in results))
+        self.assertEqual(self.ledger.journal_count(
+            tenant_ref="tenant-a", workspace_ref="workspace-a"
+        ), 1)
 
     def test_rejects_in_memory_database(self):
         with self.assertRaisesRegex(ValueError, "file-backed"):
