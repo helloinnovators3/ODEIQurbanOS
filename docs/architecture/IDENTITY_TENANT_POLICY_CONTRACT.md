@@ -115,3 +115,8 @@ An autonomous agent acts only through a registered service identity with a bound
 This is a contract and test baseline, not an implemented identity provider, ODEI ID connector, session service, policy engine, role manager, approval workflow or audit platform. No legal entity, jurisdiction policy, role matrix, MFA provider, token standard, cryptographic key service or production architecture is selected. Production authorization requires security and product-owner approval plus independent risk/compliance and operations acceptance.
 
 Module accounting remains unchanged until actual functionality is merged and passes the relevant acceptance criteria.
+
+
+## 11. Machine-readable v1 package
+
+The [contracts package](../../contracts/README.md) contains the versioned JSON Schema, synthetic fixtures and conformance tests. Production adapters must validate trusted identity assertions and repeat authorization, expiry, scope, MFA, separation-of-duties and audit controls on the server. Passing these tests does not establish an ODEI ID integration or production identity service.
