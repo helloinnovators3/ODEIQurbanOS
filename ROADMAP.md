@@ -27,7 +27,7 @@
 - **Merged PR #158:** OQ-06 file-backed market-intelligence metadata registry with tenant/workspace-scoped identity, exact replay, changed-payload conflict detection, restart-safe reads and bounded listing. Metadata only; it does not ingest article bodies, verify data rights or grant licences.
 - **Merged PR #160:** OQ-20 paper-only settlement instruction lifecycle with independent approval, evidence-reference requirements, version checks and terminal-state controls. It records synthetic workflow state only; it does not transfer funds/assets or connect to payment infrastructure.
 
-These remain non-production technical foundations. The formal 24-module register remains 0/24 production-complete, 0 formally in progress and 24 remaining/blocked.
+These remain non-production technical foundations. PR #197 is merged with exact-head Python runtime, documentation and frontend E2E checks passing. The current OQ-02 review branch adds a revocation check directly to audited authorization before policy evaluation, with fail-closed and audit regression tests; it is not merged or counted as module acceptance. The formal 24-module register remains 0/24 production-complete, 0 formally in progress and 24 remaining/blocked.
 
 | Workstream | Status | Evidence / exit criteria |
 |---|---|---|
