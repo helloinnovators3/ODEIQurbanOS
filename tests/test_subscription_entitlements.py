@@ -87,6 +87,16 @@ class SubscriptionEntitlementTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unsupported quota period"):
             self.evaluate(message)
 
+    def test_invalid_billing_account_and_requested_feature_fail_closed(self):
+        for field, value, pattern in (
+            ("billing_account_ref", [], "billing_account_ref"),
+            ("requested_feature", "", "requested_feature"),
+        ):
+            message = deepcopy(ALLOW)
+            message["payload"][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, pattern):
+                self.evaluate(message)
+
     def test_untrusted_environment_type_and_duplicate_quota_codes_fail_closed(self):
         message = deepcopy(ALLOW)
         message["environment"] = []
