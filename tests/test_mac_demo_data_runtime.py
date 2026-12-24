@@ -77,6 +77,23 @@ class DemoDataRuntimeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "development and test"):
             self.run_command(environment="production")
 
+    def test_policy_and_approval_callbacks_require_literal_true(self):
+        with self.assertRaisesRegex(PermissionError, "current policy"):
+            execute_demo_data_command(self.command, trusted_tenant_ref="tenant-a",
+                trusted_workspace_ref="workspace-a", authorize=lambda _: "allow",
+                approval_valid=lambda *_: True, synthetic_dataset_exists=lambda _: True, store=self.store)
+        with self.assertRaisesRegex(PermissionError, "independent approval"):
+            self.run_command(action="REMOVE", approval_ref="approval-independent",
+                expected_state_version=0)
+
+    def test_seed_dataset_callback_requires_literal_true(self):
+        cmd = {**self.command, "payload": {**self.command["payload"], "action": "SEED",
+            "dataset_ref": "fixture-synthetic-v1"}}
+        with self.assertRaisesRegex(ValueError, "known synthetic dataset"):
+            execute_demo_data_command(cmd, trusted_tenant_ref="tenant-a",
+                trusted_workspace_ref="workspace-a", authorize=lambda _: True,
+                approval_valid=lambda *_: True, synthetic_dataset_exists=lambda _: "yes", store=self.store)
+
     def test_policy_denial_fails_closed(self):
         with self.assertRaises(PermissionError):
             execute_demo_data_command(self.command, trusted_tenant_ref="tenant-a",
