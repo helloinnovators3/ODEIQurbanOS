@@ -24,6 +24,18 @@ def _positive_decimal(value: object, field: str) -> Decimal:
     return parsed
 
 
+def _nonnegative_decimal(value: object, field: str) -> Decimal:
+    if not isinstance(value, str) or not _DECIMAL.fullmatch(value):
+        raise ValueError(f"{field} must be a canonical decimal string")
+    try:
+        parsed = Decimal(value)
+    except InvalidOperation as exc:
+        raise ValueError(f"{field} is invalid") from exc
+    if not parsed.is_finite() or parsed < 0:
+        raise ValueError(f"{field} must be finite and non-negative")
+    return parsed
+
+
 def _timestamp(value: object, field: str) -> datetime:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{field} must be an ISO-8601 timestamp")
@@ -110,8 +122,10 @@ def value_paper_positions(projection: dict, marks: list[dict], *,
         mark = by_key.get(key)
         if mark is None:
             raise ValueError(f"missing valuation mark for {instrument}/{currency}")
-        quantity = _positive_decimal(position.get("quantity"), "position quantity")
-        average_cost = _positive_decimal(position.get("average_cost"), "average cost")
+        quantity = _nonnegative_decimal(position.get("quantity"), "position quantity")
+        average_cost = _nonnegative_decimal(position.get("average_cost"), "average cost")
+        if (quantity == 0) != (average_cost == 0):
+            raise ValueError("zero-quantity positions must have zero average cost")
         realized = Decimal(position.get("realized_pnl", "0"))
         if not realized.is_finite():
             raise ValueError("realized P&L must be finite")
