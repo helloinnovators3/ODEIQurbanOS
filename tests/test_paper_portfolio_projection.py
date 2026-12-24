@@ -70,5 +70,16 @@ class PaperPortfolioProjectionTests(unittest.TestCase):
             self.project(changed)
 
 
+    def test_position_retains_ordered_fill_and_source_event_provenance(self):
+        position = self.project()["positions"][0]
+        self.assertEqual(position["fill_refs"], ["fill-1", "fill-2", "fill-3"])
+        self.assertEqual(position["source_event_refs"], ["event-1", "event-2", "event-3"])
+
+    def test_projection_does_not_mutate_input_fills(self):
+        original = [{**fill} for fill in self.fills]
+        self.project(original)
+        self.assertEqual(original, self.fills)
+
+
 if __name__ == "__main__":
     unittest.main()
