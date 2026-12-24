@@ -2,7 +2,7 @@
 
 **Inventory source:** Supplied ODEIQurbanOS Version 1.0/2.0 platform blueprints.  
 **Register status:** 24 target modules transcribed; draft acceptance criteria and proposed dependencies are recorded separately; product-owner and architecture approval plus owner assignments remain pending.  
-**Last reconciled:** 2026-12-24 (including merged PRs #153–#158 and #160).
+**Last reconciled:** 2026-12-24 (including merged PRs #153–#161 and #163).
 
 ## Current counts
 
@@ -107,4 +107,4 @@ Additional OQ-05 technical evidence: a deterministic market-data entitlement eva
 **OQ-20 paper settlement lifecycle evidence (merged PR #160):** A deterministic paper-simulation-only state machine models draft, validation, independent approval, submission, settlement confirmation, failure and pre-submission cancellation. It enforces scoped identity fields, canonical positive decimal amounts, currency/date validation, optimistic version checks, unique event references and evidence-reference requirements. Evidence references are caller-supplied and not authenticated by this component. It does not transfer funds/assets, connect to payment rails, brokers, clearing or custody, or provide durable settlement operations. See [Paper Settlement Instruction Lifecycle Foundation](architecture/PAPER_SETTLEMENT_INSTRUCTION_LIFECYCLE_FOUNDATION.md). These are technical foundations only; formal OQ module status and acceptance counts remain unchanged.
 
 
-**OQ-20 SQLite persistence evidence (PR #163, validation pending):** A file-backed SQLite adapter adds transactional, tenant/workspace/account-scoped settlement instruction and append-only event persistence, exact create/transition replay, changed-payload rejection, optimistic version checks, restart-safe reads and bounded event listing. It is paper-simulation-only; external evidence and approver identifiers are recorded but not authenticated. It does not move funds/assets or integrate with payment, broker, clearing or custody infrastructure. See [SQLite Paper Settlement Store Foundation](architecture/SQLITE_PAPER_SETTLEMENT_STORE_FOUNDATION.md). Formal OQ-20 status remains Blocked.
+**OQ-20 SQLite persistence evidence (merged PR #163):** A file-backed SQLite adapter adds transactional, tenant/workspace/account-scoped settlement instruction and append-only event persistence, exact create/transition replay, changed-payload rejection, optimistic version checks, restart-safe reads and bounded event listing. It is paper-simulation-only; external evidence and approver identifiers are recorded but not authenticated. It does not move funds/assets or integrate with payment, broker, clearing or custody infrastructure. See [SQLite Paper Settlement Store Foundation](architecture/SQLITE_PAPER_SETTLEMENT_STORE_FOUNDATION.md). Formal OQ-20 status remains Blocked.
