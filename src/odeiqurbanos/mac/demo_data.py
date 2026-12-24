@@ -8,6 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import hashlib
 import json
+from threading import RLock
 from typing import Callable
 
 
@@ -34,13 +35,18 @@ class DemoCommandResult:
 
 
 class InMemoryDemoDataStore:
-    """Test-only state store; not durable or safe for concurrent processes."""
+    """Test-only state store with process-local atomic command serialization.
+
+    The lock prevents lost updates among threads sharing this object. It does
+    not coordinate processes, survive restarts, or provide durable transactions.
+    """
     def __init__(self) -> None:
         self.namespaces: dict[tuple[str, str, str], DemoNamespace] = {}
         self.idempotency: dict[tuple[str, str, str, str], tuple[str, DemoCommandResult]] = {}
+        self.lock = RLock()
 
 
-def execute_demo_data_command(command: dict, *, trusted_tenant_ref: str,
+def _execute_demo_data_command_locked(command: dict, *, trusted_tenant_ref: str,
                               trusted_workspace_ref: str,
                               authorize: Callable[[dict], bool],
                               approval_valid: Callable[[str, str], bool],
@@ -139,3 +145,25 @@ def execute_demo_data_command(command: dict, *, trusted_tenant_ref: str,
     store.namespaces[key] = updated
     store.idempotency[idem_key] = (command_digest, result)
     return result
+
+
+def execute_demo_data_command(command: dict, *, trusted_tenant_ref: str,
+                              trusted_workspace_ref: str,
+                              authorize: Callable[[dict], bool],
+                              approval_valid: Callable[[str, str], bool],
+                              synthetic_dataset_exists: Callable[[str], bool],
+                              store: InMemoryDemoDataStore) -> DemoCommandResult:
+    """Serialize commands sharing one in-memory store instance.
+
+    Production adapters must replace this process-local guarantee with a
+    database transaction and unique constraints.
+    """
+    if not isinstance(store, InMemoryDemoDataStore):
+        raise ValueError("an in-memory demo-data store is required")
+    with store.lock:
+        return _execute_demo_data_command_locked(
+            command, trusted_tenant_ref=trusted_tenant_ref,
+            trusted_workspace_ref=trusted_workspace_ref, authorize=authorize,
+            approval_valid=approval_valid,
+            synthetic_dataset_exists=synthetic_dataset_exists, store=store,
+        )
