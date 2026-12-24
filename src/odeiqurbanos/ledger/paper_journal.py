@@ -108,20 +108,32 @@ class InMemoryPaperLedger:
 def post_paper_journal(message: dict, *, tenant_ref: str, workspace_ref: str,
                        store: InMemoryPaperLedger) -> dict:
     """Validate and idempotently accept a synthetic journal without mutation of past entries."""
-    summary = validate_paper_journal(message, tenant_ref=tenant_ref, workspace_ref=workspace_ref)
-    payload = message["payload"]
+    if not isinstance(message, dict):
+        raise ValueError("journal message must be an object")
+    if message.get("tenant_ref") != tenant_ref or message.get("workspace_ref") != workspace_ref:
+        raise PermissionError("trusted tenant/workspace scope mismatch")
+    if message.get("environment") != "paper-simulation" or message.get("financial_domain") != "paper-simulation":
+        raise ValueError("ledger is restricted to paper-simulation financial domain")
+    idem = message.get("idempotency_key")
+    if not isinstance(idem, str) or not idem.strip():
+        raise ValueError("message identity and idempotency key are required")
     canonical = json.dumps(message, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
     scope = (tenant_ref, workspace_ref, "paper-simulation")
-    idem_key = (*scope, message["idempotency_key"])
-    source_key = (*scope, payload["source_event_ref"])
-    journal_key = (*scope, payload["journal_ref"])
+    idem_key = (*scope, idem)
 
+    # An existing idempotency key is compared before validating mutable payload
+    # fields, so changed replays consistently fail as conflicts, not as new journals.
     if idem_key in store.by_idempotency:
         prior_digest, prior = store.by_idempotency[idem_key]
         if prior_digest != digest:
             raise ValueError("idempotency key reused with changed journal payload")
         return deepcopy(prior)
+
+    summary = validate_paper_journal(message, tenant_ref=tenant_ref, workspace_ref=workspace_ref)
+    payload = message["payload"]
+    source_key = (*scope, payload["source_event_ref"])
+    journal_key = (*scope, payload["journal_ref"])
     if source_key in store.by_source:
         prior_digest, _ = store.by_source[source_key]
         if prior_digest != digest:
