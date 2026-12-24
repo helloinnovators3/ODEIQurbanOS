@@ -48,6 +48,24 @@ class SQLiteDemoDataStoreTests(unittest.TestCase):
         self.assertEqual(replay.namespace, first.namespace)
         self.assertEqual(replay.namespace.version, 1)
 
+    def test_replaying_older_command_does_not_roll_back_newer_namespace_state(self):
+        first = self.run_command()
+        hidden_command = {
+            **self.command, "payload": {**self.command["payload"],
+                "action": "HIDE", "expected_state_version": 1,
+                "idempotency_key": "hide-demo-key-00001"}
+        }
+        hidden = self.run_command(hidden_command)
+        replay = self.run_command()
+        current = self.store.get_namespace(
+            "demo", tenant_ref="tenant-a", workspace_ref="workspace-a"
+        )
+        self.assertTrue(replay.replayed)
+        self.assertEqual(replay.namespace, first.namespace)
+        self.assertFalse(hidden.namespace.visible)
+        self.assertFalse(current.visible)
+        self.assertEqual(current.version, 2)
+
     def test_concurrent_exact_replay_across_independent_connections(self):
         stores = [SQLiteDemoDataStore(self.path) for _ in range(8)]
         with ThreadPoolExecutor(max_workers=8) as pool:
