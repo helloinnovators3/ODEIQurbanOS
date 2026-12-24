@@ -6,9 +6,15 @@
 **Product baseline:** Supplied Version 1.0 blueprint plus mandatory Version 2.0 enhancements  
 **Document purpose:** Comprehensive, navigable target-state visual architecture and implementation map  
 **Status:** Target architecture and requirements; not evidence of implemented application functionality  
-**Last reconciled against repository:** 2026-12-12
+**Last reconciled against repository:** 2026-12-24
 
 > **Important status statement:** The repository currently documents 24 target modules. The verified application-module count is 0 built, 0 in progress and 24 remaining/blocked. MAC, MAD, environment synchronization, demo-data controls and autonomous application-test orchestration are requirements, not implemented product capabilities. This document must never be interpreted as proof of deployment or completed functionality.
+
+## 0. Latest implementation reconciliation — 24 December 2026
+
+The repository now contains additional non-production foundations for synthetic paper portfolio projection and explicit-mark valuation, including strict input validation, plus a read-only paper trial-balance projection scoped to one tenant, workspace, paper account and currency. The global ecosystem research addendum has also been refreshed with 2026 CCAF/IIF AI adoption research, ESMA algorithmic-trading supervision, DORA/EBA third-party risk and Uganda CMA licensing context.
+
+These remain technical foundations only. They do not change the formal module count: 0 production-complete modules, 0 formally in-progress modules and 24 remaining/blocked pending approved requirements, architecture, ownership and acceptance evidence. The in-memory trial balance is not a durable accounting service and does not infer normal account balances.
 
 ## 1. Project at a glance
 
