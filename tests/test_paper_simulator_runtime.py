@@ -60,6 +60,14 @@ class PaperSimulatorTests(unittest.TestCase):
         replay = self.submit()
         self.assertEqual(first, replay)
 
+    def test_rejects_changed_payload_reusing_same_idempotency_key(self):
+        self.submit()
+        intent = {**self.intent, "payload": {
+            **self.intent["payload"], "quantity": "3"
+        }}
+        with self.assertRaisesRegex(ValueError, "different order intent"):
+            self.submit(intent=intent)
+
     def test_rejects_duplicate_order_ref_with_new_idempotency_key(self):
         self.submit()
         intent = {**self.intent, "payload": {**self.intent["payload"], "idempotency_key": "paper-order-idempotency-0002"}}
