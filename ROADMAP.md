@@ -340,3 +340,14 @@ This is a non-production OQ-21 governance foundation, not a functioning commerci
 - [ ] Productionize endpoint registration, identity-bound tenant authorization, secret-manager key resolution/rotation, durable replay prevention, transactional inbox, retry/dead-letter queue, SSRF controls, rate limits, delivery observability, SDKs, OpenAPI docs and security/operational acceptance.
 
 This is an OQ-22 technical foundation only. It does not implement an HTTP server, outbound delivery worker, durable deduplication, credential lifecycle or production API gateway. Formal module accounting remains 0 production-complete / 0 formally in progress / 24 remaining and blocked.
+
+
+## OQ-22 webhook delivery lifecycle foundation — 2026-12-24
+
+- [x] Add a pure delivery lifecycle state machine: pending, in-flight, retry scheduled, delivered and dead-letter.
+- [x] Enforce bounded attempt counts, monotonic transition timestamps, future retry due times and explicit state transitions.
+- [x] Require operator reference and independent literal-true approval for dead-letter replay.
+- [x] Add regression tests and document at-least-once delivery and production infrastructure gaps.
+- [ ] Productionize durable transactional delivery/inbox storage, atomic claims, endpoint authorization, replay deduplication, retry scheduling/backoff/jitter, HTTP dispatch, TLS/SSRF controls, secret rotation, audit, monitoring and operational acceptance.
+
+This is a pure OQ-22 lifecycle foundation only. It does not dispatch webhooks, persist state or guarantee delivery. Formal module accounting remains 0 production-complete / 0 formally in progress / 24 remaining and blocked.
