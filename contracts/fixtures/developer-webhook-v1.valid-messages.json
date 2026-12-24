@@ -1,0 +1,32 @@
+{
+  "authenticated_context": {
+    "tenant_ref": "tenant-demo-001",
+    "workspace_ref": "workspace-research-001",
+    "environment": "test"
+  },
+  "messages": [
+    {
+      "schema_version": "1.0.0",
+      "message_type": "DeveloperWebhookDelivery",
+      "event_id": "evt.paper.order.accepted.0001",
+      "delivery_id": "dlv.paper.order.accepted.0001",
+      "occurred_at": "2026-12-24T10:00:00Z",
+      "delivered_at": "2026-12-24T10:00:02Z",
+      "api_version": "v1",
+      "event_type": "paper.order.accepted",
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-research-001",
+      "payload": {
+        "order_ref": "paper-order-001",
+        "status": "ACCEPTED",
+        "environment": "paper-simulation"
+      },
+      "signature": {
+        "algorithm": "hmac-sha256",
+        "key_id": "whsec_test_key_01",
+        "timestamp": "2026-12-24T10:00:02Z",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  ]
+}
