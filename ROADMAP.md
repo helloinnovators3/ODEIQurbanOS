@@ -362,3 +362,13 @@ This is a pure OQ-22 lifecycle foundation only. It does not dispatch webhooks, p
 - [ ] Productionize independent mark provenance, cross-account aggregation, FX/netting policy, margin/VaR/stress/liquidity, atomic exposure reservations, durable policy/audit, concurrency controls and OMS/portfolio integration.
 
 This is an OQ-18 paper-only policy foundation, not a production risk engine and not live-trading authorization. Formal module accounting remains 0 production-complete / 0 formally in progress / 24 remaining and blocked.
+
+
+## OQ-23 subscription entitlement contract — 2026-12-24
+
+- [x] Define versioned tenant/workspace-scoped subscription entitlement decision schema.
+- [x] Add synthetic active and past-due decision fixtures.
+- [x] Add fail-closed conformance checks for feature allowlists, subscription state, effective windows, grace-window consistency, quotas, evidence and authenticated scope.
+- [ ] Implement trusted billing-provider/ledger event ingestion, immutable subscription history, atomic quota enforcement, invoice/tax/dunning/reconciliation workflows and production authorization integration.
+
+This contract does not process payments or establish that a subscription is paid. OQ-23 remains a target module, not production complete.
