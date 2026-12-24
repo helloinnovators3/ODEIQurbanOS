@@ -442,3 +442,15 @@ A non-production, file-backed SQLite adapter now supplements the in-memory paper
 - [ ] Add authenticated evidence verification, durable event storage, settlement calendars/cutoffs, counterparty reconciliation, ledger integration, operational recovery and production authorization controls.
 
 This is a paper-simulation workflow only. It does not move funds or assets, call payment rails, connect to a broker/clearing/custody system or authenticate caller-supplied evidence. It does not change formal OQ-20 module acceptance status.
+
+
+### OQ-20 SQLite paper settlement persistence foundation — 2026-12-24
+
+- [x] Persist paper settlement instructions in file-backed SQLite with WAL, FULL synchronous commits, foreign-key enforcement and bounded busy timeout.
+- [x] Persist append-only, versioned settlement lifecycle events under tenant/workspace/account scope.
+- [x] Enforce exact idempotent create/transition replay and reject changed-payload reuse.
+- [x] Enforce optimistic version checks, unique event references, independent approval requirements and evidence-reference requirements.
+- [x] Add restart-safe reads, bounded event listing, deterministic connection closure, tests and CI coverage.
+- [ ] Productionize authenticated approval/evidence verification, audit integrity, backup/recovery, counterparty reconciliation, settlement calendars/cutoffs, ledger integration and operational resilience.
+
+This remains synthetic paper-simulation persistence only. It does not transfer funds/assets, connect to payment rails or authenticate external evidence. PR #163 is pending validation; OQ-20 formal module status is unchanged.
