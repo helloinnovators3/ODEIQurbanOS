@@ -1,0 +1,94 @@
+{
+  "authenticated_context": {
+    "tenant_ref": "tenant-demo-001",
+    "workspace_ref": "workspace-demo-001"
+  },
+  "messages": [
+    {
+      "schema_version": "1.0.0",
+      "message_type": "SubscriptionEntitlementDecision",
+      "message_id": "subscription-decision-001",
+      "occurred_at": "2026-12-24T12:00:00Z",
+      "correlation_id": "billing-demo-001",
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-demo-001",
+      "environment": "test",
+      "actor_ref": "subscription-policy-demo",
+      "payload": {
+        "subscription_ref": "subscription-demo-001",
+        "plan_ref": "plan-professional",
+        "billing_account_ref": "billing-account-demo-001",
+        "subscription_status": "active",
+        "decision": "allow",
+        "requested_feature": "advanced_backtesting",
+        "permitted_features": [
+          "advanced_backtesting",
+          "paper_trading"
+        ],
+        "quotas": [
+          {
+            "quota_code": "concurrent_backtests",
+            "limit": 10,
+            "period": "concurrent"
+          },
+          {
+            "quota_code": "monthly_api_calls",
+            "limit": 100000,
+            "period": "month"
+          }
+        ],
+        "effective_from": "2026-12-01T00:00:00Z",
+        "effective_until": "2027-01-01T00:00:00Z",
+        "grace_until": null,
+        "geography": [
+          "UG"
+        ],
+        "evidence_refs": [
+          "synthetic-subscription-record-001",
+          "synthetic-plan-catalog-v1"
+        ],
+        "policy_version": "subscription-entitlements-v1",
+        "reason_codes": [
+          "active_subscription_feature_permitted"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_type": "SubscriptionEntitlementDecision",
+      "message_id": "subscription-decision-002",
+      "occurred_at": "2026-12-24T12:00:00Z",
+      "correlation_id": "billing-demo-002",
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-demo-001",
+      "environment": "test",
+      "actor_ref": "subscription-policy-demo",
+      "payload": {
+        "subscription_ref": "subscription-demo-002",
+        "plan_ref": "plan-starter",
+        "billing_account_ref": null,
+        "subscription_status": "past_due",
+        "decision": "deny",
+        "requested_feature": "institutional_white_label",
+        "permitted_features": [
+          "paper_trading"
+        ],
+        "quotas": [],
+        "effective_from": "2026-12-01T00:00:00Z",
+        "effective_until": "2027-01-01T00:00:00Z",
+        "grace_until": "2027-01-05T00:00:00Z",
+        "geography": [
+          "UG"
+        ],
+        "evidence_refs": [
+          "synthetic-subscription-record-002"
+        ],
+        "policy_version": "subscription-entitlements-v1",
+        "reason_codes": [
+          "feature_not_in_plan",
+          "payment_status_requires_review"
+        ]
+      }
+    }
+  ]
+}

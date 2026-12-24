@@ -70,3 +70,6 @@ Update this register and [ROADMAP.md](../ROADMAP.md) together. The detailed acce
 - **OQ-17:** synthetic position projection/valuation and explicit portfolio reconciliation snapshot adapters are present; no production portfolio service is accepted.
 - **OQ-19:** synthetic journal/trial-balance projection, explicit ledger snapshot adapter and paper-only reconciliation break disposition state machine are present; no durable production accounting service is accepted.
 - **OQ-21:** workspace-only paper strategy listing manifest and review lifecycle foundation is under PR #131; it does not provide public distribution, commercial marketplace or execution.
+
+
+Additional OQ-23 evidence: a versioned subscription entitlement decision schema, synthetic fixtures and fail-closed conformance tests are documented in [Subscription Entitlement Contract Foundation](architecture/SUBSCRIPTION_ENTITLEMENT_CONTRACT_FOUNDATION.md). This is a contract foundation only; the OQ-23 module remains unbuilt under the formal acceptance register.
