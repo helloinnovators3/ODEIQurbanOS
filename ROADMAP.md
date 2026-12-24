@@ -259,3 +259,12 @@ Update this roadmap and module register together whenever status changes. A modu
 - Added a versioned JSON Schema and five synthetic fixtures for indicator definitions, strategy versions, research signals, backtest runs and arbitrage opportunities.
 - Added standard-library conformance tests for warm-up/completed-bar semantics, future-event leakage, sandbox network/filesystem/secret/broker denial, AI provenance, immutable cost-model/seed inputs, quote freshness, entitlement and net-edge after costs.
 - No strategy runtime, AI execution, broker connectivity or live trading capability is enabled. This is executable contract conformance, not a production quant engine. Module accounting remains 0 built / 0 in progress / 24 remaining pending approved implementation and acceptance.
+
+
+## Post-merge verification — 2026-12-24
+
+- Merged PR #117 (MAC/MAD/demo-data/environment operations contract), #118 (machine-readable research-to-paper contract and fixtures), #119 (identity/tenant/policy contract and fixtures), #120 (portfolio/ledger/treasury separation contract and fixtures), and #121 (research/strategy/backtest reproducibility contract and fixtures). Dependabot PR #113 also upgraded the pinned `actions/setup-node` action to v7.2.0.
+- Main CI run [#308](https://github.com/helloinnovators3/ODEIQurbanOS/actions/runs/51531958326) passed after the merges: **169 Python unit tests**, documentation validation, and **12 Chromium/Playwright browser tests**.
+- Frontend browser coverage still tests the prototype and its 24 screens; it does not mark the 24 production modules Built.
+- Verified module accounting remains **0 built / 0 in progress / 24 remaining / 24 blocked** pending approved requirements, architecture, accountable owners and production acceptance evidence.
+- Repository administration remains outstanding: 117 branches currently report unprotected, including `main`; 0 rulesets; no open PRs after the above merges. Branch protection and branch deletion cannot be performed through the current connected integration.
