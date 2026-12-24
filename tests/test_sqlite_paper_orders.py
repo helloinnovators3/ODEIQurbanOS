@@ -114,5 +114,12 @@ class SQLitePaperOrderTests(unittest.TestCase):
             SQLitePaperOrderStore(":memory:")
 
 
+    def test_rejects_nonfinite_or_nonpositive_sqlite_timeout(self):
+        for timeout in (True, 0, -1, float("nan"), float("inf"), -float("inf")):
+            with self.subTest(timeout=timeout):
+                with self.assertRaisesRegex(ValueError, "finite and positive"):
+                    SQLitePaperOrderStore(self.path, timeout_seconds=timeout)
+
+
 if __name__ == "__main__":
     unittest.main()
