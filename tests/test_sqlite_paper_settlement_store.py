@@ -84,12 +84,10 @@ class SQLitePaperSettlementStoreTests(unittest.TestCase):
         with self.assertRaises(PermissionError):
             self.transition("APPROVE", 2, "approve-self",
                             approver_ref="operator-1", approval_ref="approval-1")
+        self.transition("APPROVE", 2, "approve-1",
+                        approver_ref="approver-2", approval_ref="approval-1")
         with self.assertRaisesRegex(ValueError, "SUBMIT requires"):
-            self.store.transition(
-                "settle-1", **self.scope, action="APPROVE", event_ref="event-2-approve",
-                idempotency_key="approve-1", actor_ref="operator-1",
-                reason="test", event_at="2026-12-24T10:02:00Z", expected_version=2,
-                approver_ref="approver-2", approval_ref="approval-1")
+            self.transition("SUBMIT", 3, "submit-no-evidence")
 
     def test_file_backed_only_and_bounded_event_listing(self):
         with self.assertRaisesRegex(ValueError, "file-backed"):
