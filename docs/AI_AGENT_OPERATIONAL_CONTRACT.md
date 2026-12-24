@@ -159,3 +159,14 @@ Until these decisions are approved, implement only framework-neutral contracts, 
 ## 13. Traceability to OQ-09 acceptance
 
 This contract elaborates the existing OQ-09 acceptance row. OQ-09 can be marked Built only when the approved scope is implemented, all applicable tests above pass, evidence is linked to a source revision and release, and independent security/risk/compliance acceptance is recorded. Documentation and prototype assistant surfaces do not count as implementation.
+
+
+## 11. Investment-services AI use-case governance
+
+For any AI feature that may be exposed to clients or influence investment, portfolio or other investment-service decisions, the implementation must additionally maintain a use-case record containing the business purpose, user population, jurisdiction, accountable owner, model/provider and version, data categories, autonomy level, decision influence and human-oversight route.
+
+Before release, the owner must document the applicable legal and product perimeter, complete risk-tiered testing for accuracy, misleading outputs, bias, privacy and robustness, approve the intended use, define prohibited use, and establish monitoring, incident escalation, user complaint handling, change control and retirement criteria. Customer-facing assistants must not imply that generated content is a personalized regulated recommendation unless the relevant service and permissions have been separately assessed and approved.
+
+Third-party and public AI tools require provider due diligence, approved data-egress controls and monitoring. Confidential, personal or licensed market data must not be sent to an external model without an approved legal basis, provider agreement and technical entitlement. Model outputs and retrieved content remain untrusted inputs; they cannot authorize trades, alter risk policy, bypass compliance or substitute for qualified human judgment.
+
+The use-case inventory and its evidence must be reviewable through OQ-04/MAC/MAD. The requirements are informed by ESMA's 1 December 2026 announcement of a 2027 Common Supervisory Action on AI use in investment services. The announcement is a supervisory work signal, not a standalone new rule; applicability depends on actual services, entity status and jurisdiction.

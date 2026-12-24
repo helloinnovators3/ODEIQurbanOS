@@ -367,3 +367,30 @@ Official source:
 - European Banking Authority, [Final Guidelines on the management of third-party risk (18 September 2026)](https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-its-final-guidelines-management-third-party-risk-delivering-more-proportionate-and)
 
 This research update does not establish legal applicability, compliance or provider approval. It does not change the module register or production module count.
+
+
+## 14. ESMA 2027 Common Supervisory Action on AI in investment services — announced 1 December 2026
+
+On 1 December 2026, ESMA announced that it and national competent authorities will conduct a Common Supervisory Action during 2027 examining firms' use of AI and other innovative technologies when providing investment services. The announced scope covers (1) AI use in investment services, including chatbots, virtual assistants and tools supporting investment or portfolio decisions; (2) governance and oversight, including accountability, approval, monitoring, staff training and oversight of third-party/public AI tools; and (3) risks and safeguards, including inaccurate or misleading outputs, bias and appropriate human oversight.
+
+**ODEIQurbanOS implications:**
+- Maintain a use-case inventory for each AI feature, recording whether it is internal support, customer-facing, research assistance, decision support or capable of influencing investment/portfolio decisions.
+- Bind each use case to an accountable business owner, model/provider, approved purpose, data classification, user population, jurisdiction and risk tier.
+- Require pre-deployment approval, testing, output monitoring, incident escalation, periodic reassessment and documented retirement/change control.
+- For customer-facing assistants, test misleading statements, unsupported performance claims, hallucinations, inappropriate personalization and escalation to qualified human staff.
+- For AI decision-support, preserve input/output provenance, model/version, retrieved evidence, user overrides and the independent control decisions that constrain downstream actions.
+- Maintain provider due diligence and controls for public or third-party AI tools; prohibit unauthorized disclosure of confidential, personal or licensed market data.
+- Define meaningful human oversight and intervention routes for use cases that may affect investment or portfolio decisions; an advisory label alone is not a control.
+- Ensure OQ-18 risk decisions, OQ-04 compliance controls and identity/permission checks remain independent of AI output.
+
+**Affected platform areas:** OQ-04 Compliance & Governance; OQ-09 AI Quant; OQ-17 Portfolio; OQ-18 Risk; OQ-22 Developer Platform; MAC/MAD model inventory, use-case approvals, incident evidence and monitoring; cross-cutting identity, privacy, third-party risk and audit.
+
+**Acceptance evidence:** AI use-case register; approved model/provider inventory; risk-tier and jurisdiction mapping; pre-deployment evaluation; accountable owner and human-oversight design; monitored production metrics; incident and complaint records; third-party due diligence; retrievable decision and change history.
+
+**Scope qualification:** ESMA's announcement describes a supervisory action planned for 2027. It is not itself a new standalone technical standard and does not establish that every ODEIQurbanOS use case or legal entity is subject to MiFID II. Applicability must be determined by actual services, entity status and jurisdiction.
+
+Official source:
+- European Securities and Markets Authority, [ESMA and national authorities examine the use of AI in investment services (1 December 2026)](https://www.esma.europa.eu/press-news/esma-news/esma-and-national-authorities-examine-use-ai-investment-services)
+
+Related global evidence:
+- The 2026 IIF-EY survey of 65 institutions across eight regions reports measurable AI benefits and describes more formal, layered governance accompanying adoption. See [IIF-EY, Financial Firms Accelerate AI Adoption as Experience Compounds (18 September 2026)](https://www.iif.com/About-Us/Press/View/ID/6724/Financial-Firms-Accelerate-AI-Adoption-as-Experience-Compounds).
