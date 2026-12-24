@@ -178,7 +178,7 @@ class SQLitePaperExposureReservationBook:
                 )
                 prior = connection.execute(
                     """
-                    SELECT command_digest, result_json
+                    SELECT command_digest, result_json, status
                     FROM paper_exposure_reservations
                     WHERE tenant_ref = ? AND workspace_ref = ? AND account_scope_ref = ?
                       AND idempotency_key = ?
@@ -189,6 +189,10 @@ class SQLitePaperExposureReservationBook:
                     if prior["command_digest"] != digest:
                         raise ValueError("idempotency key was already used for a different command")
                     result = json.loads(prior["result_json"])
+                    # Idempotency preserves the original decision evidence, but
+                    # the returned lifecycle status must reflect later expiry
+                    # or release transitions.
+                    result["status"] = prior["status"]
                     connection.execute("COMMIT")
                     return result
 
