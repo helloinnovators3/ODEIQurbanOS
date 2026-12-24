@@ -27,7 +27,7 @@
 | OQ-05 | Market Data Engine | Real-time and historical market data | Licensed providers and specialised market-data storage | Blocked | Version 1.0 §6 |
 | OQ-06 | Market Intelligence | News, economic events, sentiment and event classification | Market data and licensed sources | Blocked | Version 1.0 §6.2; [event contract foundation](architecture/MARKET_INTELLIGENCE_EVENT_CONTRACT_FOUNDATION.md) |
 | OQ-07 | Technical Analysis | Indicators, chart calculations and technical signals | Market data | Blocked | Version 1.0 §4/§6; [deterministic indicator foundation](architecture/TECHNICAL_INDICATORS_RUNTIME_FOUNDATION.md) |
-| OQ-08 | Quant Research Lab | Statistical analysis, experiments and mathematical models | Market data; research compute/runtime decisions | Blocked | Version 1.0 §4 |
+| OQ-08 | Quant Research Lab | Statistical analysis, experiments and mathematical models | Market data; research compute/runtime decisions | Blocked | Version 1.0 §4; [reproducible experiment manifest foundation](architecture/REPRODUCIBLE_EXPERIMENT_MANIFEST_FOUNDATION.md) |
 | OQ-09 | AI Quant Engine | AI-assisted analysis, research, reporting and monitoring | Data access, model governance and independent policy controls | Blocked | Version 1.0 §4/§8 |
 | OQ-10 | Strategy Studio | Visual, code-based and AI-assisted strategy creation | Identity, research/indicators and strategy validation | Blocked | Version 1.0 §4/§7 |
 | OQ-11 | Algorithmic Trading Engine | Signal processing and strategy execution orchestration | Strategy, market data and independent risk authorization | Blocked | Version 1.0 §4 |
@@ -91,3 +91,6 @@ Additional OQ-05 technical evidence: a deterministic market-data entitlement eva
 
 
 **OQ-07 technical evidence:** Pure research-only SMA, EMA and Wilder RSI calculations now consume strictly ordered, completed Decimal bars and reject bars after the decision cutoff. Warm-up periods are explicit. The runtime has no data-provider integration or execution authority and does not change OQ-07's formal Blocked status.
+
+
+**OQ-08 technical evidence:** The research-only experiment manifest validator binds exact dataset/strategy digests, rights-decision reference, engine version, full source commit, canonical parameter digest, random seed, environment and timestamps. It emits a deterministic reproducibility key but does not execute or persist experiments, verify licences, or authorize orders. Formal OQ-08 status remains Blocked.
