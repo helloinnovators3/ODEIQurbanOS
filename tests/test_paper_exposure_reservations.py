@@ -102,7 +102,10 @@ class PaperExposureReservationTests(unittest.TestCase):
         self.book.reserve(self.command(), **self.kwargs)
         later = self.now + timedelta(minutes=3)
         result = self.book.reserve(
-            self.command(reservation_ref="reservation-b", idempotency_key="idem-b"),
+            self.command(
+                reservation_ref="reservation-b", idempotency_key="idem-b",
+                expires_at=(later + timedelta(minutes=2)).isoformat(),
+            ),
             **(self.kwargs | {"now": later}),
         )
         self.assertEqual(result["status"], "RESERVED")
