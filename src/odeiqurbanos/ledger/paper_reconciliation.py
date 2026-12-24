@@ -9,8 +9,8 @@ from __future__ import annotations
 from decimal import Decimal, InvalidOperation
 import re
 
-_SIGNED = re.compile(r"^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$")
-_UNSIGNED = re.compile(r"^(0|[1-9][0-9]*)(\\.[0-9]+)?$")
+_SIGNED = re.compile(r"^-?(0|[1-9][0-9]*)(\.[0-9]+)?$")
+_UNSIGNED = re.compile(r"^(0|[1-9][0-9]*)(\.[0-9]+)?$")
 
 
 def _decimal(value: object, field: str, *, signed: bool = False) -> Decimal:
