@@ -455,11 +455,14 @@ This is a paper-simulation workflow only. It does not move funds or assets, call
 
 This remains synthetic paper-simulation persistence only. It does not transfer funds/assets, connect to payment rails or authenticate external evidence. PR #163 merged after Python runtime, documentation validation and frontend browser E2E checks passed; OQ-20 formal module status is unchanged.
 
-
 ## OQ-17 SQLite paper portfolio persistence — 2026-12-24
 
-- PR #165 adds a file-backed SQLite adapter for explicitly scoped synthetic paper fills, transactional append, scoped uniqueness, exact idempotent replay, changed-payload rejection and restart-safe reads.
-- Each candidate fill is validated together with the existing ordered fill history by the established long-only paper position projection before commit. Tests cover restart projection, replay, changed payload, duplicate identity, scope mismatch, short-sale rejection and bounded reads.
-- Python runtime CI passed, including the new OQ-17 test step. Documentation validation and frontend browser E2E checks are still pending; PR #165 remains open and must not be merged until all required checks pass.
-- This remains paper-only local persistence. It does not authenticate broker fills, fetch valuation marks, perform FX, post ledger journals, reconcile external accounts or access custody/live trading. Projection is bounded to 1,000 fills.
-- Formal module status remains Blocked; this is one active technical implementation stream, not production acceptance.
+- [x] Add a file-backed SQLite adapter for ordered synthetic paper fills and deterministic position projection.
+- [x] Enforce tenant/workspace/account-scoped fill, source-event and idempotency uniqueness.
+- [x] Use WAL, FULL synchronous commits, bounded busy timeout and transactional BEGIN IMMEDIATE writes.
+- [x] Validate the complete ordered fill history before append, preventing a sell from creating a short position.
+- [x] Enforce exact idempotent replay, changed-payload rejection, restart-safe reads and bounded listing.
+- [x] Add regression tests, package export, architecture documentation and Python runtime CI coverage.
+- [ ] Productionize authenticated fill provenance, authoritative snapshots, durable audit, backup/recovery, valuation/FX/corporate-action policy, ledger integration and operational acceptance.
+
+This is a synthetic paper portfolio persistence foundation only. It does not authenticate fills, fetch market data, convert FX, post ledger journals, execute orders, custody assets or connect to brokers. Formal OQ-17 module acceptance remains Blocked.
