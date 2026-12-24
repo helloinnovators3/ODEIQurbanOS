@@ -7,6 +7,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal, InvalidOperation, localcontext
+import re
 from typing import Iterable
 
 
@@ -44,7 +45,8 @@ def _decimal(value: object, field: str) -> Decimal:
         result = Decimal(value)
     except InvalidOperation as exc:
         raise ValueError(f"{field} must be a valid decimal string") from exc
-    if not result.is_finite() or result < 0 or str(result) != value:
+    if (not result.is_finite() or result < 0
+            or not re.fullmatch(r"(0|[1-9][0-9]*)(\.[0-9]+)?", value)):
         raise ValueError(f"{field} must be a canonical finite non-negative decimal")
     return result
 
@@ -61,7 +63,7 @@ def calculate_indicator(
     The returned series includes explicit None values during warm-up. Bars must
     be ordered oldest-to-newest, unique in event time and explicitly complete.
     """
-    if indicator not in {"SMA", "EMA", "RSI"}:
+    if not isinstance(indicator, str) or indicator not in {"SMA", "EMA", "RSI"}:
         raise ValueError("indicator must be SMA, EMA or RSI")
     if isinstance(period, bool) or not isinstance(period, int) or period < 1:
         raise ValueError("period must be a positive integer")
