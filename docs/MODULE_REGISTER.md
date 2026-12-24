@@ -76,3 +76,6 @@ Additional OQ-23 evidence: a versioned subscription entitlement decision schema,
 
 
 Additional OQ-01 evidence: the tenant/workspace lifecycle event schema, synthetic fixtures and conformance tests are documented in [Tenant and Workspace Lifecycle Contract Foundation](architecture/TENANT_WORKSPACE_LIFECYCLE_CONTRACT_FOUNDATION.md). This does not change the formal module status.
+
+
+Additional OQ-01 runtime evidence: the non-production tenant/workspace registry applies lifecycle transitions, tenant/workspace scope checks, scoped idempotency, optimistic concurrency, independent approval callbacks and audit-before-mutation. See [Tenant/Workspace Registry Runtime Foundation](architecture/TENANT_WORKSPACE_REGISTRY_RUNTIME_FOUNDATION.md). It is process-local/in-memory and does not change formal module counts.
