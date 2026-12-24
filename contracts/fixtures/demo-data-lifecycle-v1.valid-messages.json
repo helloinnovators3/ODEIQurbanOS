@@ -1,0 +1,104 @@
+{
+  "messages": [
+    {
+      "schema_version": "1.0.0",
+      "message_type": "DemoDataLifecycleCommand",
+      "message_id": "demo-cmd-001",
+      "occurred_at": "2026-12-24T12:00:00Z",
+      "correlation_id": "demo-flow-001",
+      "tenant_ref": "tenant-synthetic-001",
+      "workspace_ref": "workspace-synthetic-001",
+      "environment": "test",
+      "actor_ref": "mac-admin-001",
+      "payload": {
+        "command_ref": "cmd-on-001",
+        "action": "TURN_ON",
+        "namespace_ref": "demo-ns-001",
+        "dataset_ref": null,
+        "scope": "workspace",
+        "expected_state_version": 0,
+        "idempotency_key": "demo-on-key-0000001",
+        "policy_decision_ref": "policy-demo-001",
+        "approval_ref": null,
+        "reason": "Enable isolated synthetic demo data",
+        "synthetic_only": true,
+        "external_side_effects": false
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_type": "DemoDataLifecycleCommand",
+      "message_id": "demo-cmd-002",
+      "occurred_at": "2026-12-24T12:01:00Z",
+      "correlation_id": "demo-flow-001",
+      "tenant_ref": "tenant-synthetic-001",
+      "workspace_ref": "workspace-synthetic-001",
+      "environment": "test",
+      "actor_ref": "mac-admin-001",
+      "payload": {
+        "command_ref": "cmd-seed-001",
+        "action": "SEED",
+        "namespace_ref": "demo-ns-001",
+        "dataset_ref": "market-synthetic-v1",
+        "scope": "workspace",
+        "expected_state_version": 1,
+        "idempotency_key": "demo-seed-key-00001",
+        "policy_decision_ref": "policy-demo-002",
+        "approval_ref": null,
+        "reason": "Seed deterministic synthetic market fixtures",
+        "synthetic_only": true,
+        "external_side_effects": false
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_type": "DemoDataLifecycleCommand",
+      "message_id": "demo-cmd-003",
+      "occurred_at": "2026-12-24T12:02:00Z",
+      "correlation_id": "demo-flow-001",
+      "tenant_ref": "tenant-synthetic-001",
+      "workspace_ref": "workspace-synthetic-001",
+      "environment": "test",
+      "actor_ref": "mac-admin-001",
+      "payload": {
+        "command_ref": "cmd-reset-001",
+        "action": "RESET",
+        "namespace_ref": "demo-ns-001",
+        "dataset_ref": null,
+        "scope": "workspace",
+        "expected_state_version": 2,
+        "idempotency_key": "demo-reset-key-0001",
+        "policy_decision_ref": "policy-demo-003",
+        "approval_ref": "approval-independent-001",
+        "reason": "Reset isolated demo namespace after test run",
+        "synthetic_only": true,
+        "external_side_effects": false
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_type": "DemoDataLifecycleCommand",
+      "message_id": "demo-cmd-004",
+      "occurred_at": "2026-12-24T12:03:00Z",
+      "correlation_id": "demo-flow-001",
+      "tenant_ref": "tenant-synthetic-001",
+      "workspace_ref": "workspace-synthetic-001",
+      "environment": "test",
+      "actor_ref": "mac-admin-001",
+      "payload": {
+        "command_ref": "cmd-remove-001",
+        "action": "REMOVE",
+        "namespace_ref": "demo-ns-001",
+        "dataset_ref": null,
+        "scope": "workspace",
+        "expected_state_version": 3,
+        "idempotency_key": "demo-remove-key-0001",
+        "policy_decision_ref": "policy-demo-004",
+        "approval_ref": "approval-independent-002",
+        "reason": "Remove isolated demo namespace after retention window",
+        "synthetic_only": true,
+        "external_side_effects": false
+      }
+    }
+  ]
+}
