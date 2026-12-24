@@ -1,6 +1,7 @@
 """Tests for durable synthetic paper portfolio fill persistence."""
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from src.odeiqurbanos.portfolio.sqlite_paper_portfolio_store import SQLitePaperPortfolioStore
 
@@ -64,6 +65,17 @@ class SQLitePaperPortfolioStoreTests(unittest.TestCase):
             SQLitePaperPortfolioStore(":memory:")
         with self.assertRaisesRegex(ValueError,"between 1 and 10000"):
             self.store.list_fills(**self.scope,limit=0)
+
+
+    def test_concurrent_exact_replay_across_independent_connections(self):
+        other = SQLitePaperPortfolioStore(self.path)
+        def append(store):
+            return store.append_fill(self.buy, **self.scope, idempotency_key="shared-key")
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            first = pool.submit(append, self.store)
+            second = pool.submit(append, other)
+            self.assertEqual(first.result(timeout=10), second.result(timeout=10))
+        self.assertEqual(len(self.store.list_fills(**self.scope)), 1)
 
     def test_input_is_not_mutated(self):
         original=dict(self.buy); self.append(original,"key-1")
