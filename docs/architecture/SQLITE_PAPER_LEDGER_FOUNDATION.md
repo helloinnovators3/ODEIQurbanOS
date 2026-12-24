@@ -44,3 +44,12 @@ python -m unittest tests.test_paper_ledger_runtime tests.test_sqlite_paper_ledge
 4. Add concurrency tests using independent processes and documented SQLite deployment assumptions.
 5. Define an approved accounting policy and authoritative account mapping before any broader integration.
 6. Keep formal OQ-19 production status blocked until all module acceptance criteria are satisfied.
+
+
+## SQLite busy-timeout validation
+
+The adapter requires a numeric, non-boolean, finite, positive busy-timeout
+value. Boolean, zero, negative, NaN and positive/negative infinity values are
+rejected during construction, before SQLite connection configuration.
+Automated regression tests cover these invalid boundaries.
+
