@@ -296,3 +296,6 @@ Update this roadmap and module register together whenever status changes. A modu
 - Calculates per-position market value and unrealized P&L plus market value totals by currency. It does not fetch market data, infer marks, convert FX or post to the ledger.
 - Added regression tests for valuation arithmetic, tenant/account isolation, freshness, future timestamps, missing/duplicate marks, timezone requirements and non-paper data.
 - This extends the OQ-17 technical foundation only. It does not change the evidence-backed module count: 0 production-complete / 0 formally in progress / 24 remaining and blocked.
+
+
+- [x] Preserve ordered fill and source-event references on each synthetic paper position so sequence-sensitive weighted-average-cost projections remain traceable; add regression tests for provenance ordering and input immutability. This does not authenticate fills or post accounting journals.
