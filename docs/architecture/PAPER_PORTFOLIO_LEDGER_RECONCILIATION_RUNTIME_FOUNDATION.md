@@ -6,7 +6,7 @@
 
 ## Implemented behavior
 
-`src/odeiqurbanos/ledger/paper_reconciliation.py` compares two caller-supplied snapshots using explicit source-balance mappings. Every mapping specifies both source references, currency, sign conventions and a policy version. Every currency requires an explicit decimal tolerance. Snapshots must share the same tenant, workspace, account scope, financial domain and exact as-of cut-off.
+`src/odeiqurbanos/ledger/paper_reconciliation.py` compares two caller-supplied snapshots using explicit source-balance mappings. Every mapping specifies both source references, currency, sign conventions and a policy version. Every currency requires an explicit decimal tolerance. Snapshots must share the same tenant, workspace, account scope, financial domain and exact as-of cut-off. Each cut-off must also parse as a timezone-aware ISO-8601 timestamp; malformed and timezone-naive values are rejected.
 
 The report returns matched comparisons or visible breaks with source references, normalized amounts, difference, tolerance and mapping-policy version. Inputs are not mutated. Decimal strings are used throughout; binary floating-point values, implicit FX, missing mappings, unknown references, duplicate mappings and cross-scope data are rejected.
 
