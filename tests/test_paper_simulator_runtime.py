@@ -66,6 +66,29 @@ class PaperSimulatorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "already exists"):
             self.submit(intent=intent)
 
+    def test_rejects_non_string_risk_timestamps(self):
+        risk = {**self.risk, "payload": {**self.risk["payload"], "issued_at": 123}}
+        with self.assertRaisesRegex(PermissionError, "timestamps are invalid"):
+            self.submit(risk=risk)
+
+    def test_rejects_naive_risk_timestamps(self):
+        risk = {**self.risk, "payload": {**self.risk["payload"],
+            "issued_at": "2026-12-24T00:00:00", "expires_at": "2099-12-31T00:00:00"}}
+        with self.assertRaisesRegex(PermissionError, "not currently valid"):
+            self.submit(risk=risk)
+
+    def test_rejects_future_issued_risk_decision(self):
+        risk = {**self.risk, "payload": {**self.risk["payload"],
+            "issued_at": "2099-01-01T00:00:00Z"}}
+        with self.assertRaisesRegex(PermissionError, "not currently valid"):
+            self.submit(risk=risk)
+
+    def test_rejects_expired_risk_decision(self):
+        risk = {**self.risk, "payload": {**self.risk["payload"],
+            "issued_at": "2020-01-01T00:00:00Z", "expires_at": "2020-01-02T00:00:00Z"}}
+        with self.assertRaisesRegex(PermissionError, "not currently valid"):
+            self.submit(risk=risk)
+
     def test_rejects_invalid_quantity(self):
         intent = {**self.intent, "payload": {**self.intent["payload"], "quantity": "0"}}
         with self.assertRaisesRegex(ValueError, "positive"):
