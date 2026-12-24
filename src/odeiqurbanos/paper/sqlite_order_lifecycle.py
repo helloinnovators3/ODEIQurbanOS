@@ -251,3 +251,50 @@ class SQLitePaperOrderLifecycleStore:
                 (tenant_ref, workspace_ref, order_ref),
             ).fetchone()
         return int(row["count"])
+
+    def list_events(
+        self,
+        order_ref: str,
+        *,
+        tenant_ref: str,
+        workspace_ref: str,
+        limit: int = 100,
+        before_version: int | None = None,
+    ) -> list[dict[str, Any]]:
+        """Return a bounded, chronological event page in one exact tenant scope.
+
+        before_version is an exclusive version cursor. Results are returned
+        oldest-first within the selected page so callers can replay transitions.
+        A maximum page size of 500 bounds memory and database work.
+        """
+        for value, field in (
+            (order_ref, "order_ref"),
+            (tenant_ref, "tenant_ref"),
+            (workspace_ref, "workspace_ref"),
+        ):
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"{field} is required")
+        if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 500:
+            raise ValueError("limit must be an integer between 1 and 500")
+        if before_version is not None and (
+            isinstance(before_version, bool)
+            or not isinstance(before_version, int)
+            or before_version < 2
+        ):
+            raise ValueError("before_version must be an integer >= 2")
+
+        query = """
+            SELECT event_json FROM paper_order_lifecycle_events
+            WHERE tenant_ref = ? AND workspace_ref = ?
+              AND financial_domain = 'paper-simulation' AND order_ref = ?
+        """
+        parameters: list[Any] = [tenant_ref, workspace_ref, order_ref]
+        if before_version is not None:
+            query += " AND version < ?"
+            parameters.append(before_version)
+        query += " ORDER BY version DESC LIMIT ?"
+        parameters.append(limit)
+
+        with closing(self._connect()) as connection:
+            rows = connection.execute(query, parameters).fetchall()
+        return [json.loads(row["event_json"]) for row in reversed(rows)]
