@@ -97,3 +97,6 @@ Additional OQ-05 technical evidence: a deterministic market-data entitlement eva
 
 
 **OQ-18 SQLite reservation evidence:** [SQLite paper exposure reservation foundation](architecture/SQLITE_PAPER_EXPOSURE_RESERVATIONS.md) adds transactional file-backed reservation persistence, scoped uniqueness/idempotency, expiry, release and concurrent-connection limit enforcement. The caller-supplied baseline exposure and trusted scope still require authoritative authenticated upstream services; SQLite is not distributed HA or live authorization. OQ-18 remains Blocked and module counts remain 0/0/24.
+
+
+**2026-12-24 global research refresh:** [Global Ecosystem Research Refresh](research/GLOBAL_ECOSYSTEM_RESEARCH_REFRESH_2026-12-24.md) adds updated AI-agent governance, market-data AI/non-display licensing, algorithmic trading controls and Uganda sandbox perimeter evidence mapped to the complete OQ-01–OQ-24 target inventory. This is research evidence only; formal counts remain 0 built / 0 in progress / 24 remaining and blocked.
