@@ -51,6 +51,23 @@ class DemoDataRuntimeTests(unittest.TestCase):
                 trusted_workspace_ref="workspace-a", authorize=lambda _: True,
                 approval_valid=lambda *_: True, synthetic_dataset_exists=lambda _: True, store=self.store)
 
+    def test_unhashable_enum_values_fail_with_validation_errors(self):
+        for overrides, message in (
+            ({"action": []}, "unsupported demo-data action"),
+            ({"scope": {}}, "unsupported demo-data scope"),
+            ({"environment": []}, "development and test"),
+        ):
+            with self.subTest(overrides=overrides), self.assertRaisesRegex(ValueError, message):
+                self.run_command(**overrides)
+
+    def test_invalid_callbacks_and_negative_state_version_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "must be callable"):
+            execute_demo_data_command(self.command, trusted_tenant_ref="tenant-a",
+                trusted_workspace_ref="workspace-a", authorize=None,
+                approval_valid=lambda *_: True, synthetic_dataset_exists=lambda _: True, store=self.store)
+        with self.assertRaisesRegex(ValueError, "non-negative integer"):
+            self.run_command(expected_state_version=-1)
+
     def test_tenant_workspace_and_environment_are_restricted(self):
         cmd = {**self.command, "tenant_ref": "tenant-b"}
         with self.assertRaisesRegex(ValueError, "trusted tenant/workspace"):
