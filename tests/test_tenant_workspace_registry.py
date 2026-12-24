@@ -58,7 +58,7 @@ class TenantWorkspaceRegistryTests(unittest.TestCase):
     def test_changed_payload_cannot_reuse_idempotency_key(self):
         self.activate_tenant()
         changed = event()
-        changed["reason"] = "Changed event reason"
+        changed["payload"]["reason"] = "Changed event reason"
         with self.assertRaisesRegex(ValueError, "reused with changed"):
             self.apply_event(changed)
 
