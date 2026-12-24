@@ -1,6 +1,6 @@
 # ODEIQurbanOS Roadmap
 
-**Last audited:** 2026-12-23 (global ecosystem research and repository baseline review; see [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8) for the live administration audit)  
+**Last audited:** 2026-12-24 (global ecosystem regulatory/data-rights research refresh, module register reconciliation and source-blueprint provenance re-verification; see [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8) and [Issue #35](https://github.com/helloinnovators3/ODEIQurbanOS/issues/35))  
 **Product baseline:** Supplied Version 1.0 and Version 2.0 blueprints are now recorded in `docs/blueprints/`.  
 **Current phase:** Frontend information architecture and UX prototype established; global ecosystem research and parallel delivery decomposition documented; production frontend stack and application implementation remain gated by requirements review and a separate architecture decision.  
 **Active repository-administration item:** [Issue #8 — protect `main` and clean up merged work branches](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8).
