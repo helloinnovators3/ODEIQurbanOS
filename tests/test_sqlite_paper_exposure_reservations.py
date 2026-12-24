@@ -107,7 +107,7 @@ class SQLitePaperExposureReservationTests(unittest.TestCase):
 
     def test_release_is_scoped_and_idempotent(self):
         self.reserve()
-        with self.assertRaises(PermissionError):
+        with self.assertRaises(KeyError):
             self.book.release(
                 "reservation-a", **(self.scope() | {
                     "trusted_tenant_ref": "tenant-other", "release_ref": "release-a"
