@@ -6,6 +6,8 @@ repository and callbacks with transactional durable infrastructure before use.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import hashlib
+import json
 from typing import Callable
 
 
@@ -35,7 +37,7 @@ class InMemoryDemoDataStore:
     """Test-only state store; not durable or safe for concurrent processes."""
     def __init__(self) -> None:
         self.namespaces: dict[tuple[str, str, str], DemoNamespace] = {}
-        self.idempotency: dict[tuple[str, str, str, str], DemoCommandResult] = {}
+        self.idempotency: dict[tuple[str, str, str, str], tuple[str, DemoCommandResult]] = {}
 
 
 def execute_demo_data_command(command: dict, *, trusted_tenant_ref: str,
@@ -45,13 +47,22 @@ def execute_demo_data_command(command: dict, *, trusted_tenant_ref: str,
                               synthetic_dataset_exists: Callable[[str], bool],
                               store: InMemoryDemoDataStore) -> DemoCommandResult:
     """Apply one scoped command; no external side effects or real-data access."""
+    if not isinstance(command, dict):
+        raise ValueError("demo-data command must be an object")
+    if not isinstance(store, InMemoryDemoDataStore):
+        raise ValueError("an in-memory demo-data store is required")
+    if not all(isinstance(value, str) and value.strip() for value in
+               (trusted_tenant_ref, trusted_workspace_ref)):
+        raise ValueError("trusted tenant and workspace are required")
     if command.get("environment") not in {"development", "test"}:
         raise ValueError("demo data is restricted to development and test")
     if command.get("tenant_ref") != trusted_tenant_ref or command.get("workspace_ref") != trusted_workspace_ref:
         raise ValueError("command does not match trusted tenant/workspace")
     if command.get("synthetic_only") is not True or command.get("external_side_effects") is not False:
         raise ValueError("demo data must be synthetic-only with no external side effects")
-    payload = command.get("payload", {})
+    payload = command.get("payload")
+    if not isinstance(payload, dict):
+        raise ValueError("demo-data command payload must be an object")
     action = payload.get("action")
     if action not in ACTIONS:
         raise ValueError("unsupported demo-data action")
@@ -62,6 +73,8 @@ def execute_demo_data_command(command: dict, *, trusted_tenant_ref: str,
         raise ValueError("idempotency key or reason is too short")
     if payload.get("scope") not in {"workspace", "tenant"}:
         raise ValueError("unsupported demo-data scope")
+    if not isinstance(payload.get("namespace_ref"), str) or not payload["namespace_ref"].strip():
+        raise ValueError("namespace reference is required")
     if not isinstance(payload.get("expected_state_version"), int) or isinstance(payload.get("expected_state_version"), bool):
         raise ValueError("expected state version must be an integer")
     if not authorize(command):
@@ -79,8 +92,19 @@ def execute_demo_data_command(command: dict, *, trusted_tenant_ref: str,
     workspace = trusted_workspace_ref if payload["scope"] == "workspace" else "*"
     key = (tenant, workspace, payload["namespace_ref"])
     idem_key = (*key, payload["idempotency_key"])
+    try:
+        canonical_command = json.dumps(
+            command, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+            allow_nan=False,
+        )
+    except (TypeError, ValueError) as exc:
+        raise ValueError("demo-data command must contain only canonical JSON values") from exc
+    command_digest = hashlib.sha256(canonical_command.encode("utf-8")).hexdigest()
     if idem_key in store.idempotency:
-        return DemoCommandResult(store.idempotency[idem_key].namespace, replayed=True)
+        prior_digest, prior_result = store.idempotency[idem_key]
+        if prior_digest != command_digest:
+            raise ValueError("idempotency key reused with changed demo-data command")
+        return DemoCommandResult(prior_result.namespace, replayed=True)
 
     current = store.namespaces.get(key) or DemoNamespace(tenant, workspace, payload["namespace_ref"])
     if current.removed:
@@ -107,5 +131,5 @@ def execute_demo_data_command(command: dict, *, trusted_tenant_ref: str,
     updated = DemoNamespace(**{**current.__dict__, **changes, "version": current.version + 1})
     result = DemoCommandResult(updated)
     store.namespaces[key] = updated
-    store.idempotency[idem_key] = result
+    store.idempotency[idem_key] = (command_digest, result)
     return result
