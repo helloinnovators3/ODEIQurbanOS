@@ -2,6 +2,8 @@
 from copy import deepcopy
 import tempfile
 import unittest
+from contextlib import closing
+from unittest.mock import patch
 from pathlib import Path
 
 from src.odeiqurbanos.research.experiment_manifest import canonical_parameters_digest
@@ -126,6 +128,26 @@ class SQLiteExperimentRegistryTests(unittest.TestCase):
                 trusted_workspace_ref="workspace-001",
             )
         )
+
+    def test_read_operation_closes_sqlite_connection(self):
+        self.register()
+        with patch(
+            "src.odeiqurbanos.research.experiment_registry.closing",
+            wraps=closing,
+        ) as close_context:
+            result = self.registry.get_manifest(
+                "experiment-001",
+                trusted_tenant_ref="tenant-001",
+                trusted_workspace_ref="workspace-001",
+            )
+        self.assertEqual(result, self.manifest)
+        self.assertEqual(close_context.call_count, 1)
+
+    def test_invalid_timeout_values_are_rejected(self):
+        for value in (True, False, 0, -1, float("nan"), float("inf"), "1"):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError, "finite positive"):
+                    SQLiteExperimentRegistry(self.database, timeout_seconds=value)
 
     def test_memory_database_is_rejected_to_avoid_false_durability_claim(self):
         with self.assertRaisesRegex(ValueError, "file-backed"):
