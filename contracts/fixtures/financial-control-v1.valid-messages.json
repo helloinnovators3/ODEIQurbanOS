@@ -71,7 +71,8 @@
           }
         ],
         "reversal_of": null
-      }
+      },
+      "idempotency_key": "idem-ledger-journal-001"
     },
     {
       "schema_version": "1.0.0",
