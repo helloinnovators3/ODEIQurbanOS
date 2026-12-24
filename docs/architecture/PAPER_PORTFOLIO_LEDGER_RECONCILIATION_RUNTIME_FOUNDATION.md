@@ -28,3 +28,15 @@ The public package export is `reconcile_paper_balances` from `src.odeiqurbanos.l
 ## Verification
 
 `tests/test_paper_portfolio_ledger_reconciliation.py` covers matching and breaks, explicit tolerances, tenant/workspace/account isolation, paper-only domain, cut-off equality, required sign conventions, mapping uniqueness, currency consistency, canonical decimal inputs and input immutability.
+
+
+## Explicit source snapshot adapters
+
+`src/odeiqurbanos/ledger/paper_reconciliation_snapshots.py` adds two caller-controlled adapters:
+
+- `build_paper_portfolio_valuation_snapshot` converts an existing `VALUED_PAPER` projection into balance rows using an explicit one-to-one mapping from instrument/currency pairs to balance references. It includes position market values only; it does not invent cash, liabilities or account semantics.
+- `build_paper_ledger_trial_balance_snapshot` converts a balanced `PROJECTED_PAPER_TRIAL_BALANCE` into signed balance rows using an explicit one-to-one mapping from ledger account references to balance references. The cut-off is supplied by the caller because the current trial-balance projection does not establish an as-of timestamp.
+
+Both adapters validate paper-only financial domain, trusted tenant/workspace/account scope, timezone-aware ISO-8601 cut-offs, unique and complete mappings, currencies and canonical decimal amounts. The ledger adapter preserves debit-minus-credit signs and does not infer normal-balance conventions. Callers must still supply approved cross-source reconciliation mappings and sign policies to `reconcile_paper_balances`.
+
+These adapters are deterministic transformations, not a durable snapshot service. They do not establish the provenance or freshness of upstream marks/journals, include cash or liabilities automatically, perform FX, post journals or close breaks.
