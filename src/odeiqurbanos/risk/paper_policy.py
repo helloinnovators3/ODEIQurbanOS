@@ -66,7 +66,8 @@ def evaluate_paper_risk(
     if intent.get("tenant_ref") != trusted_tenant_ref or intent.get("workspace_ref") != trusted_workspace_ref:
         reasons.append("TRUSTED_SCOPE_MISMATCH")
     provenance = intent.get("provenance")
-    if not isinstance(provenance, dict) or provenance.get("synthetic") is not True:
+    if (not isinstance(provenance, dict) or provenance.get("synthetic") is not True
+            or not isinstance(provenance.get("source"), str) or not provenance.get("source").strip()):
         reasons.append("SYNTHETIC_PROVENANCE_REQUIRED")
 
     digest = payload.get("intent_digest")
@@ -89,7 +90,7 @@ def evaluate_paper_risk(
 
     if payload.get("side") not in {"buy", "sell"}:
         reasons.append("INVALID_ORDER_SIDE")
-    if payload.get("order_type", "limit") != "limit":
+    if payload.get("order_type") != "limit":
         reasons.append("REFERENCE_PRICE_REQUIRED")
 
     try:
@@ -108,6 +109,9 @@ def evaluate_paper_risk(
         reasons.append("MAX_ORDER_QUANTITY_EXCEEDED")
     if quantity is not None and price is not None and max_notional is not None and quantity * price > max_notional:
         reasons.append("MAX_ORDER_NOTIONAL_EXCEEDED")
+
+    if not isinstance(policy.get("policy_version"), str) or not policy["policy_version"].strip():
+        reasons.append("POLICY_VERSION_REQUIRED")
 
     outcome = "APPROVE_PAPER" if not reasons else "REJECT"
     issued_at = current.isoformat().replace("+00:00", "Z")
