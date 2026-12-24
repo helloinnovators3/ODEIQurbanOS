@@ -1,0 +1,881 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odeiqurbanos.invalid/contracts/research-paper/v1/message.schema.json",
+  "title": "ODEIQurbanOS research-to-paper-trading message v1",
+  "description": "Language- and transport-neutral contract for synthetic research and paper simulation only. No live execution or real-funds capabilities.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "message_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "message_type": {
+      "enum": [
+        "MarketDataObservation",
+        "ResearchDatasetSnapshot",
+        "PaperOrderIntent",
+        "IndependentRiskDecision",
+        "PaperOrderLifecycle",
+        "PaperFill",
+        "PaperLedgerPosting"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "causation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tenant_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "enum": [
+        "development",
+        "test",
+        "paper-simulation"
+      ]
+    },
+    "actor_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data_classification": {
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_record_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "transformation_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "synthetic": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "synthetic"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "message_id",
+    "message_type",
+    "occurred_at",
+    "recorded_at",
+    "correlation_id",
+    "causation_id",
+    "tenant_ref",
+    "workspace_ref",
+    "environment",
+    "actor_ref",
+    "data_classification",
+    "provenance",
+    "payload"
+  ],
+  "$defs": {
+    "decimal": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "instrument": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instrument_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asset_class": {
+          "enum": [
+            "equity",
+            "fx",
+            "future",
+            "option",
+            "crypto",
+            "bond",
+            "index",
+            "other"
+          ]
+        },
+        "venue_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote_currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "price_precision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        },
+        "quantity_precision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 18
+        }
+      },
+      "required": [
+        "instrument_ref",
+        "asset_class",
+        "venue_ref",
+        "symbol",
+        "quote_currency",
+        "price_precision",
+        "quantity_precision"
+      ]
+    },
+    "market_data_observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "instrument": {
+          "$ref": "#/$defs/instrument"
+        },
+        "observation_type": {
+          "enum": [
+            "trade",
+            "quote",
+            "bar",
+            "reference",
+            "synthetic"
+          ]
+        },
+        "event_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "receive_time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "price": {
+          "$ref": "#/$defs/decimal"
+        },
+        "quantity": {
+          "$ref": "#/$defs/decimal"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "dataset_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quality_flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "stale",
+              "delayed",
+              "corrected",
+              "duplicate",
+              "out_of_order",
+              "incomplete",
+              "invalid"
+            ]
+          }
+        },
+        "synthetic": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "instrument",
+        "observation_type",
+        "event_time",
+        "receive_time",
+        "price",
+        "currency",
+        "dataset_version",
+        "quality_flags",
+        "synthetic"
+      ]
+    },
+    "research_dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dataset_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "instrument_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "window_start": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "window_end": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_classification": {
+          "enum": [
+            "synthetic",
+            "licensed",
+            "public"
+          ]
+        },
+        "generator_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "seed": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "transformation_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "dataset_ref",
+        "version",
+        "content_digest",
+        "instrument_refs",
+        "window_start",
+        "window_end",
+        "timezone",
+        "source_classification",
+        "generator_version",
+        "seed",
+        "transformation_version"
+      ]
+    },
+    "order_intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "intent_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "intent_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "account_scope_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instrument_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "side": {
+          "enum": [
+            "buy",
+            "sell"
+          ]
+        },
+        "quantity": {
+          "$ref": "#/$defs/decimal"
+        },
+        "order_type": {
+          "enum": [
+            "market",
+            "limit",
+            "stop",
+            "stop_limit"
+          ]
+        },
+        "limit_price": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "strategy_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strategy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time_in_force": {
+          "enum": [
+            "day",
+            "gtc",
+            "ioc",
+            "fok"
+          ]
+        },
+        "environment": {
+          "const": "paper-simulation"
+        }
+      },
+      "required": [
+        "intent_ref",
+        "intent_digest",
+        "account_scope_ref",
+        "instrument_ref",
+        "side",
+        "quantity",
+        "order_type",
+        "limit_price",
+        "strategy_ref",
+        "strategy_version",
+        "dataset_ref",
+        "time_in_force",
+        "environment"
+      ]
+    },
+    "risk_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decision_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "intent_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "account_scope_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "enum": [
+            "APPROVE_PAPER",
+            "REJECT",
+            "REVIEW_REQUIRED"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "nonce": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk_service_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audit_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "decision_ref",
+        "policy_version",
+        "intent_digest",
+        "account_scope_ref",
+        "outcome",
+        "reason_codes",
+        "issued_at",
+        "expires_at",
+        "nonce",
+        "risk_service_ref",
+        "audit_ref"
+      ]
+    },
+    "paper_order": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "order_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "client_order_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "intent_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "intent_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "risk_decision_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk_nonce": {
+          "type": "string",
+          "minLength": 1
+        },
+        "account_scope_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instrument_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "side": {
+          "enum": [
+            "buy",
+            "sell"
+          ]
+        },
+        "quantity": {
+          "$ref": "#/$defs/decimal"
+        },
+        "filled_quantity": {
+          "$ref": "#/$defs/decimal"
+        },
+        "state": {
+          "enum": [
+            "RECEIVED",
+            "VALIDATED",
+            "RISK_APPROVED",
+            "ACCEPTED",
+            "PARTIALLY_FILLED",
+            "FILLED",
+            "CANCEL_PENDING",
+            "CANCELLED",
+            "REJECTED",
+            "EXPIRED",
+            "REVIEW_REQUIRED",
+            "ERROR_RECONCILIATION_REQUIRED"
+          ]
+        },
+        "environment": {
+          "const": "paper-simulation"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "order_ref",
+        "client_order_ref",
+        "intent_ref",
+        "intent_digest",
+        "risk_decision_ref",
+        "risk_nonce",
+        "account_scope_ref",
+        "instrument_ref",
+        "side",
+        "quantity",
+        "filled_quantity",
+        "state",
+        "environment",
+        "idempotency_key"
+      ]
+    },
+    "paper_fill": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fill_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "order_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instrument_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "side": {
+          "enum": [
+            "buy",
+            "sell"
+          ]
+        },
+        "quantity": {
+          "$ref": "#/$defs/decimal"
+        },
+        "execution_price": {
+          "$ref": "#/$defs/decimal"
+        },
+        "fee": {
+          "$ref": "#/$defs/decimal"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "simulator_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scenario_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_time": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "fill_ref",
+        "order_ref",
+        "instrument_ref",
+        "side",
+        "quantity",
+        "execution_price",
+        "fee",
+        "currency",
+        "simulator_ref",
+        "scenario_ref",
+        "event_time"
+      ]
+    },
+    "ledger_posting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "posting_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_fill_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "account_scope_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "posting_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "entries": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "account_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "side": {
+                "enum": [
+                  "debit",
+                  "credit"
+                ]
+              },
+              "amount": {
+                "$ref": "#/$defs/decimal"
+              }
+            },
+            "required": [
+              "account_ref",
+              "side",
+              "amount"
+            ]
+          }
+        },
+        "reversal_of": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "posting_ref",
+        "source_fill_ref",
+        "account_scope_ref",
+        "currency",
+        "posting_date",
+        "entries",
+        "reversal_of"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "MarketDataObservation"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/market_data_observation"
+          },
+          "provenance": {
+            "properties": {
+              "synthetic": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "ResearchDatasetSnapshot"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/research_dataset"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "PaperOrderIntent"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "idempotency_key"
+        ],
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/order_intent"
+          },
+          "environment": {
+            "const": "paper-simulation"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "IndependentRiskDecision"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/risk_decision"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "PaperOrderLifecycle"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "idempotency_key"
+        ],
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/paper_order"
+          },
+          "environment": {
+            "const": "paper-simulation"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "PaperFill"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/paper_fill"
+          },
+          "environment": {
+            "const": "paper-simulation"
+          },
+          "provenance": {
+            "properties": {
+              "synthetic": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "PaperLedgerPosting"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "idempotency_key"
+        ],
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/ledger_posting"
+          },
+          "environment": {
+            "const": "paper-simulation"
+          },
+          "provenance": {
+            "properties": {
+              "synthetic": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

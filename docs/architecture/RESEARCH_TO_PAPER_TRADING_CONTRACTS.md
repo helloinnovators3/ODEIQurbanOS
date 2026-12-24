@@ -165,3 +165,10 @@ Live order submission, broker/exchange credentials or live routing; customer dep
 This contract supports parallel synthetic-fixture design, test-case development and architecture review. It does not mark any OQ module Built or In Progress. Counts remain **0 built / 0 in progress / 24 remaining** until approved application functionality is implemented, merged and accepted under [MODULE_ACCEPTANCE_CRITERIA.md](../MODULE_ACCEPTANCE_CRITERIA.md).
 
 Required reviewers: product owner; technical architect; identity/security owner; independent risk/compliance owners; quant research owner; finance/control owner; operations owner.
+
+
+## 11. Machine-readable v1 contract package
+
+The language-neutral JSON Schema, deterministic synthetic examples and standard-library conformance suite are maintained in [contracts/README.md](../../contracts/README.md). The versioned schema defines message envelopes and seven domain message families: market-data observations, immutable research datasets, paper order intents, independent risk decisions, paper-order lifecycle events, simulated fills and paper-ledger postings.
+
+The conformance tests exercise authenticated tenant/workspace matching, synthetic provenance, paper-only environment, idempotency, exact-intent risk authorization, decision expiry and nonce replay, fill quantity bounds and balanced debit/credit totals. They are contract tests, not a full JSON Schema validation engine or production service implementation. Every production adapter must repeat authorization and safety checks server-side. The production module status remains unchanged until actual services pass the approved module acceptance criteria.
