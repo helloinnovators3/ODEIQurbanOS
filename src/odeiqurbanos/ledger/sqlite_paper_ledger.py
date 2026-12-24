@@ -109,7 +109,7 @@ class SQLitePaperLedger:
             message, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
             allow_nan=False,
         )
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             connection.execute("PRAGMA synchronous = FULL")
             connection.execute("BEGIN IMMEDIATE")
             try:
@@ -153,7 +153,7 @@ class SQLitePaperLedger:
 
     def trial_balance(self, *, tenant_ref: str, workspace_ref: str,
                       account_scope_ref: str, currency: str) -> dict[str, Any]:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             store = self._load_scope(connection, tenant_ref, workspace_ref)
         return project_paper_trial_balance(
             store, tenant_ref=tenant_ref, workspace_ref=workspace_ref,
@@ -161,7 +161,7 @@ class SQLitePaperLedger:
         )
 
     def journal_count(self, *, tenant_ref: str, workspace_ref: str) -> int:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             row = connection.execute(
                 """
                 SELECT COUNT(*) AS count FROM paper_journals

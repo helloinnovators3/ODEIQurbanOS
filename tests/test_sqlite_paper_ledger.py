@@ -2,6 +2,8 @@
 import copy
 import tempfile
 import unittest
+from contextlib import closing
+from unittest.mock import patch
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -116,6 +118,16 @@ class SQLitePaperLedgerTests(unittest.TestCase):
         self.assertEqual(self.ledger.journal_count(
             tenant_ref="tenant-a", workspace_ref="workspace-a"
         ), 1)
+
+    def test_public_operations_close_sqlite_connections(self):
+        with patch("src.odeiqurbanos.ledger.sqlite_paper_ledger.closing", wraps=closing) as close_context:
+            self.post()
+            self.ledger.trial_balance(
+                tenant_ref="tenant-a", workspace_ref="workspace-a",
+                account_scope_ref="paper-account-a", currency="USD",
+            )
+            self.ledger.journal_count(tenant_ref="tenant-a", workspace_ref="workspace-a")
+        self.assertEqual(close_context.call_count, 3)
 
     def test_rejects_in_memory_database(self):
         with self.assertRaisesRegex(ValueError, "file-backed"):
