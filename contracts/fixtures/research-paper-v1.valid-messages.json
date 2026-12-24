@@ -1,0 +1,249 @@
+{
+  "authenticated_context": {
+    "tenant_ref": "tenant-demo-001",
+    "workspace_ref": "workspace-demo-001"
+  },
+  "messages": [
+    {
+      "schema_version": "1.0.0",
+      "message_id": "msg-market-001",
+      "message_type": "MarketDataObservation",
+      "occurred_at": "2026-12-24T08:00:00Z",
+      "recorded_at": "2026-12-24T08:00:01Z",
+      "correlation_id": "corr-research-paper-001",
+      "causation_id": null,
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-demo-001",
+      "environment": "paper-simulation",
+      "actor_ref": "service-test-runner",
+      "data_classification": "internal",
+      "provenance": {
+        "source": "deterministic-fixture-generator",
+        "synthetic": true
+      },
+      "payload": {
+        "instrument": {
+          "instrument_ref": "instrument-demo-001",
+          "asset_class": "equity",
+          "venue_ref": "synthetic-venue",
+          "symbol": "DEMO",
+          "quote_currency": "USD",
+          "price_precision": 2,
+          "quantity_precision": 0
+        },
+        "observation_type": "synthetic",
+        "event_time": "2026-12-24T08:00:00Z",
+        "receive_time": "2026-12-24T08:00:01Z",
+        "price": "100.00",
+        "quantity": "10",
+        "currency": "USD",
+        "dataset_version": "synthetic-v1",
+        "quality_flags": [],
+        "synthetic": true
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_id": "msg-dataset-001",
+      "message_type": "ResearchDatasetSnapshot",
+      "occurred_at": "2026-12-24T08:00:00Z",
+      "recorded_at": "2026-12-24T08:00:01Z",
+      "correlation_id": "corr-research-paper-001",
+      "causation_id": null,
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-demo-001",
+      "environment": "paper-simulation",
+      "actor_ref": "service-test-runner",
+      "data_classification": "internal",
+      "provenance": {
+        "source": "deterministic-fixture-generator",
+        "synthetic": true
+      },
+      "payload": {
+        "dataset_ref": "dataset-demo-v1",
+        "version": "1",
+        "content_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "instrument_refs": [
+          "instrument-demo-001"
+        ],
+        "window_start": "2026-12-01T00:00:00Z",
+        "window_end": "2026-12-24T00:00:00Z",
+        "timezone": "UTC",
+        "source_classification": "synthetic",
+        "generator_version": "fixture-generator-1",
+        "seed": "demo-seed-001",
+        "transformation_version": "identity-v1"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_id": "msg-intent-001",
+      "message_type": "PaperOrderIntent",
+      "occurred_at": "2026-12-24T08:00:00Z",
+      "recorded_at": "2026-12-24T08:00:01Z",
+      "correlation_id": "corr-research-paper-001",
+      "causation_id": null,
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-demo-001",
+      "environment": "paper-simulation",
+      "actor_ref": "service-test-runner",
+      "idempotency_key": "idem-intent-001",
+      "data_classification": "internal",
+      "provenance": {
+        "source": "deterministic-fixture-generator",
+        "synthetic": true
+      },
+      "payload": {
+        "intent_ref": "intent-demo-001",
+        "intent_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "account_scope_ref": "paper-account-demo-001",
+        "instrument_ref": "instrument-demo-001",
+        "side": "buy",
+        "quantity": "10",
+        "order_type": "limit",
+        "limit_price": "99.50",
+        "strategy_ref": "strategy-demo-001",
+        "strategy_version": "1.0.0",
+        "dataset_ref": "dataset-demo-v1",
+        "time_in_force": "day",
+        "environment": "paper-simulation"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_id": "msg-risk-001",
+      "message_type": "IndependentRiskDecision",
+      "occurred_at": "2026-12-24T08:00:00Z",
+      "recorded_at": "2026-12-24T08:00:01Z",
+      "correlation_id": "corr-research-paper-001",
+      "causation_id": null,
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-demo-001",
+      "environment": "paper-simulation",
+      "actor_ref": "service-test-runner",
+      "data_classification": "internal",
+      "provenance": {
+        "source": "deterministic-fixture-generator",
+        "synthetic": true
+      },
+      "payload": {
+        "decision_ref": "risk-demo-001",
+        "policy_version": "paper-risk-v1",
+        "intent_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "account_scope_ref": "paper-account-demo-001",
+        "outcome": "APPROVE_PAPER",
+        "reason_codes": [],
+        "issued_at": "2026-12-24T08:00:02Z",
+        "expires_at": "2026-12-24T08:05:02Z",
+        "nonce": "risk-once-001",
+        "risk_service_ref": "risk-service-test",
+        "audit_ref": "audit-risk-001"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_id": "msg-order-001",
+      "message_type": "PaperOrderLifecycle",
+      "occurred_at": "2026-12-24T08:00:00Z",
+      "recorded_at": "2026-12-24T08:00:01Z",
+      "correlation_id": "corr-research-paper-001",
+      "causation_id": null,
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-demo-001",
+      "environment": "paper-simulation",
+      "actor_ref": "service-test-runner",
+      "idempotency_key": "idem-order-001",
+      "data_classification": "internal",
+      "provenance": {
+        "source": "deterministic-fixture-generator",
+        "synthetic": true
+      },
+      "payload": {
+        "order_ref": "paper-order-001",
+        "client_order_ref": "client-order-001",
+        "intent_ref": "intent-demo-001",
+        "intent_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "risk_decision_ref": "risk-demo-001",
+        "risk_nonce": "risk-once-001",
+        "account_scope_ref": "paper-account-demo-001",
+        "instrument_ref": "instrument-demo-001",
+        "side": "buy",
+        "quantity": "10",
+        "filled_quantity": "5",
+        "state": "PARTIALLY_FILLED",
+        "environment": "paper-simulation",
+        "idempotency_key": "idem-order-001"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_id": "msg-fill-001",
+      "message_type": "PaperFill",
+      "occurred_at": "2026-12-24T08:00:00Z",
+      "recorded_at": "2026-12-24T08:00:01Z",
+      "correlation_id": "corr-research-paper-001",
+      "causation_id": null,
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-demo-001",
+      "environment": "paper-simulation",
+      "actor_ref": "service-test-runner",
+      "data_classification": "internal",
+      "provenance": {
+        "source": "deterministic-fixture-generator",
+        "synthetic": true
+      },
+      "payload": {
+        "fill_ref": "paper-fill-001",
+        "order_ref": "paper-order-001",
+        "instrument_ref": "instrument-demo-001",
+        "side": "buy",
+        "quantity": "5",
+        "execution_price": "99.50",
+        "fee": "0.25",
+        "currency": "USD",
+        "simulator_ref": "deterministic-simulator-v1",
+        "scenario_ref": "scenario-demo-001",
+        "event_time": "2026-12-24T08:00:03Z"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_id": "msg-ledger-001",
+      "message_type": "PaperLedgerPosting",
+      "occurred_at": "2026-12-24T08:00:00Z",
+      "recorded_at": "2026-12-24T08:00:01Z",
+      "correlation_id": "corr-research-paper-001",
+      "causation_id": null,
+      "tenant_ref": "tenant-demo-001",
+      "workspace_ref": "workspace-demo-001",
+      "environment": "paper-simulation",
+      "actor_ref": "service-test-runner",
+      "idempotency_key": "idem-ledger-001",
+      "data_classification": "internal",
+      "provenance": {
+        "source": "deterministic-fixture-generator",
+        "synthetic": true
+      },
+      "payload": {
+        "posting_ref": "paper-posting-001",
+        "source_fill_ref": "paper-fill-001",
+        "account_scope_ref": "paper-account-demo-001",
+        "currency": "USD",
+        "posting_date": "2026-12-24",
+        "entries": [
+          {
+            "account_ref": "paper-cash",
+            "side": "credit",
+            "amount": "497.25"
+          },
+          {
+            "account_ref": "paper-position",
+            "side": "debit",
+            "amount": "497.25"
+          }
+        ],
+        "reversal_of": null
+      }
+    }
+  ]
+}
