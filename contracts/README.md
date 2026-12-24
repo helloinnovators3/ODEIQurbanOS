@@ -111,3 +111,12 @@ This interpretation is informed by the London Stock Exchange 2026 Market Data Po
 - Human-readable semantics: [Developer Platform Webhook Security Contract](../docs/architecture/DEVELOPER_PLATFORM_WEBHOOK_CONTRACT.md)
 
 The envelope separates event identity from delivery-attempt identity and binds API major version, event type and tenant/workspace references. The bounded verifier authenticates timestamp plus exact raw request bytes with HMAC-SHA256, checks a timezone-aware timestamp window and uses constant-time digest comparison. It does not provide endpoint authorization, secret storage/rotation, durable replay protection, queueing, retries or a production delivery service.
+
+
+## Developer Platform webhook delivery lifecycle
+
+- Runtime: [delivery_lifecycle.py](../src/odeiqurbanos/developer/delivery_lifecycle.py)
+- Tests: [test_developer_webhook_delivery_lifecycle.py](../tests/test_developer_webhook_delivery_lifecycle.py)
+- Lifecycle semantics: [Developer Platform Webhook Delivery Lifecycle](../docs/architecture/DEVELOPER_PLATFORM_WEBHOOK_DELIVERY_LIFECYCLE.md)
+
+This pure state machine validates bounded delivery attempts, retry scheduling, terminal delivery and independently approved dead-letter replay. It is not a queue, scheduler, HTTP dispatcher or durable inbox.
