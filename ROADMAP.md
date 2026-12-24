@@ -454,3 +454,16 @@ This is a paper-simulation workflow only. It does not move funds or assets, call
 - [ ] Productionize authenticated approval/evidence verification, audit integrity, backup/recovery, counterparty reconciliation, settlement calendars/cutoffs, ledger integration and operational resilience.
 
 This remains synthetic paper-simulation persistence only. It does not transfer funds/assets, connect to payment rails or authenticate external evidence. PR #163 merged after Python runtime, documentation validation and frontend browser E2E checks passed; OQ-20 formal module status is unchanged.
+
+
+## OQ-17 SQLite paper portfolio persistence foundation — 2026-12-24
+
+- [x] Add a file-backed SQLite adapter for ordered synthetic paper fills and deterministic position projection.
+- [x] Enforce tenant/workspace/account-scoped fill, source-event and idempotency uniqueness.
+- [x] Use WAL, FULL synchronous commits, bounded busy timeout and transactional BEGIN IMMEDIATE writes.
+- [x] Validate the complete ordered fill history before append, preventing a sell from creating a short position.
+- [x] Enforce exact idempotent replay, changed-payload rejection, restart-safe reads and bounded listing.
+- [x] Add regression tests, package export, architecture documentation and Python runtime CI coverage.
+- [ ] Productionize authenticated fill provenance, authoritative snapshots, durable audit, backup/recovery, valuation/FX/corporate-action policy, ledger integration and operational acceptance.
+
+This is a synthetic paper portfolio persistence foundation only. It does not authenticate fills, fetch market data, convert FX, post ledger journals, execute orders, custody assets or connect to brokers. Formal OQ-17 module acceptance remains Blocked.
