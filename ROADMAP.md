@@ -460,6 +460,6 @@ This remains synthetic paper-simulation persistence only. It does not transfer f
 
 - PR #165 adds a file-backed SQLite adapter for explicitly scoped synthetic paper fills, transactional append, scoped uniqueness, exact idempotent replay, changed-payload rejection and restart-safe reads.
 - Each candidate fill is validated together with the existing ordered fill history by the established long-only paper position projection before commit. Tests cover restart projection, replay, changed payload, duplicate identity, scope mismatch, short-sale rejection and bounded reads.
-- Python runtime CI passed, including the new OQ-17 test step. Documentation validation and frontend browser E2E checks are still pending; PR #165 remains open and must not be merged until all required checks pass.
+- Python runtime CI, documentation validation and frontend browser E2E checks all passed. PR #165 was merged after all three validation streams succeeded.
 - This remains paper-only local persistence. It does not authenticate broker fills, fetch valuation marks, perform FX, post ledger journals, reconcile external accounts or access custody/live trading. Projection is bounded to 1,000 fills.
-- Formal module status remains Blocked; this is one active technical implementation stream, not production acceptance.
+- Formal OQ-17 module status remains Blocked; this is a merged technical foundation, not production acceptance.
