@@ -234,3 +234,11 @@ Update this roadmap and module register together whenever status changes. A modu
 - Added seven deterministic synthetic fixtures and a standard-library conformance suite covering authenticated tenant/workspace scope, paper-only operation, synthetic provenance, idempotency, exact-intent risk authorization, expiry and nonce replay, overfill prevention and balanced ledger entries.
 - Added contract package documentation and linked schema/fixture/test evidence from README, integration contract and module acceptance criteria.
 - This is executable contract conformance work that supports parallel OQ-05/08/13/14/15/17/18/19 development. It is not a production OMS, risk service, data engine or ledger. Module counts remain 0 built / 0 in progress / 24 remaining pending approved implementation and acceptance.
+
+
+## Identity, tenant and policy contract decomposition — 2026-12-24
+
+- Added an architecture-neutral OQ-01/02/03/04/18 and MAC/MAD trust contract for authenticated actor context, server-resolved tenant/workspace scope, role/attribute policy, high-risk MFA, exact-action decisions, independent approvals, delegated-agent boundaries and redacted append-only audit evidence.
+- Added a versioned JSON Schema and five deterministic synthetic message fixtures for actor context, authorization request, policy decision, approval and security audit.
+- Added standard-library conformance tests for audience/session expiry/revocation, tenant spoofing, high-risk MFA, exact decision binding, deny/expiry/replay, self-approval and secret-free audit events.
+- Linked the contract package from README, contract index and module acceptance criteria. This is executable contract conformance work, not an ODEI ID integration or production policy service. Module accounting remains 0 built / 0 in progress / 24 remaining pending approved implementation and acceptance.

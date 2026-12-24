@@ -1,0 +1,627 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odeiqurbanos.invalid/contracts/identity-policy/v1/message.schema.json",
+  "title": "ODEIQurbanOS identity and policy message v1",
+  "description": "Architecture-neutral identity, tenant, policy, approval and audit contracts. Not an authentication token format or production authorization service.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "message_type": {
+      "enum": [
+        "AuthenticatedActorContext",
+        "AuthorizationRequest",
+        "PolicyDecision",
+        "ApprovalRecord",
+        "SecurityAuditEvent"
+      ]
+    },
+    "message_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "message_type",
+    "message_id",
+    "occurred_at",
+    "correlation_id",
+    "payload"
+  ],
+  "$defs": {
+    "actor_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "subject_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tenant_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issuer_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "auth_method": {
+          "enum": [
+            "password_mfa",
+            "federated_mfa",
+            "workload_identity",
+            "passkey",
+            "other_approved"
+          ]
+        },
+        "authenticated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "session_status": {
+          "enum": [
+            "active",
+            "revoked",
+            "expired",
+            "locked"
+          ]
+        },
+        "mfa_satisfied": {
+          "type": "boolean"
+        },
+        "assurance_level": {
+          "enum": [
+            "low",
+            "substantial",
+            "high"
+          ]
+        },
+        "role_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "test",
+            "staging",
+            "production",
+            "paper-simulation"
+          ]
+        },
+        "delegation_chain": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "subject_ref",
+        "actor_ref",
+        "tenant_ref",
+        "workspace_ref",
+        "issuer_ref",
+        "audience",
+        "session_ref",
+        "auth_method",
+        "authenticated_at",
+        "issued_at",
+        "expires_at",
+        "session_status",
+        "mfa_satisfied",
+        "assurance_level",
+        "role_refs",
+        "environment",
+        "delegation_chain"
+      ]
+    },
+    "authorization_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actor_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tenant_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "test",
+            "staging",
+            "production",
+            "paper-simulation"
+          ]
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk_class": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "parameter_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "actor_ref",
+        "tenant_ref",
+        "workspace_ref",
+        "action",
+        "resource_type",
+        "resource_ref",
+        "environment",
+        "purpose",
+        "risk_class",
+        "parameter_digest",
+        "correlation_id"
+      ]
+    },
+    "policy_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decision_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tenant_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "test",
+            "staging",
+            "production",
+            "paper-simulation"
+          ]
+        },
+        "parameter_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "outcome": {
+          "enum": [
+            "PERMIT",
+            "DENY",
+            "CHALLENGE",
+            "REVIEW_REQUIRED"
+          ]
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "obligations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "nonce": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "decision_ref",
+        "actor_ref",
+        "tenant_ref",
+        "workspace_ref",
+        "action",
+        "resource_ref",
+        "environment",
+        "parameter_digest",
+        "outcome",
+        "policy_version",
+        "reason_codes",
+        "obligations",
+        "issued_at",
+        "expires_at",
+        "nonce",
+        "approval_refs"
+      ]
+    },
+    "approval_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "approval_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requester_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approver_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tenant_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "test",
+            "staging",
+            "production",
+            "paper-simulation"
+          ]
+        },
+        "parameter_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "outcome": {
+          "enum": [
+            "APPROVED",
+            "REJECTED",
+            "REVOKED"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "approval_ref",
+        "requester_ref",
+        "approver_ref",
+        "tenant_ref",
+        "workspace_ref",
+        "action",
+        "resource_ref",
+        "environment",
+        "parameter_digest",
+        "outcome",
+        "reason",
+        "issued_at",
+        "expires_at",
+        "policy_version"
+      ]
+    },
+    "security_audit_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tenant_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "enum": [
+            "development",
+            "test",
+            "staging",
+            "production",
+            "paper-simulation"
+          ]
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "enum": [
+            "PERMIT",
+            "DENY",
+            "CHALLENGE",
+            "REVIEW_REQUIRED",
+            "EXECUTED",
+            "FAILED"
+          ]
+        },
+        "decision_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approval_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "policy_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "redacted": {
+          "const": true
+        }
+      },
+      "required": [
+        "event_ref",
+        "actor_ref",
+        "tenant_ref",
+        "workspace_ref",
+        "environment",
+        "action",
+        "resource_ref",
+        "outcome",
+        "decision_ref",
+        "approval_refs",
+        "policy_version",
+        "reason_codes",
+        "occurred_at",
+        "correlation_id",
+        "redacted"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "AuthenticatedActorContext"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/actor_context"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "AuthorizationRequest"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/authorization_request"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "PolicyDecision"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/policy_decision"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "ApprovalRecord"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/approval_record"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "SecurityAuditEvent"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/security_audit_event"
+          }
+        }
+      }
+    }
+  ]
+}

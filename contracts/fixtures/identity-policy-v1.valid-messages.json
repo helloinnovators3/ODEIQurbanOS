@@ -1,0 +1,128 @@
+{
+  "expected_audience": "odeiqurbanos-api",
+  "messages": [
+    {
+      "schema_version": "1.0.0",
+      "message_type": "AuthenticatedActorContext",
+      "message_id": "identity-context-001",
+      "occurred_at": "2026-12-24T08:00:00Z",
+      "correlation_id": "identity-flow-001",
+      "payload": {
+        "subject_ref": "user-001",
+        "actor_ref": "actor-001",
+        "tenant_ref": "tenant-demo-001",
+        "workspace_ref": "workspace-demo-001",
+        "issuer_ref": "odei-id-test-issuer",
+        "audience": "odeiqurbanos-api",
+        "session_ref": "session-001",
+        "auth_method": "federated_mfa",
+        "authenticated_at": "2026-12-24T08:00:00Z",
+        "issued_at": "2026-12-24T08:00:00Z",
+        "expires_at": "2026-12-24T09:00:00Z",
+        "session_status": "active",
+        "mfa_satisfied": true,
+        "assurance_level": "high",
+        "role_refs": [
+          "researcher",
+          "paper-trader"
+        ],
+        "environment": "paper-simulation",
+        "delegation_chain": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_type": "AuthorizationRequest",
+      "message_id": "authorization-request-001",
+      "occurred_at": "2026-12-24T08:10:00Z",
+      "correlation_id": "identity-flow-001",
+      "payload": {
+        "actor_ref": "actor-001",
+        "tenant_ref": "tenant-demo-001",
+        "workspace_ref": "workspace-demo-001",
+        "action": "paper.order.submit",
+        "resource_type": "paper-order",
+        "resource_ref": "intent-001",
+        "environment": "paper-simulation",
+        "purpose": "approved research simulation",
+        "risk_class": "high",
+        "parameter_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "correlation_id": "identity-flow-001"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_type": "PolicyDecision",
+      "message_id": "policy-decision-001",
+      "occurred_at": "2026-12-24T08:10:01Z",
+      "correlation_id": "identity-flow-001",
+      "payload": {
+        "decision_ref": "decision-001",
+        "actor_ref": "actor-001",
+        "tenant_ref": "tenant-demo-001",
+        "workspace_ref": "workspace-demo-001",
+        "action": "paper.order.submit",
+        "resource_ref": "intent-001",
+        "environment": "paper-simulation",
+        "parameter_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "outcome": "PERMIT",
+        "policy_version": "policy-v1",
+        "reason_codes": [],
+        "obligations": [
+          "paper-only"
+        ],
+        "issued_at": "2026-12-24T08:10:01Z",
+        "expires_at": "2026-12-24T08:11:01Z",
+        "nonce": "nonce-001",
+        "approval_refs": []
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_type": "ApprovalRecord",
+      "message_id": "approval-record-001",
+      "occurred_at": "2026-12-24T08:10:02Z",
+      "correlation_id": "identity-flow-001",
+      "payload": {
+        "approval_ref": "approval-001",
+        "requester_ref": "actor-001",
+        "approver_ref": "independent-admin-002",
+        "tenant_ref": "tenant-demo-001",
+        "workspace_ref": "workspace-demo-001",
+        "action": "mac.demo_data.reset",
+        "resource_ref": "demo-namespace-001",
+        "environment": "test",
+        "parameter_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "outcome": "APPROVED",
+        "reason": "approved isolated fixture reset",
+        "issued_at": "2026-12-24T08:10:02Z",
+        "expires_at": "2026-12-24T08:15:02Z",
+        "policy_version": "policy-v1"
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "message_type": "SecurityAuditEvent",
+      "message_id": "security-audit-001",
+      "occurred_at": "2026-12-24T08:10:03Z",
+      "correlation_id": "identity-flow-001",
+      "payload": {
+        "event_ref": "audit-001",
+        "actor_ref": "actor-001",
+        "tenant_ref": "tenant-demo-001",
+        "workspace_ref": "workspace-demo-001",
+        "environment": "paper-simulation",
+        "action": "paper.order.submit",
+        "resource_ref": "intent-001",
+        "outcome": "PERMIT",
+        "decision_ref": "decision-001",
+        "approval_refs": [],
+        "policy_version": "policy-v1",
+        "reason_codes": [],
+        "occurred_at": "2026-12-24T08:10:03Z",
+        "correlation_id": "identity-flow-001",
+        "redacted": true
+      }
+    }
+  ]
+}
