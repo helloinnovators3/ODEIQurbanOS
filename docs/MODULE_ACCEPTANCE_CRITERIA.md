@@ -95,3 +95,10 @@ The architecture-neutral [Research-to-Paper-Trading Integration Contracts](archi
 | External, commercial and platform boundaries | OQ-16, OQ-21, OQ-22, OQ-23, OQ-24 | Provider/legal approval records, tenant-scoped API tests and entitlement/payment-boundary tests |
 
 This cross-module contract is a draft engineering interface, not a signed architecture decision or application implementation. Product, architecture, security, independent risk/compliance, finance and operations owners must approve the contract before production integration. The module counts and statuses are unchanged.
+
+
+## MAC, MAD, demo-data and environment operations contract
+
+The [MAC, MAD, Demo-Data and Environment Operations Contract](architecture/MAC_MAD_DEMO_DATA_OPERATIONS_CONTRACT.md) decomposes Version 2.0 cross-cutting requirements into server-side privileged access, dual approval, the seven distinct demo-data actions, metadata-only environment-variable inventory, secret-manager/KMS boundaries, conditional Vercel synchronization, evidence-derived MAD accounting and isolated autonomous test orchestration. Its negative tests cover cross-tenant/environment access, approval replay, secret leakage, production-target denial, demo cleanup and stale evidence.
+
+This remains an architecture-neutral draft. It does not mean MAC/MAD, demo-data lifecycle, secrets synchronization or autonomous orchestration are implemented. Product, security, operations, finance, risk and compliance approvals remain required.
