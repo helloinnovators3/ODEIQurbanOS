@@ -21,6 +21,10 @@ The report returns matched comparisons or visible breaks with source references,
 
 The mapping and sign policy must be explicitly approved by the relevant finance/control owner before use beyond synthetic tests. This is not a production reconciliation service and does not change formal OQ module counts.
 
+## API
+
+The public package export is `reconcile_paper_balances` from `src.odeiqurbanos.ledger`. Callers supply two snapshots, an explicit mapping list, per-currency tolerances, trusted scope and a run reference. Mapping signs must be integer `-1` or `1`; boolean values are rejected.
+
 ## Verification
 
 `tests/test_paper_portfolio_ledger_reconciliation.py` covers matching and breaks, explicit tolerances, tenant/workspace/account isolation, paper-only domain, cut-off equality, required sign conventions, mapping uniqueness, currency consistency, canonical decimal inputs and input immutability.
