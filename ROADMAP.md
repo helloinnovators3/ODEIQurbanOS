@@ -317,7 +317,7 @@ Update this roadmap and module register together whenever status changes. A modu
 - Valuation accepts only a projected paper portfolio and explicitly scoped paper marks for exact instrument/currency pairs. It rejects cross-tenant/account marks, duplicate or missing marks, future timestamps, stale marks, invalid decimals and mismatched mark sets.
 - Calculates per-position market value and unrealized P&L plus market value totals by currency. It does not fetch market data, infer marks, convert FX or post to the ledger.
 - Added regression tests for valuation arithmetic, tenant/account isolation, freshness, future timestamps, missing/duplicate marks, timezone requirements and non-paper data.
-- This extends the OQ-17 technical foundation only. It does not change the evidence-backed module count: 0 production-complete / 0 formally in progress / 24 remaining and blocked.
+- This extends the OQ-17 technical foundation only. It does not change the formal module count: 0 production-complete / 0 formally in progress / 24 remaining and blocked.
 
 
 - [x] Preserve ordered fill and source-event references on each synthetic paper position so sequence-sensitive weighted-average-cost projections remain traceable; add regression tests for provenance ordering and input immutability. This does not authenticate fills or post accounting journals.
@@ -329,7 +329,7 @@ Update this roadmap and module register together whenever status changes. A modu
 - [x] Add regression tests for matched and broken balances, tolerance boundaries, scope isolation, non-paper rejection, timestamp cut-off mismatch, mapping uniqueness, currency consistency, malformed amounts and input immutability.
 - [ ] Productionize only after finance/control approves chart-of-accounts mappings, normal-balance signs, tolerances, source provenance, durable run storage, concurrency, break ownership and independent closure approvals.
 
-This is a non-production technical foundation for OQ-17/OQ-19/OQ-20. It does not change the formal module accounting (0 built / 0 in progress / 24 remaining and blocked) and cannot post, adjust, reverse or settle financial entries.
+This is a non-production technical foundation for OQ-17/OQ-19/OQ-20. It does not change the formal module accounting (0 production-complete / 0 formally in progress / 24 remaining and blocked) and cannot post, adjust, reverse or settle financial entries.
 
 
 ## Paper reconciliation break disposition foundation — 2026-12-24
@@ -454,3 +454,12 @@ This is a paper-simulation workflow only. It does not move funds or assets, call
 - [ ] Productionize authenticated approval/evidence verification, audit integrity, backup/recovery, counterparty reconciliation, settlement calendars/cutoffs, ledger integration and operational resilience.
 
 This remains synthetic paper-simulation persistence only. It does not transfer funds/assets, connect to payment rails or authenticate external evidence. PR #163 merged after Python runtime, documentation validation and frontend browser E2E checks passed; OQ-20 formal module status is unchanged.
+
+
+## OQ-17 SQLite paper portfolio persistence — 2026-12-24
+
+- PR #165 adds a file-backed SQLite adapter for explicitly scoped synthetic paper fills, transactional append, scoped uniqueness, exact idempotent replay, changed-payload rejection and restart-safe reads.
+- Each candidate fill is validated together with the existing ordered fill history by the established long-only paper position projection before commit. Tests cover restart projection, replay, changed payload, duplicate identity, scope mismatch, short-sale rejection and bounded reads.
+- Python runtime CI passed, including the new OQ-17 test step. Documentation validation and frontend browser E2E checks are still pending; PR #165 remains open and must not be merged until all required checks pass.
+- This remains paper-only local persistence. It does not authenticate broker fills, fetch valuation marks, perform FX, post ledger journals, reconcile external accounts or access custody/live trading. Projection is bounded to 1,000 fills.
+- Formal module status remains Blocked; this is one active technical implementation stream, not production acceptance.
