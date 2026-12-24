@@ -332,6 +332,15 @@ Update this roadmap and module register together whenever status changes. A modu
 This is a non-production technical foundation for OQ-17/OQ-19/OQ-20. It does not change the formal module accounting (0 production-complete / 0 formally in progress / 24 remaining and blocked) and cannot post, adjust, reverse or settle financial entries.
 
 
+## Paper reconciliation tolerance validation — 2026-12-24
+
+- [x] Reject negative per-currency reconciliation tolerances; permit zero for exact-match policies.
+- [x] Add regression tests and document the non-negative tolerance contract.
+- [ ] Keep finance/control owners responsible for approving tolerance values before use beyond synthetic tests.
+
+This is a fail-closed OQ-17/OQ-19/OQ-20 reconciliation foundation improvement, not a production reconciliation service.
+
+
 ## Paper reconciliation break disposition foundation — 2026-12-24
 
 - [x] Add explicit creation of synthetic paper break records from reconciliation `BREAK` comparisons, with exact caller-supplied one-to-one break references.
