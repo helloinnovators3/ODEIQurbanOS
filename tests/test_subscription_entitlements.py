@@ -72,6 +72,20 @@ class SubscriptionEntitlementTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "valid timestamp"):
             self.evaluate(message)
 
+    def test_malformed_decision_status_and_period_types_fail_closed(self):
+        for field, value, pattern in (
+            ("decision", [], "unsupported entitlement decision"),
+            ("subscription_status", [], "unsupported subscription status"),
+        ):
+            message = deepcopy(ALLOW)
+            message["payload"][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, pattern):
+                self.evaluate(message)
+        message = deepcopy(ALLOW)
+        message["payload"]["quotas"][0]["period"] = []
+        with self.assertRaisesRegex(ValueError, "unsupported quota period"):
+            self.evaluate(message)
+
     def test_untrusted_environment_type_and_duplicate_quota_codes_fail_closed(self):
         message = deepcopy(ALLOW)
         message["environment"] = []
