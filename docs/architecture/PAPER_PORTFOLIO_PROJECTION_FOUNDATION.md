@@ -13,6 +13,7 @@
 - Produces deterministic, sorted position output.
 - Values positions from explicit caller-supplied paper marks, enforcing exact tenant/workspace/account scope, currency/instrument matching, timezone-aware timestamps, freshness limits and duplicate/missing-mark rejection.
 - Calculates market value and unrealized P&L per instrument/currency; reports currency totals without implicit FX conversion.
+- Validates projected instrument/currency identity and canonical signed-decimal realized P&L before valuation.
 - Supports closed zero-quantity positions only when their average cost is also zero.
 
 ## Limitations
