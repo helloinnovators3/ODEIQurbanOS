@@ -105,6 +105,18 @@ class SQLitePaperExposureReservationTests(unittest.TestCase):
             self.book.get("reservation-a", **self.scope())["status"], "EXPIRED"
         )
 
+    def test_exact_replay_reports_expired_lifecycle_status(self):
+        command = self.command()
+        first = self.reserve(command)
+        self.assertEqual(first["status"], "RESERVED")
+        later = self.now + timedelta(minutes=3)
+        replay = self.reserve(command, now=later)
+        self.assertEqual(replay["reservation_ref"], first["reservation_ref"])
+        self.assertEqual(replay["status"], "EXPIRED")
+        self.assertEqual(
+            self.book.get("reservation-a", **self.scope())["status"], "EXPIRED"
+        )
+
     def test_release_is_scoped_and_idempotent(self):
         self.reserve()
         with self.assertRaises(KeyError):
