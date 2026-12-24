@@ -101,9 +101,9 @@ ESMA's February 2026 supervisory briefing and MiFID II Article 17 remain importa
 
 ## 5. Uganda regulatory perimeter and sandbox distinction
 
-The Uganda Capital Markets Authority describes its capital-markets mandate and published licensed-firm information in relation to securities-business activities. Its Regulatory Sandbox Rules were launched in 2025 for supervised experimentation in the capital-markets context.
+The Uganda Capital Markets Authority (CMA) operates the capital-markets regulatory perimeter. CMA launched its Regulatory Sandbox Rules in October 2025 for supervised capital-markets experimentation. Its official licensed-firms page states that persons engaging in activities regulated under the CMA Act must be duly licensed or approved; the published list is dated May 2026. The CMA sandbox is therefore relevant to capital-markets innovation, not a substitute for payment-system authorization.
 
-The Bank of Uganda's National Payment System sandbox FAQ describes a sandbox limited to payment-space financial services, products and solutions. It does not cover every form of financial innovation. The National Payment Systems Act sections 16–18 establish the framework and approval/supervision conditions: https://ulii.org/en/akn/ug/act/2020/15/eng%402023-12-31.
+The Bank of Uganda (BoU) operates a separate National Payment System sandbox under sections 16–18 of the National Payment Systems Act. The Act establishes limited access to the payment-system ecosystem, an application and approval process, and BoU inspection/revocation powers. BoU describes the facility as controlled testing for eligible payment innovations. It does not confer capital-markets permissions.
 
 **Required pre-launch work:**
 - Map each product feature to its actual activity, customer, instrument, legal entity, decision-maker, order/funds flow and custody role.
@@ -212,7 +212,7 @@ The 2026 LSE Market Data Policy Guidelines state that existing data policies app
 
 ### Uganda regulatory perimeter
 
-The CMA's capital-markets sandbox and Bank of Uganda's National Payment System sandbox are separate regimes. NPS Act sections 16–18 provide for a payment-system sandbox with defined application, access and supervisory conditions. BoU's FAQ describes its scope as payment-space financial services and solutions. The CMA sandbox is a capital-markets innovation channel. Neither sandbox is blanket authorization for brokerage, investment advice, custody, portfolio management or payment activity outside its terms.
+The CMA capital-markets sandbox and BoU National Payment System sandbox are separate regimes. CMA's October 2025 sandbox rules concern supervised capital-markets innovation; CMA's official licensing page states that regulated securities activities require a CMA licence or approval. NPS Act sections 16–18 establish the distinct BoU payment-system sandbox with application, approval, inspection and revocation conditions. Neither sandbox is blanket authorization for brokerage, investment advice, custody, portfolio management or payment activity outside its terms.
 
 **ODEIQurbanOS implication:** maintain a feature-by-jurisdiction matrix and obtain Uganda-qualified legal review before enabling regulated services. Keep software/research/paper simulation separated from advice, discretionary management, brokerage, order routing, custody and payments.
 
@@ -225,7 +225,10 @@ The CMA's capital-markets sandbox and Bank of Uganda's National Payment System s
 - Financial Stability Board, *Sound Practices for Responsible Adoption of Artificial Intelligence* (15 October 2026): https://www.fsb.org/2026/10/fsb-finalises-sound-practices-for-the-responsible-adoption-of-artificial-intelligence-ai/\n- MAS, *Guidelines on Artificial Intelligence Risk Management for Financial Institutions* (7 October 2026): https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions\n- MAS, responsible AI adoption media release (7 October 2026): https://www.mas.gov.sg/news/media-releases/2026/mas-sets-out-supervisory-expectations-on-responsible-ai-adoption-by-financial-institutions\n- ESMA, 2027 Common Supervisory Action on AI in investment services (1 December 2026): https://www.esma.europa.eu/press-news/esma-news/esma-and-national-authorities-examine-use-ai-investment-services\n- EBA, final Guidelines on the management of third-party risk (18 September 2026): https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-its-final-guidelines-management-third-party-risk-delivering-more-proportionate-and\n- EU Digital Operational Resilience Act, Article 28: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32022R2554
 - ESMA, *Supervisory Briefing on Algorithmic Trading in the EU* (26 February 2026): https://www.esma.europa.eu/press-news/esma-news/esma-issues-supervisory-briefing-algorithmic-trading
 - MiFID II Article 17: https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifid-ii/article-17-algorithmic-trading
-- Uganda CMA, licensed firms: https://cmauganda.co.ug/licensed-firms-2/
+- Uganda CMA, licensed firms (official list published May 2026; regulated securities activity requires licence/approval): https://cmauganda.co.ug/licensed-firms-2/
+- Uganda CMA, Regulatory Sandbox announcement (8 October 2025): https://cmauganda.co.ug/2025/10/08/cma-launches-regulatory-sandbox-to-accelerate-fintech-innovation/
+- Uganda CMA, Guidelines page (includes CMA Regulatory Sandbox Guidelines 2025): https://cmauganda.co.ug/guidelines/
+- Uganda CMA, 3Q 2026 Capital Markets Quarterly Bulletin: https://cmauganda.co.ug/wp-content/uploads/2026/08/Capital-Markets-Quarterly-Bulletin-3Q-2026.pdf
 - Uganda CMA, Regulatory Sandbox announcement (8 October 2025): https://cmauganda.co.ug/2025/10/08/cma-launches-regulatory-sandbox-to-accelerate-fintech-innovation/
 - Bank of Uganda, National Payment System Regulatory Sandbox FAQs: https://bou.or.ug/uploads/FREQUENTLY_ASKED_QUESTIONS_fintech_ad7788c131.pdf
 

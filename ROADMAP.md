@@ -1,6 +1,6 @@
 # ODEIQurbanOS Roadmap
 
-**Last audited:** 2026-12-24 (global ecosystem research refresh, paper-risk policy hardening, paper OMS lifecycle and synthetic paper-ledger foundations; see [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8) and [Issue #35](https://github.com/helloinnovators3/ODEIQurbanOS/issues/35))  
+**Last audited:** 2026-12-24 (global ecosystem research refresh, OQ-18 replay/release integrity, OQ-15/14/19 and MAC SQLite timeout hardening, paper OMS lifecycle and synthetic paper-ledger foundations; see [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8) and [Issue #35](https://github.com/helloinnovators3/ODEIQurbanOS/issues/35))  
 **Product baseline:** Supplied Version 1.0 and Version 2.0 blueprints are now recorded in `docs/blueprints/`.  
 **Current phase:** Frontend information architecture and UX prototype established; global ecosystem research and parallel delivery decomposition documented; production frontend stack and application implementation remain gated by requirements review and a separate architecture decision.  
 **Active repository-administration item:** [Issue #8 — protect `main` and clean up merged work branches](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8).
@@ -474,7 +474,10 @@ This remains synthetic paper-simulation persistence only. It does not transfer f
 - **Merged PR #181:** Global ecosystem research was refreshed with 2026 AI, market-data licensing, third-party-risk and Uganda regulatory-boundary findings.
 - **Merged PR #183:** OQ-15 adds bounded tenant/workspace-scoped chronological lifecycle history pages (maximum 500 events).
 - **Merged PR #184:** OQ-02 durable, scoped SQLite session revocation markers with digest-only storage, exact replay protection and expiry cleanup.
-- **PR #186:** OQ-18 reservation release idempotency correction is open pending CI validation.
+- **Merged PR #188:** OQ-18 reservation release now enforces exact release-reference idempotency and rejects invalid/non-finite SQLite busy-timeout configuration.
+- **Merged PR #190:** OQ-15 SQLite OMS lifecycle storage rejects boolean, non-finite and non-positive busy-timeout values.
+- **Merged PR #191:** OQ-18 exact reserve-command replay returns the current durable lifecycle status after expiry or release while preserving original decision evidence.
+- **Merged PR #193:** MAC demo-data metadata, OQ-14 paper orders and OQ-19 paper ledger SQLite stores reject boolean, non-finite and non-positive busy-timeout configuration; regression tests and architecture records added.
 
 
 ### OQ-02 durable session revocation foundation — 2026-12-24

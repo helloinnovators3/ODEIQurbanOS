@@ -113,3 +113,12 @@ Additional OQ-05 technical evidence: a deterministic market-data entitlement eva
 **OQ-02 durable nonce evidence (merged PR #171):** A file-backed SQLite implementation of the authorization `NonceStore` protocol atomically consumes nonce digests across concurrent connections, persists replay markers across restarts and supports explicit expiry cleanup. **Durable session revocation foundation (merged PR #184):** adds file-backed, tenant/workspace-scoped SHA-256 session revocation markers, exact idempotent replay, cross-connection serialization and expiry cleanup. Neither component authenticates identities, verifies signed decisions, invalidates external identity-provider tokens or makes audit evidence tamper-evident. OQ-02 remains Blocked.
 
 **OQ-17 portfolio persistence status:** PRs #173 and #174 are merged. PR #178 adds a fail-closed 10,000-fill projection limit. OQ-17 remains Blocked pending full module acceptance.
+
+
+## 2026-12-24 SQLite reliability delivery updates
+
+- **Merged PR #188 (OQ-18):** Reservation release replay is exact: the original release reference is idempotent; a changed release reference is rejected. SQLite busy-timeout validation rejects booleans, non-finite and non-positive values.
+- **Merged PR #190 (OQ-15):** SQLite OMS lifecycle storage now requires a finite, positive, non-boolean busy timeout.
+- **Merged PR #191 (OQ-18):** Exact reserve-command replay preserves original decision evidence while returning the current durable lifecycle status after expiry or release. A new reservation with an expired timestamp remains invalid.
+- **Merged PR #193 (OQ-03/MAC, OQ-14, OQ-19):** SQLite demo-data metadata, paper-order acceptance and paper-ledger stores now reject boolean, non-finite and non-positive timeout configuration, with regression tests.
+- These changes harden local persistence adapters only. They do not authenticate actors, provide distributed HA, enable live execution or complete any formal module acceptance. Formal status remains 0 production-complete / 0 formally in progress / 24 remaining or blocked.
