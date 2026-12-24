@@ -62,3 +62,13 @@ The five message families are indicator definition, immutable strategy version, 
 - Research rationale: [Global Ecosystem Research Addendum](../docs/research/GLOBAL_ECOSYSTEM_RESEARCH_ADDENDUM_2026-12-23.md#93-market-data-licensing-operations-are-becoming-machine-readable)
 
 The contract records provider/agreement/dataset scope, subject identity, requested use, explicit permitted uses, entitlement state and effective window, geography, evidence references, policy version and reason codes. Conformance checks fail closed for unknown, expired or revoked entitlements, unlicensed purposes, expired validity windows and mismatched authenticated tenant/workspace scope. It is an architecture-neutral contract and synthetic fixture set, not a provider licence, production entitlement service or authorization to redistribute data or use it for AI/ML training.
+
+
+## MAC demo-data lifecycle v1
+
+- Human-readable semantics: [MAC Demo-Data Lifecycle Contract](../docs/architecture/MAC_DEMO_DATA_LIFECYCLE_CONTRACT.md)
+- Schema: [demo-data-lifecycle-v1.message.schema.json](schemas/demo-data-lifecycle-v1.message.schema.json)
+- Synthetic examples: [demo-data-lifecycle-v1.valid-messages.json](fixtures/demo-data-lifecycle-v1.valid-messages.json)
+- Conformance tests: [test_demo_data_lifecycle_contract.py](../tests/test_demo_data_lifecycle_contract.py)
+
+The seven actions are TURN_ON, TURN_OFF, HIDE, SHOW, SEED, RESET and REMOVE. Commands are restricted to development/test, trusted tenant/workspace context, synthetic-only data and no external side effects. SEED requires a dataset reference; RESET/REMOVE require independent approval. This package is a contract and test harness, not a production MAC implementation.
