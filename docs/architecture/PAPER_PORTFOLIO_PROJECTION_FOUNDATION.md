@@ -6,7 +6,7 @@
 
 - Projects long-only positions from explicitly scoped synthetic paper fills.
 - Enforces tenant, workspace, account-scope and paper financial-domain isolation.
-- Requires unique fill references, instrument references, currency codes and source-event digests.
+- Requires unique fill and source-event references, instrument references, currency codes and source-event digests.
 - Uses canonical positive decimal strings and Decimal arithmetic.
 - Calculates weighted average cost for buys and realized P&L for sells.
 - Rejects sells that would create a short position.
