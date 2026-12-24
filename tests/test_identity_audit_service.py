@@ -22,12 +22,12 @@ class IdentityAuditServiceTests(unittest.TestCase):
         self.nonces = InMemoryNonceStore()
         self.sink = InMemoryAuditSink()
 
-    def authorize(self, sink=None):
+    def authorize(self, sink=None, event_id="audit-event-1"):
         return authorize_with_audit(
             self.request, self.decision, self.context,
             expected_audience="odeiqurbanos-api", now=NOW,
             nonce_store=self.nonces, audit_sink=sink or self.sink,
-            event_id="audit-event-1",
+            event_id=event_id,
         )
 
     def test_permit_is_returned_only_after_audit_event_is_appended(self):
@@ -50,7 +50,7 @@ class IdentityAuditServiceTests(unittest.TestCase):
     def test_duplicate_audit_event_id_is_rejected(self):
         self.authorize()
         with self.assertRaisesRegex(ValueError, "already been consumed"):
-            self.authorize()
+            self.authorize(event_id="audit-event-2")
 
 
 if __name__ == "__main__":
