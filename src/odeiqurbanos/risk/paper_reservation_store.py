@@ -10,6 +10,7 @@ from datetime import datetime
 from decimal import Decimal
 import hashlib
 import json
+import re
 import sqlite3
 from pathlib import Path
 
@@ -130,7 +131,7 @@ class SQLitePaperExposureReservationBook:
         ):
             if not isinstance(command[field], str) or not command[field].strip():
                 raise ValueError(f"{field} is required")
-        if len(command["currency"]) != 3 or not command["currency"].isalpha() or not command["currency"].isupper():
+        if not re.fullmatch(r"[A-Z]{3}", command["currency"]):
             raise ValueError("currency must be an ISO-style uppercase currency code")
         if command["environment"] != "paper-simulation" or command["synthetic"] is not True:
             raise PermissionError("synthetic paper-simulation provenance is required")
@@ -169,7 +170,7 @@ class SQLitePaperExposureReservationBook:
                     UPDATE paper_exposure_reservations
                     SET status = 'EXPIRED'
                     WHERE tenant_ref = ? AND workspace_ref = ? AND account_scope_ref = ?
-                      AND status = 'RESERVED' AND expires_at <= ?
+                      AND status = 'RESERVED' AND julianday(expires_at) <= julianday(?)
                     """,
                     (*scope, now_text),
                 )
