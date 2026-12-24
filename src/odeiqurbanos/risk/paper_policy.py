@@ -9,11 +9,14 @@ from decimal import Decimal, InvalidOperation
 import re
 
 _DIGEST = re.compile(r"^sha256:[a-f0-9]{64}$")
+_DECIMAL = re.compile(r"^(0|[1-9][0-9]*)(\\.[0-9]+)?$")
 
 
 def _decimal(value: object, field: str) -> Decimal:
     if not isinstance(value, str):
         raise ValueError(f"{field} must be a decimal string")
+    if not _DECIMAL.fullmatch(value):
+        raise ValueError(f"{field} must use the contract decimal format")
     try:
         number = Decimal(value)
     except InvalidOperation as exc:
