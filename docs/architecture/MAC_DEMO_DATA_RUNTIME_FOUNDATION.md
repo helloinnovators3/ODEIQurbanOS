@@ -19,3 +19,10 @@
 The store is in-memory and not transactional, durable, concurrent-safe, tamper-evident or suitable for multi-process deployments. Idempotency digest binding prevents accidental changed-payload replay within this store, but is not a substitute for a durable transactional uniqueness constraint. Authorization and approval are injected callbacks, not identity or approval implementations. There is no actual fixture loader, database deletion worker, retention/legal-hold engine, scheduler, MAC UI, MAD projection, cleanup proof or production monitoring. The state machine records metadata transitions only; it does not seed or delete records.
 
 Before production use, replace the store with transactional tenant-isolated persistence, integrate verified identity and independent approval, enforce retention/legal holds, implement a synthetic fixture loader and verified cleanup worker, append durable audit evidence, and complete security/privacy/operations acceptance.
+
+
+## In-process atomicity hardening — 2026-12-24
+
+The in-memory store now serializes commands through a re-entrant process-local lock. Concurrent calls sharing the same store instance cannot both commit from the same expected state version, and concurrent identical idempotency keys return one original result plus replay results.
+
+This is a test/development concurrency improvement only. It does not survive restarts, coordinate multiple processes/hosts, or guarantee database durability. A production adapter must implement transactional namespace-version compare-and-swap, unique scoped idempotency constraints, and atomic persistence of state plus command result. Authorization and approval records also need durable, independently verifiable provenance.
