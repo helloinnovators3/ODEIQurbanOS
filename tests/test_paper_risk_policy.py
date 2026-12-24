@@ -83,6 +83,21 @@ class PaperRiskPolicyTests(unittest.TestCase):
         result = self.evaluate(intent=intent)
         self.assertIn("INVALID_INTENT_DIGEST", result["payload"]["reason_codes"])
 
+    def test_rejects_exponent_decimal_not_allowed_by_contract(self):
+        intent = self.intent | {"payload": self.intent["payload"] | {"quantity": "2e0"}}
+        result = self.evaluate(intent=intent)
+        self.assertIn("INVALID_ORDER_SIZE_OR_PRICE", result["payload"]["reason_codes"])
+
+    def test_rejects_leading_zero_decimal_not_allowed_by_contract(self):
+        intent = self.intent | {"payload": self.intent["payload"] | {"quantity": "02"}}
+        result = self.evaluate(intent=intent)
+        self.assertIn("INVALID_ORDER_SIZE_OR_PRICE", result["payload"]["reason_codes"])
+
+    def test_rejects_non_string_synthetic_source(self):
+        intent = self.intent | {"provenance": {"source": 123, "synthetic": True}}
+        result = self.evaluate(intent=intent)
+        self.assertIn("SYNTHETIC_PROVENANCE_REQUIRED", result["payload"]["reason_codes"])
+
     def test_requires_aware_clock(self):
         with self.assertRaisesRegex(ValueError, "timezone-aware"):
             self.evaluate(now=datetime(2026, 12, 24))
