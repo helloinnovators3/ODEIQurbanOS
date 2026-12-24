@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 import re
 
-_DECIMAL = re.compile(r"^(0|[1-9][0-9]*)(\\.[0-9]+)?$")
+_DECIMAL = re.compile(r"^(0|[1-9][0-9]*)(\.[0-9]+)?$")
 
 
 def _positive(value: object, field: str) -> Decimal:
