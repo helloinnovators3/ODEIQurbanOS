@@ -1,5 +1,6 @@
 """Synthetic paper-ledger validation foundation."""
-from .paper_journal import InMemoryPaperLedger, post_paper_journal, project_paper_trial_balance, validate_paper_journal\nfrom .sqlite_paper_ledger import SQLitePaperLedger
+from .paper_journal import InMemoryPaperLedger, post_paper_journal, project_paper_trial_balance, validate_paper_journal
+from .sqlite_paper_ledger import SQLitePaperLedger
 from .paper_reconciliation import reconcile_paper_balances
 from .paper_reconciliation_breaks import (
     apply_paper_reconciliation_break_disposition,
