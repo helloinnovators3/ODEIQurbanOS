@@ -232,7 +232,7 @@ class ResearchPaperContractTests(unittest.TestCase):
             validate_message(order, CONTEXT)
         order = deepcopy(BY_TYPE["PaperOrderLifecycle"])
         order["payload"]["environment"] = "production"
-        with self.assertRaisesRegex(ValueError, "paper-simulation only"):
+        with self.assertRaisesRegex(ValueError, "paper simulation"):
             validate_message(order, CONTEXT)
 
     def test_paper_ledger_requires_balanced_debit_and_credit(self):
