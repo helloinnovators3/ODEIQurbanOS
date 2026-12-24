@@ -1,8 +1,8 @@
 # ODEIQurbanOS Roadmap
 
-**Last audited:** 2026-12-12 (repository and frontend audit; see [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8) for the live administration audit)  
+**Last audited:** 2026-12-23 (global ecosystem research and repository baseline review; see [Issue #8](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8) for the live administration audit)  
 **Product baseline:** Supplied Version 1.0 and Version 2.0 blueprints are now recorded in `docs/blueprints/`.  
-**Current phase:** Frontend information architecture and UX prototype established; production frontend stack and application implementation remain gated by requirements review and a separate architecture decision.  
+**Current phase:** Frontend information architecture and UX prototype established; global ecosystem research and parallel delivery decomposition documented; production frontend stack and application implementation remain gated by requirements review and a separate architecture decision.  
 **Active repository-administration item:** [Issue #8 — protect `main` and clean up merged work branches](https://github.com/helloinnovators3/ODEIQurbanOS/issues/8).
 
 ## Status definitions
@@ -19,6 +19,7 @@
 |---|---|---|
 | Repository bootstrap and documentation CI | Built | Repository governance baseline, documentation validator/tests, CI and Dependabot are present. CI is continuously validated by the [repository documentation workflow](https://github.com/helloinnovators3/ODEIQurbanOS/actions/workflows/repository-docs.yml). Consult its live run history for the latest pull-request and `main` results; a fixed run number or commit SHA is intentionally not duplicated here because it becomes stale after the next merge. The workflow runs the validator unit tests and full project-documentation validation on pull requests and pushes to `main`. |
 | ODEIQurbanOS product blueprint | Built (documentation) | Version 1.0 and Version 2.0 source-based platform documents and index are present under [docs/blueprints](docs/blueprints/README.md). Documentation does not mean product implementation is complete. |
+| Global ecosystem research and parallel delivery plan | In progress (research baseline drafted) | [Global ecosystem research](docs/architecture/GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_DELIVERY.md) maps ODEI ecosystem boundaries, global data/research/execution/risk/AI/security/regulatory/commercial domains, all 24 modules, parallel workstreams, provider diligence and decision gates. Research is not legal advice, provider selection, product approval or implementation evidence. |
 | Product-owner baseline approval and traceability | Blocked | Source baseline is recovered; formal approval, requirement IDs and module-level acceptance criteria still need review and sign-off. |
 | 24-module registry | Built (inventory documentation) | OQ-01 through OQ-24 are registered in [MODULE_REGISTER.md](docs/MODULE_REGISTER.md). Draft acceptance criteria and proposed dependencies for all 24 modules are in [MODULE_ACCEPTANCE_CRITERIA.md](docs/MODULE_ACCEPTANCE_CRITERIA.md); product-owner, architecture and control-owner approval remains pending. |
 | Draft module acceptance decomposition | Built (draft documentation) | All 24 modules have draft acceptance criteria, proposed prerequisites and shared acceptance rules in [MODULE_ACCEPTANCE_CRITERIA.md](docs/MODULE_ACCEPTANCE_CRITERIA.md); product-owner, architecture and control-owner review, owner assignment and approval remain outstanding. |
@@ -45,7 +46,24 @@
 - **Remaining:** 24
 - **Blocked:** 24
 
-These counts describe the supplied target inventory and verified repository implementation. The 24 module definitions are documented; no application module is verified as built.
+These counts describe the supplied target inventory and verified repository implementation. The 24 module definitions are documented; no application module is verified as built. The browser prototype's 24 drill-down screens do not change production module counts.
+
+## Parallel delivery strategy
+
+Use the workstream decomposition in the [Global Ecosystem Research and Parallel Delivery Plan](docs/architecture/GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_DELIVERY.md). Research, contracts, synthetic-fixture tests and independent design work can proceed concurrently. Integration and module acceptance remain dependency- and approval-gated:
+
+1. **Foundation A:** OQ-01 Quant Core, OQ-02 Identity & Access, OQ-03 Quant Administration.
+2. **Control B:** OQ-04 Compliance & Governance and OQ-18 Risk Management Engine, with independent control authority.
+3. **Data C:** OQ-05 Market Data Engine and OQ-06 Market Intelligence, with licensed-data rights.
+4. **Research D:** OQ-07 Technical Analysis, OQ-08 Quant Research Lab, OQ-10 Strategy Studio and OQ-12 Arbitrage Engine.
+5. **AI E:** OQ-09 AI Quant Engine, restricted to approved research/support capabilities.
+6. **Simulation F:** OQ-13 Backtesting, OQ-14 Paper Trading, OQ-15 OMS and simulated OQ-11 orchestration.
+7. **Gated execution G:** OQ-16 broker/exchange gateway and live OQ-11 activation only after all required gates.
+8. **Finance H:** OQ-17 Portfolio, OQ-19 Quant Ledger and OQ-20 Treasury/Settlement.
+9. **Commercial I:** OQ-21 Strategy Marketplace and OQ-23 Subscription/Billing.
+10. **Platform J:** OQ-22 Developer Platform, OQ-24 Institutional/White Label and cross-cutting MAC/MAD.
+
+Parallel decomposition does not mean that all modules can be safely integrated or marked In Progress before their scopes, owners, dependencies and architecture are approved. Synthetic-only, non-production contract and test work may proceed without enabling external side effects.
 
 ## Version 2.0 cross-cutting delivery register
 
@@ -118,7 +136,6 @@ Update this roadmap and module register together whenever status changes. A modu
 
 - [x] Remove duplicate inclusion of the mobile drawer close button in the focus-trap sequence and add a regression assertion for unique focus order.
 
-
 - [x] Use theme-specific foreground contrast tokens for primary actions and skip navigation so light-theme accent buttons remain readable; add regression coverage.
 
 
@@ -185,3 +202,11 @@ Update this roadmap and module register together whenever status changes. A modu
 - [x] Apply the saved default workspace as the clean-start landing screen while giving valid deep links precedence; add Chromium coverage for both paths.
 
 - [x] Extend quantitative WCAG AA regression coverage from primary-action text to all semantic text/status color tokens against the main and card surfaces in both themes.
+
+
+## Global ecosystem research and parallel delivery — 2026-12-23
+
+- Added a global ecosystem research baseline covering ODEI internal boundaries, market/data supply chains, research/simulation, execution, risk, AI governance, infrastructure, jurisdiction diligence and commercial distribution.
+- Mapped OQ-01 through OQ-24 to external/internal ecosystem dependencies and ten parallel workstreams, with a research-to-paper-trading vertical slice.
+- Linked the research from README and documented provider evaluation criteria, jurisdiction-specific approval gates and explicit non-claims.
+- This is research and delivery planning only. No provider, jurisdiction, legal entity, hosting stack or production technology was selected; no production module status changed.
