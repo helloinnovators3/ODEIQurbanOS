@@ -484,3 +484,75 @@ The FCA's updated good-practice publication (19 October 2026; updated 1 December
 - FCA, [AI in financial services: good practice and areas for improvement](https://www.fca.org.uk/publications/good-poor-practice/ai-financial-services), published 19 October 2026; updated 1 December 2026.
 
 **Scope qualification:** these are UK supervisory and industry evidence sources. The survey describes responding firms and is not a global market census. Legal obligations must be mapped to the regulated entity, actual activity and applicable jurisdiction.
+
+
+---
+
+## 2026-12-24 research refresh — agentic AI, market-data rights and operational resilience
+
+**Review date:** 24 December 2026. This section adds official supervisory, regulator and exchange-policy evidence to the global research baseline. It does not replace jurisdiction-specific legal analysis.
+
+### 1. Agentic AI governance is moving from model controls to whole-system controls
+
+The Bank of England's December 2026 AI Consortium report says agentic systems can plan, select tools, access data and act across connected systems without human approval at every step. It recommends deployment only where testing, monitoring, intervention and fallback are demonstrably effective; otherwise firms should restrict, redesign or defer the use case. The Bank's November 2026 Financial Stability Report also highlights multi-agent interaction, misalignment, observability and responsibility risks.
+
+The Financial Stability Board's final October 2026 sound-practices report sets out 12 practices spanning board oversight, governance, lifecycle risk assessment, data management, explainability, performance evaluation, human oversight, cyber/ICT and third-party AI dependencies. RBI's 10 December 2026 responsible-AI guidance is voluntary and non-prescriptive, but recommends defining agent autonomy, limiting tool/data/system permissions and specifying actions that require human approval. The FCA has also emphasized continuous assurance, agent identity, delegated authority and accountability for agentic finance.
+
+**ODEIQurbanOS design consequences**
+- Model an agent as a principal with a distinct identity, delegated authority, policy scope and revocation path.
+- Record each action's autonomy tier, reversibility, materiality and independent approval requirement.
+- Govern planning, tool connections, inter-agent communication, memory, credentials, data and runtime configuration as one AI system.
+- Test for chained tool misuse, prompt injection, privilege escalation, data leakage, stale context and correlated multi-agent failure.
+- Require continuous monitoring, kill/revoke, rollback, incident evidence and a safe fallback.
+
+### 2. Market-data licensing must be enforced at the use-case boundary
+
+The London Stock Exchange's 2026 Market Data Policy Guidelines state that existing licensing policies apply regardless of the technology or delivery mechanism; AI/ML use may fall under licensable non-display or derived-data activities. Its policy describes technical entitlement controls and auditability for data used in AI tools, and calls out third-party hosted AI where the customer lacks technical control.
+
+Cboe's market-data policies expressly identify algorithmic trading, order routing, risk analytics, portfolio valuation, LLM/MCP ingestion and model training as possible non-display uses. LSEG's October 2026 licensing-intelligence initiative shows a market direction toward structured, API-accessible licensing and invoice data.
+
+**ODEIQurbanOS design consequences**
+- Extend entitlement checks beyond screen display to research, backtest, non-display trading, AI inference, AI training, derived data, export and redistribution.
+- Bind entitlement to provider, agreement, dataset, venue, geography, subject/device/service, use case and effective period.
+- Track source lineage and derived-data lineage, usage metering, permitted model retention and redistribution restrictions.
+- Treat MCP/agent access as a controlled data-use pathway, not an exemption from licensing.
+- Never infer rights from a provider API key or from technical ability to retrieve data.
+
+### 3. Algorithmic trading and operational resilience
+
+ESMA's 26 February 2026 supervisory briefing focuses on pre-trade controls, governance, testing and outsourcing in algorithmic trading, including AI considerations. MiFID II Article 17 requires effective systems and risk controls, trading thresholds and limits, resilience, monitoring, testing and business continuity for firms engaging in algorithmic trading.
+
+DORA requires covered financial entities to maintain a documented ICT-risk management framework, governance, detection, incident management, continuity, recovery and third-party ICT risk controls. Applicability depends on the legal entity and regulated activity; ODEIQurbanOS must support control evidence without claiming every deployment is in DORA scope.
+
+**ODEIQurbanOS design consequences**
+- Separate pre-trade risk authorization from strategy logic, model output and OMS state transitions.
+- Require order/quote throttles, fat-finger controls, duplicate suppression, price/size/notional bands, kill switches and deterministic recovery.
+- Make test evidence, deployment version, change approval, incident records and recovery drills traceable.
+- Inventory critical suppliers and service dependencies; maintain exit, portability and fallback plans.
+
+### 4. Uganda and regional entry-point research
+
+Uganda CMA public material emphasizes that investment advisers, securities brokers, fund managers and other capital-markets operators must hold the relevant licence or approval for regulated activities. The Bank of Uganda's National Payment Systems regulatory sandbox is specifically a payments-space mechanism under the National Payment Systems Act 2020; it is not a blanket exemption for securities or investment services.
+
+**ODEIQurbanOS design consequences**
+- Define the legal entity, service perimeter, client type, instrument, custody model and execution role before offering regulated functionality in Uganda.
+- Keep payments functionality separate from securities dealing, investment advice, fund management and custody.
+- Use sandbox pathways only for the relevant authority and activity; do not assume a payment sandbox authorizes capital-markets activity.
+- Obtain local legal/compliance review before onboarding clients, routing live orders, providing advice, managing assets or holding client funds.
+
+### 5. Official source register
+
+- Bank of England, [Artificial Intelligence Consortium Report 2026](https://www.bankofengland.co.uk/report/2026/artificial-intelligence-consortium-report-2026), December 2026.
+- Bank of England, [Financial Stability Report — November 2026](https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026), November 2026.
+- Financial Stability Board, [Sound Practices for the Responsible Adoption of AI](https://www.fsb.org/2026/10/fsb-finalises-sound-practices-for-the-responsible-adoption-of-artificial-intelligence-ai/), 15 October 2026.
+- Reserve Bank of India, [Guidance on Responsible Adoption of Artificial Intelligence in the Financial Sector](https://rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0), 10 December 2026.
+- FCA, [Building the future of finance in the age of AI](https://www.fca.org.uk/news/speeches/building-future-finance-age-ai), 2026.
+- London Stock Exchange, [Market Data Policy Guidelines 2026](https://docs.londonstockexchange.com/sites/default/files/documents/market-data-policy-guidelines-2026_1.pdf), effective 1 January 2026.
+- Cboe, [Market Data Policies](https://cdn.cboe.com/resources/membership/Market_Data_Policies.pdf), current policy document.
+- LSEG, [AI-ready market data licensing intelligence](https://www.lseg.com/en/about-us/new-at-lseg/making-market-data-administration-simpler-with-ai-ready-licensing-intelligence), 8 October 2026.
+- ESMA, [Supervisory briefing on algorithmic trading](https://www.esma.europa.eu/press-news/esma-news/esma-issues-supervisory-briefing-algorithmic-trading), 26 February 2026.
+- EUR-Lex, [Digital Operational Resilience Act — Regulation (EU) 2022/2554](https://eur-lex.europa.eu/eli/reg/2022/2554/oj).
+- Uganda CMA, [Warning against fraudulent and unlicensed financial schemes and operators](https://cmauganda.co.ug/2020/09/28/warning-against-fraudulent-and-unlicensed-financial-schemes-and-operators/).
+- Bank of Uganda, [Financial Infrastructure and Innovation — Regulatory Sandbox](https://bou.or.ug/financial_infrastructure_innovation).
+
+**Source classification:** legislation/regulatory rules (e.g. DORA and MiFID II) must be distinguished from supervisory briefings, voluntary guidance, regulator speeches, survey findings and exchange/provider contract policies. Exchange licensing terms are contractual conditions, not generally applicable legislation. All conclusions require activity- and entity-specific legal review.
