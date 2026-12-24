@@ -25,6 +25,7 @@ The canonical project and repository identity is **ODEIQurbanOS**. Original supp
 - [Execution roadmap](ROADMAP.md)
 - [Demo-data requirements](docs/DEMO_DATA_REQUIREMENTS.md)
 - [Multi-dimensional AI agent operational contract](docs/AI_AGENT_OPERATIONAL_CONTRACT.md)
+- [AI model governance lifecycle contract](docs/architecture/AI_MODEL_GOVERNANCE_CONTRACT.md)
 
 Version 2.0 extends Version 1.0; it does not replace it. The original security, risk, compliance, financial-separation, regulatory and simulation-first requirements remain in force.
 
