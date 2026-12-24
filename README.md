@@ -19,6 +19,7 @@ The canonical project and repository identity is **ODEIQurbanOS**. Original supp
 - [Portfolio, Quant Ledger and Treasury Separation Contract](docs/architecture/FINANCIAL_LEDGER_PORTFOLIO_RECONCILIATION_CONTRACT.md)
 - [Research, Strategy and Reproducibility Contract](docs/architecture/RESEARCH_STRATEGY_REPRODUCIBILITY_CONTRACT.md)
 - [MAC, MAD, demo-data and environment operations contract](docs/architecture/MAC_MAD_DEMO_DATA_OPERATIONS_CONTRACT.md)
+- [SQLite MAC demo-data metadata persistence foundation](docs/architecture/SQLITE_MAC_DEMO_DATA_FOUNDATION.md)
 - [Platform blueprint index](docs/blueprints/README.md)
 - [Complete platform blueprint — Version 1.0](docs/blueprints/ODEIQURBANOS_PLATFORM_BLUEPRINT_V1.md)
 - [Mandatory platform-wide enhancements — Version 2.0](docs/blueprints/ODEIQURBANOS_PLATFORM_BLUEPRINT_V2.md)
@@ -41,7 +42,7 @@ Version 2.0 extends Version 1.0; it does not replace it. The original security, 
 
 ## MAC-governed demo data
 
-The required Master Admin Console (MAC) demo-data controls are **Turn ON, Turn OFF, Hide, Show, Seed, Reset and Remove**. These are requirements, not implemented capabilities. They require scoped permissions, auditability, deterministic synthetic datasets and isolation from real users, production financial records, customer funds and live execution.
+The required Master Admin Console (MAC) demo-data controls are **Turn ON, Turn OFF, Hide, Show, Seed, Reset and Remove**. The full MAC/MAD application capabilities remain requirements. A development/test-only metadata state machine exists, and PR #179 proposes durable SQLite persistence for its namespace state and idempotency results. Neither provides a production MAC UI, application-record fixture loader, verified deletion worker or complete audit/retention service. All demo data must remain isolated from real users, production financial records, customer funds and live execution.
 
 ## Product safety principles
 
