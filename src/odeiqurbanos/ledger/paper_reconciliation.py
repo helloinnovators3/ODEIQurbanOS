@@ -99,6 +99,9 @@ def reconcile_paper_balances(portfolio_snapshot: dict, ledger_snapshot: dict,
         currency = mapping.get("currency")
         if not isinstance(mapping_ref, str) or not mapping_ref.strip() or mapping_ref in seen_mappings:
             raise ValueError("mapping references must be unique and non-empty")
+        if (not isinstance(left_ref, str) or not left_ref.strip()
+                or not isinstance(right_ref, str) or not right_ref.strip()):
+            raise ValueError("source balance references must be non-empty strings")
         if left_ref in seen_left or right_ref in seen_right:
             raise ValueError("each source balance may be mapped only once")
         if left_ref not in left["balances"] or right_ref not in right["balances"]:
