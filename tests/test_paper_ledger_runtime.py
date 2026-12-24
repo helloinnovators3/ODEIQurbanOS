@@ -227,5 +227,35 @@ class PaperLedgerTests(unittest.TestCase):
             )
 
 
+    def test_trial_balance_rejects_mutated_account_scope_in_stored_journal(self):
+        self.post()
+        key = ("tenant-a", "workspace-a", "paper-simulation", "journal-1")
+        self.store.by_journal_ref[key]["payload"]["account_scope_ref"] = "paper-account-b"
+        with self.assertRaisesRegex(ValueError, "immutable indexes"):
+            project_paper_trial_balance(
+                self.store, tenant_ref="tenant-a", workspace_ref="workspace-a",
+                account_scope_ref="paper-account-a", currency="USD",
+            )
+
+    def test_trial_balance_rejects_mutated_currency_in_stored_journal(self):
+        self.post()
+        key = ("tenant-a", "workspace-a", "paper-simulation", "journal-1")
+        self.store.by_journal_ref[key]["payload"]["currency"] = "EUR"
+        with self.assertRaisesRegex(ValueError, "immutable indexes"):
+            project_paper_trial_balance(
+                self.store, tenant_ref="tenant-a", workspace_ref="workspace-a",
+                account_scope_ref="paper-account-a", currency="USD",
+            )
+
+    def test_trial_balance_rejects_missing_idempotency_index(self):
+        self.post()
+        self.store.by_idempotency.clear()
+        with self.assertRaisesRegex(ValueError, "immutable indexes"):
+            project_paper_trial_balance(
+                self.store, tenant_ref="tenant-a", workspace_ref="workspace-a",
+                account_scope_ref="paper-account-a", currency="USD",
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
