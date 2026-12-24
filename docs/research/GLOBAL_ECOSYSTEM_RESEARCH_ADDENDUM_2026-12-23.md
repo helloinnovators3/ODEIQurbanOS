@@ -456,3 +456,31 @@ Official sources:
 6. Logs and evidence should connect model/version, data provenance, tool call, actor, approval, decision and outcome without exposing secrets or licensed data unnecessarily.
 
 **Scope qualification:** the MAS guidelines, RBI guidance, BoE/FCA survey and exchange policies have different legal effects, entity perimeters and effective dates. They inform product controls and jurisdiction-specific assessment; none establishes that all obligations apply to every ODEIQurbanOS deployment.
+
+
+## 16. UK 2026 AI supervisory evidence — deployment autonomy, monitoring and concentration
+
+The Bank of England and FCA published their 2026 survey of AI in UK financial services on 26 October 2026. The survey reports that 86% of responding firms currently use AI. It reports AI agents deployed at 80% of respondent firms, with another 14% planning deployment over the following 12 months. These are survey respondent figures, not estimates for all financial institutions or all global firms.
+
+The survey's autonomy breakdown is more important for architecture than the headline adoption rate: respondents reported broad autonomy in only 2% of deployed agent use, while decision-support use was reported by 80%. The report also identifies unevenness in post-deployment controls: ongoing monitoring, leakage testing and periodic review/recertification were each reported by around half of respondents. Third-party AI oversight and vendor model risk management were among the most commonly reported governance challenges.
+
+The Bank/FCA AI Consortium's 2026 report further warns that agentic systems can chain planning, tool selection, memory, credentials and actions faster than conventional human oversight can intervene. It recommends assurance across the wider AI model system, not merely the underlying model. Deployment should be restricted, redesigned or deferred where testing, monitoring, intervention and fallback cannot be demonstrated.
+
+The FCA's updated good-practice publication (19 October 2026; updated 1 December 2026) reinforces that existing regulatory expectations continue to apply to firms' AI use and highlights safety/security/robustness, fairness/transparency, accountability/governance, and contestability/redress.
+
+### Engineering implications
+
+- Record autonomy level explicitly for each agent and each permitted action; do not infer authority from the model or tool name.
+- Keep default ODEIQurbanOS agent behavior in research/decision-support mode. Any constrained execution requires a separately approved policy, authenticated identity, scoped tool, independent risk decision and auditable approval.
+- Monitor the entire deployed system: model version, prompts/instructions, planning, tool catalogue, inter-agent messages, memory, credentials, permissions, data sources and external service dependencies.
+- Require pre-deployment and material-change testing, canary/rollback controls, live monitoring, leakage testing, periodic recertification and incident playbooks.
+- Maintain provider concentration, substitutability, outage, exit and fallback evidence for hosted models, cloud and critical data suppliers.
+- Provide an immediate stop/revoke path for agent credentials and tool permissions. A human-approval label is not sufficient if intervention cannot stop chained actions.
+
+### Official sources
+
+- Bank of England and FCA, [Artificial intelligence in UK financial services — 2026](https://www.bankofengland.co.uk/report/2026/artificial-intelligence-in-uk-financial-services-2026), published 26 October 2026.
+- Bank of England, [Artificial Intelligence Consortium Report 2026](https://www.bankofengland.co.uk/report/2026/artificial-intelligence-consortium-report-2026), published December 2026.
+- FCA, [AI in financial services: good practice and areas for improvement](https://www.fca.org.uk/publications/good-poor-practice/ai-financial-services), published 19 October 2026; updated 1 December 2026.
+
+**Scope qualification:** these are UK supervisory and industry evidence sources. The survey describes responding firms and is not a global market census. Legal obligations must be mapped to the regulated entity, actual activity and applicable jurisdiction.
