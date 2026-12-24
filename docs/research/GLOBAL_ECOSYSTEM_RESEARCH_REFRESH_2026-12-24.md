@@ -103,7 +103,7 @@ ESMA's February 2026 supervisory briefing and MiFID II Article 17 remain importa
 
 The Uganda Capital Markets Authority describes its capital-markets mandate and published licensed-firm information in relation to securities-business activities. Its Regulatory Sandbox Rules were launched in 2025 for supervised experimentation in the capital-markets context.
 
-The Bank of Uganda's National Payment System sandbox FAQ describes a sandbox limited to payment-space financial services, products and solutions. It does not cover every form of financial innovation.
+The Bank of Uganda's National Payment System sandbox FAQ describes a sandbox limited to payment-space financial services, products and solutions. It does not cover every form of financial innovation. The National Payment Systems Act sections 16–18 establish the framework and approval/supervision conditions: https://ulii.org/en/akn/ug/act/2020/15/eng%402023-12-31.
 
 **Required pre-launch work:**
 - Map each product feature to its actual activity, customer, instrument, legal entity, decision-maker, order/funds flow and custody role.
@@ -175,13 +175,46 @@ Parallel work is appropriate for independent contracts, validators, tests and do
 1. **OQ-18:** SQLite paper-exposure reservations are merged, with transactional cross-connection reservations, scoped idempotency, expiry and release. Remaining work: authoritative exposure snapshot versioning, durable audit integration, stress/liquidity controls and backup/recovery evidence.
 2. **OQ-19:** SQLite paper-ledger persistence is merged, with transactional journal posting, scoped uniqueness, exact idempotent replay, reversal validation and restart-safe trial-balance projection. Remaining work: schema migration strategy, tamper-evident audit/export, backup/restore drills and reconciliation integration.
 3. **OQ-08:** reproducible experiment manifests and a SQLite registry are merged. Remaining work: registry migrations, retention, access audit, artifact storage, isolated experiment execution and reproducibility verification.
-4. **OQ-14:** SQLite paper-order acceptance is under PR #154. It adds restart persistence, scoped uniqueness, exact replay protection and concurrent acceptance tests. It remains paper-only; matching, fills, lifecycle persistence and OMS reconciliation remain future work.
+4. **OQ-14:** SQLite paper-order acceptance is merged in PR #154, with restart persistence, scoped uniqueness, exact replay protection and concurrent acceptance tests. It remains paper-only; no matching engine, authenticated external fills or live execution exists.
 5. **OQ-01/OQ-02:** authenticated identity boundary and durable tenant/workspace provisioning.
 6. **OQ-05/OQ-06:** rights-authority integration, licensed ingestion lineage, usage accounting and revocation.
-7. **OQ-15:** durable OMS events, synthetic matching/fills, cancel/replace and event-sourced reconciliation.
+7. **OQ-15:** append-only SQLite lifecycle event persistence is merged in PR #156, including versioning, scoped idempotency and restart-safe projections. Remaining work includes synthetic matching/fill generation, cancel/replace semantics, authenticated provider evidence and full event reconciliation.
 8. **OQ-09/OQ-10/OQ-13:** sandboxed strategy execution, AI evaluation and realistic backtesting.
-9. **MAC/MAD/frontend:** authenticated service integration, role-aware workflows, operational evidence and demo-data workers.
+9. **MAC/MAD/frontend:** PR #179 proposes durable SQLite demo-data namespace metadata and idempotency persistence. Remaining work includes authenticated service integration, role-aware MAC/MAD workflows, actual synthetic fixture loading/verified cleanup workers, operational evidence and full frontend-to-service integration.
 10. **OQ-22/OQ-23/OQ-24:** durable webhook infrastructure, subscription metering and institutional controls.
+
+
+## 9A. Late-2026 supervisory and licensing developments
+
+### MAS AI risk-management guidelines (7 October 2026)
+
+MAS issued AI Risk Management Guidelines covering financial institutions and all forms of AI. The expectations include board/senior-management accountability, AI inventories and materiality assessment, lifecycle controls, human oversight, cybersecurity, monitoring, change management and third-party AI assurance. The Guidelines take effect on 7 October 2027, with specified sections phased to 7 October 2028. They are a Singapore supervisory framework and should not be represented as Ugandan law.
+
+**ODEIQurbanOS implication:** OQ-09 should maintain an AI-system inventory and use-case materiality record; capture model/vendor versions, data provenance, testing, human oversight, monitoring and rollback evidence; and assess third-party model/API concentration and exit arrangements.
+
+### ESMA's 2027 AI-in-investment-services Common Supervisory Action
+
+On 1 December 2026 ESMA announced a 2027 Common Supervisory Action with national competent authorities to examine AI use in investment services, governance and oversight, third-party tools, investor risks, bias, inaccurate outputs and safeguards.
+
+**ODEIQurbanOS implication:** any future investment-service-facing AI features need documented use-case approval, clear accountable owners, output testing, human oversight and controls for third-party AI. This is a supervisory examination plan, not a new blanket permission or a standalone legislation instrument.
+
+### EBA third-party risk guidelines and DORA
+
+The EBA published final third-party risk guidelines on 18 September 2026, focusing on arrangements supporting critical or important functions and the lifecycle of due diligence, contracting, subcontracting, monitoring, documentation and exit strategies. DORA Article 28 keeps regulated financial entities responsible for their obligations when they use ICT providers. Applicability depends on entity type and jurisdiction.
+
+**ODEIQurbanOS implication:** build a provider register, criticality assessment, subcontractor map, concentration analysis, service-level and incident clauses, audit/access rights, data-location controls, tested exit plans and recovery evidence. This must cover cloud, data, model, identity and execution providers.
+
+### Exchange licensing and AI data flows
+
+The 2026 LSE Market Data Policy Guidelines state that existing data policies apply to AI uses and identify derived-data creation, real-time data in trading/non-trading applications and redistribution as licensable use cases. Cboe policy materials explicitly include LLM transmission/training/operation among non-display-use examples. These are contractual policy/licensing controls, not universal legislation.
+
+**ODEIQurbanOS implication:** OQ-05 entitlements must explicitly classify display, internal non-display, trading, risk, OMS, valuation, derived outputs, AI inference, RAG/context transmission, training, evaluation, caching, retention and redistribution. Enforce permissions at the data access path and record usage/audit evidence; do not infer rights from API credentials.
+
+### Uganda regulatory perimeter
+
+The CMA's capital-markets sandbox and Bank of Uganda's National Payment System sandbox are separate regimes. The NPS Act sections 16–18 provide for a payment-system sandbox with defined application, access and supervisory conditions. BoU's FAQ describes its scope as payment-space financial services and solutions. The CMA's sandbox is a capital-markets innovation channel. Neither sandbox should be treated as blanket authorization for brokerage, investment advice, custody, portfolio management or payment activity outside its terms.
+
+**ODEIQurbanOS implication:** maintain a feature-by-jurisdiction matrix and obtain Uganda-qualified legal review before enabling regulated services. Keep software/research/paper simulation separated from advice, discretionary management, brokerage, order routing, custody and payments.
 
 ## 10. Sources and evidence
 
@@ -190,6 +223,11 @@ Parallel work is appropriate for independent contracts, validators, tests and do
 - Bank of England, *Artificial Intelligence Consortium Report 2026* (3 December 2026): https://www.bankofengland.co.uk/report/2026/artificial-intelligence-consortium-report-2026
 - Bank of England, *Financial Stability Report — November 2026*: https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026
 - Financial Stability Board, *Sound Practices for Responsible Adoption of Artificial Intelligence* (15 October 2026): https://www.fsb.org/2026/10/fsb-finalises-sound-practices-for-the-responsible-adoption-of-artificial-intelligence-ai/
+- MAS, *Guidelines on Artificial Intelligence Risk Management for Financial Institutions* (7 October 2026): https://www.mas.gov.sg/regulation/guidelines/guidelines-on-artificial-intelligence-risk-management-for-financial-institutions
+- MAS, responsible AI adoption media release (7 October 2026): https://www.mas.gov.sg/news/media-releases/2026/mas-sets-out-supervisory-expectations-on-responsible-ai-adoption-by-financial-institutions
+- ESMA, 2027 Common Supervisory Action on AI in investment services (1 December 2026): https://www.esma.europa.eu/press-news/esma-news/esma-and-national-authorities-examine-use-ai-investment-services
+- EBA, final Guidelines on the management of third-party risk (18 September 2026): https://www.eba.europa.eu/publications-and-media/press-releases/eba-publishes-its-final-guidelines-management-third-party-risk-delivering-more-proportionate-and
+- EU Digital Operational Resilience Act, Article 28: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32022R2554
 - ESMA, *Supervisory Briefing on Algorithmic Trading in the EU* (26 February 2026): https://www.esma.europa.eu/press-news/esma-news/esma-issues-supervisory-briefing-algorithmic-trading
 - MiFID II Article 17: https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifid-ii/article-17-algorithmic-trading
 - Uganda CMA, licensed firms: https://cmauganda.co.ug/licensed-firms-2/
