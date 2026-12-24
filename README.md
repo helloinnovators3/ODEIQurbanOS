@@ -10,6 +10,7 @@ The canonical project and repository identity is **ODEIQurbanOS**. Original supp
 
 - [Complete visual architecture and project map](docs/architecture/ODEIQURBANOS_COMPLETE_VISUAL_ARCHITECTURE.md)
 - [Global ecosystem research and parallel module delivery plan](docs/architecture/GLOBAL_ECOSYSTEM_RESEARCH_AND_PARALLEL_DELIVERY.md)
+- [Global ecosystem research addendum — 2026-12-23](docs/research/GLOBAL_ECOSYSTEM_RESEARCH_ADDENDUM_2026-12-23.md)
 - [Research-to-paper-trading integration contracts](docs/architecture/RESEARCH_TO_PAPER_TRADING_CONTRACTS.md)
 - [Machine-readable contracts, fixtures and conformance tests](contracts/README.md)
 - [Identity, tenant and policy decision contract](docs/architecture/IDENTITY_TENANT_POLICY_CONTRACT.md)
