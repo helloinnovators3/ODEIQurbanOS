@@ -125,8 +125,32 @@ class SQLitePaperPortfolioStore:
 
     def project(self, *, trusted_tenant_ref: str, trusted_workspace_ref: str,
                 trusted_account_scope_ref: str) -> dict[str, Any]:
+        """Build a complete bounded projection from one consistent read snapshot.
+
+        Refuse oversized histories rather than silently returning a partial portfolio.
+        """
         scope = self._scope(trusted_tenant_ref, trusted_workspace_ref, trusted_account_scope_ref)
-        fills = self.list_fills(trusted_tenant_ref=scope[0], trusted_workspace_ref=scope[1],
-                                trusted_account_scope_ref=scope[2], limit=10000)
+        with closing(self._connect()) as connection:
+            connection.execute("BEGIN")
+            try:
+                count = connection.execute(
+                    """SELECT COUNT(*) FROM paper_portfolio_fills
+                    WHERE tenant_ref=? AND workspace_ref=? AND account_scope_ref=?""",
+                    scope,
+                ).fetchone()[0]
+                if count > 10000:
+                    raise ValueError("portfolio projection exceeds the 10000-fill limit")
+                rows = connection.execute(
+                    """SELECT fill_json FROM paper_portfolio_fills
+                    WHERE tenant_ref=? AND workspace_ref=? AND account_scope_ref=?
+                    ORDER BY sequence""",
+                    scope,
+                ).fetchall()
+                connection.execute("COMMIT")
+            except Exception:
+                if connection.in_transaction:
+                    connection.execute("ROLLBACK")
+                raise
+        fills = [json.loads(row["fill_json"]) for row in rows]
         return project_paper_positions(fills, tenant_ref=scope[0],
             workspace_ref=scope[1], account_scope_ref=scope[2])
