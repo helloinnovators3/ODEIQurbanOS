@@ -57,8 +57,9 @@ class PaperPortfolioProjectionTests(unittest.TestCase):
 
     def test_rejects_sell_that_would_create_short_position(self):
         changed = [dict(self.fills[0])]
-        changed.append({**self.fills[0], "fill_ref": "fill-short",
-                        "side": "SELL", "quantity": "11", "price": "90"})
+        changed.append({**self.fills[0], "source_event_ref": "event-short",
+                        "fill_ref": "fill-short", "side": "SELL",
+                        "quantity": "11", "price": "90"})
         with self.assertRaisesRegex(ValueError, "exceeds available"):
             self.project(changed)
 
