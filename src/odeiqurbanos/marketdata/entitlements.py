@@ -97,15 +97,27 @@ def evaluate_market_data_entitlement(
     subject = payload["subject"]
     if not isinstance(subject, dict) or set(subject) != {"subject_type", "subject_ref"}:
         raise ValueError("entitlement subject is invalid")
-    if subject["subject_type"] not in {"user", "device", "service"}:
+    if not isinstance(subject["subject_type"], str) or subject["subject_type"] not in {"user", "device", "service"}:
         raise ValueError("unsupported subject type")
     _nonempty(subject["subject_ref"], "subject_ref")
-    if payload["requested_use"] not in USES or requested_use not in USES:
+    if (not isinstance(payload["requested_use"], str) or payload["requested_use"] not in USES
+            or not isinstance(requested_use, str) or requested_use not in USES):
         raise ValueError("unknown requested data use")
-    if payload["entitlement_status"] not in STATUSES:
+    if not isinstance(payload["entitlement_status"], str) or payload["entitlement_status"] not in STATUSES:
         raise ValueError("unknown entitlement status")
-    if payload["decision"] not in {"allow", "deny"}:
+    if not isinstance(payload["decision"], str) or payload["decision"] not in {"allow", "deny"}:
         raise ValueError("unknown entitlement decision")
+    for field, value in (
+        ("requested_provider_ref", requested_provider_ref),
+        ("requested_agreement_ref", requested_agreement_ref),
+        ("requested_dataset_ref", requested_dataset_ref),
+        ("requested_subject_type", requested_subject_type),
+        ("requested_subject_ref", requested_subject_ref),
+        ("geography", geography),
+    ):
+        _nonempty(value, field)
+    if requested_venue_ref is not None:
+        _nonempty(requested_venue_ref, "requested_venue_ref")
 
     permitted = payload["permitted_uses"]
     geography_rules = payload["geography"]
