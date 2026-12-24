@@ -16,9 +16,9 @@ class PaperPortfolioProjectionTests(unittest.TestCase):
             "source_event_digest": "sha256:" + "b" * 64,
         }
         self.fills = [
-            {**base, "fill_ref": "fill-1", "side": "BUY", "quantity": "10", "price": "100"},
-            {**base, "fill_ref": "fill-2", "side": "BUY", "quantity": "10", "price": "120"},
-            {**base, "fill_ref": "fill-3", "side": "SELL", "quantity": "5", "price": "130"},
+            {**base, "source_event_ref": "event-1", "fill_ref": "fill-1", "side": "BUY", "quantity": "10", "price": "100"},
+            {**base, "source_event_ref": "event-2", "fill_ref": "fill-2", "side": "BUY", "quantity": "10", "price": "120"},
+            {**base, "source_event_ref": "event-3", "fill_ref": "fill-3", "side": "SELL", "quantity": "5", "price": "130"},
         ]
 
     def project(self, fills=None):
@@ -42,6 +42,12 @@ class PaperPortfolioProjectionTests(unittest.TestCase):
         changed = [dict(x) for x in self.fills]
         changed[0]["financial_domain"] = "live"
         with self.assertRaisesRegex(ValueError, "paper-simulation"):
+            self.project(changed)
+
+    def test_rejects_duplicate_source_event_reference(self):
+        changed = [dict(x) for x in self.fills]
+        changed[1]["source_event_ref"] = changed[0]["source_event_ref"]
+        with self.assertRaisesRegex(ValueError, "duplicate source event"):
             self.project(changed)
 
     def test_rejects_duplicate_fill_reference(self):
