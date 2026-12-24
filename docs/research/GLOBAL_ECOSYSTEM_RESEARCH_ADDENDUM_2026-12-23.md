@@ -556,3 +556,76 @@ Uganda CMA public material emphasizes that investment advisers, securities broke
 - Bank of Uganda, [Financial Infrastructure and Innovation — Regulatory Sandbox](https://bou.or.ug/financial_infrastructure_innovation).
 
 **Source classification:** legislation/regulatory rules (e.g. DORA and MiFID II) must be distinguished from supervisory briefings, voluntary guidance, regulator speeches, survey findings and exchange/provider contract policies. Exchange licensing terms are contractual conditions, not generally applicable legislation. All conclusions require activity- and entity-specific legal review.
+
+
+## 10. Global research refresh — 24 December 2026 (additional primary-source review)
+
+This supplemental review adds late-2026 official materials relevant to AI governance, market-data licensing, autonomous financial operations and Uganda's regulatory landscape. These materials are research inputs, not evidence of ODEIQurbanOS authorization or provider approval.
+
+### 10.1 Financial Stability Board — responsible AI practices
+
+The Financial Stability Board's final report of 15 October 2026 sets out 12 sound practices grouped around enterprise governance and lifecycle risk management. The themes include clear board/senior-management accountability, defined roles, AI risk integration, use-case materiality assessment, data governance, explainability, performance evaluation, human oversight, cyber/ICT risk and third-party dependencies.
+
+**Engineering consequences:** OQ-09 should maintain an inventory of AI use cases and model/system dependencies; attach risk classification, accountable owner, permitted purpose and evaluation evidence; enforce change approvals and monitoring; and provide a reversible disable/suspend path for agent tools and models. These controls must apply to the complete AI model system, including data pipelines, prompts, retrieval, tools, memory, providers and downstream actions.
+
+Source: FSB, *Finalises sound practices for the responsible adoption of AI* (15 October 2026): https://www.fsb.org/2026/10/fsb-finalises-sound-practices-for-the-responsible-adoption-of-artificial-intelligence-ai/
+
+### 10.2 Bank of England — AI systems with autonomy and edge-case risks
+
+The Bank of England's 2026 AI Consortium Report describes cases where conventional governance may not produce sufficient evidence, monitoring or control for systems whose behaviour changes dynamically or whose actions can occur faster than conventional oversight. It supports deployment only where testing and proportionate controls can be demonstrated; otherwise use should be restricted, redesigned or deferred.
+
+**Engineering consequences:** agent autonomy must be a separately governed permission, not an incidental property of model choice. Require pre-deployment scenario testing, tool-call traceability, bounded action budgets, live intervention, kill/suspend controls, fallback procedures and evidence that controls work under failure and adversarial conditions.
+
+Source: Bank of England, *Artificial Intelligence Consortium Report 2026*: https://www.bankofengland.co.uk/report/2026/artificial-intelligence-consortium-report-2026
+
+### 10.3 Singapore MAS — AI risk management across use cases
+
+MAS issued its Guidelines on AI Risk Management for Financial Institutions on 7 October 2026. The official announcement describes an approach covering AI inventories, use-case materiality, data governance, testing, human oversight, cybersecurity, monitoring, change management and third-party AI. MAS states the guidelines take effect on 7 October 2027.
+
+**Engineering consequences:** maintain both an enterprise AI inventory and per-use-case records; document materiality and residual risk; test model and system performance; record human oversight and escalation; and assess third-party model suitability and assurance. The guidelines are applicable to institutions within MAS' remit, not automatically to every software provider or jurisdiction.
+
+Source: MAS, *MAS Sets Out Supervisory Expectations on Responsible AI Adoption by Financial Institutions* (7 October 2026): https://www.mas.gov.sg/news/media-releases/2026/mas-sets-out-supervisory-expectations-on-responsible-ai-adoption-by-financial-institutions
+
+### 10.4 Exchange data policies — AI and non-display use
+
+The LSE's 2026 Market Data Policy Guidelines state that existing policies apply regardless of the technology used to process data and identify AI use, derived-data creation, real-time trading/non-trading applications and redistribution as licensable use cases. They also describe technical entitlement controls and auditability for AI environments.
+
+Cboe's 2026 market-data policy materials identify AI/ML/LLM training and operation, facilitating data transmission to LLMs, automated trading, order routing, risk analytics and portfolio valuation as potential non-display use cases, subject to the applicable policy and product terms.
+
+**Engineering consequences:** OQ-05/OQ-06 need purpose-specific entitlement decisions and auditable usage evidence. A data connection or API credential must never be treated as proof of permission for a specific use. Separate display, research, backtest, inference, training, automated execution, derived-data and redistribution rights. The actual contract, venue, product, customer and use case determine the permission.
+
+Sources:
+- London Stock Exchange, *Market Data Policy Guidelines 2026*: https://docs.londonstockexchange.com/sites/default/files/documents/market-data-policy-guidelines-2026_1.pdf
+- Cboe, *Market Data Policies*: https://cdn.cboe.com/resources/membership/Market_Data_Policies.pdf
+- LSE Market Data Licensing: https://www.londonstockexchange.com/en/markets-products/market-data/market-data-licensing
+
+### 10.5 Uganda — distinguish capital-markets and national-payment-system sandboxes
+
+Uganda CMA announced its capital-markets Regulatory Sandbox Rules in October 2025. Bank of Uganda separately describes its Regulatory Sandbox under section 16 of the National Payment Systems Act, 2020, for limited-scale supervised testing of eligible payment-system innovations.
+
+**Engineering consequences:** OQ-04 must maintain separate legal-perimeter assessments for capital-markets services and payment-system services. A sandbox framework in one remit is not blanket authorization for brokerage, investment advice, custody, exchange activity or payment services outside its scope. Any sandbox participation requires its own eligibility assessment, regulator engagement and conditions.
+
+Sources:
+- Uganda CMA, *CMA Launches Regulatory Sandbox to Accelerate Fintech Innovation* (8 October 2025): https://cmauganda.co.ug/2025/10/08/cma-launches-regulatory-sandbox-to-accelerate-fintech-innovation/
+- Bank of Uganda, *Financial Infrastructure and Innovation — Regulatory Sandbox*: https://bou.or.ug/financial_infrastructure_innovation
+
+### 10.6 DFSA — agentic AI in regulatory workflows
+
+The DFSA announced on 11 December 2026 that it is deploying purpose-built agents across regulatory functions, including rulebook navigation, screening support and structured risk assessment. Its announcement describes controlled-source operation, references to supporting regulatory material and augmentation rather than replacement of human expertise.
+
+**Engineering consequences:** retrieval-grounded research agents should cite the exact authoritative source and passage; screening and risk-support agents should present evidence and uncertainty rather than make final regulated decisions; and the workflow must retain accountable human review.
+
+Source: DFSA, *Advances AI-enabled regulation with deployment of Agentic AI across regulatory functions* (11 December 2026): https://dfsaen.thomsonreuters.com/rulebook/11-december-2026-dfsa-advances-ai-enabled-regulation-deployment-agentic-ai-across
+
+### 10.7 Updated research-to-engineering priorities
+
+| Research finding | Engineering response | Modules |
+|---|---|---|
+| AI model-system governance and third-party dependencies | AI inventory, risk classification, evaluation evidence, change approval, tool revocation | OQ-09, OQ-02, MAC |
+| Autonomous actions can outpace oversight | Explicit autonomy grants, action budgets, live intervention, fallback and kill controls | OQ-09, OQ-18, OQ-11 |
+| AI and non-display use can require specific exchange licences | Purpose-specific entitlements, lineage, technical usage audit and fail-closed access | OQ-05, OQ-06, OQ-08 |
+| Market-data rights vary by venue/product/use/customer | Provider-neutral rights catalogue and contract-backed policy decisions | OQ-05, OQ-06 |
+| Uganda sandbox remits are distinct | Separate capital-markets and payment-system jurisdiction gates | OQ-04, OQ-20, OQ-23 |
+| Regulatory agents must ground output in controlled sources | Citation-backed retrieval and human-reviewed decisions | OQ-09, OQ-04 |
+
+The overall research baseline continues to cover all 24 modules and the ODEI ecosystem boundaries. These findings refine requirements; they do not change formal module status or grant any regulatory permission.
