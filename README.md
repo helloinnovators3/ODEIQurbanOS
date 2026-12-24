@@ -14,6 +14,7 @@ The canonical project and repository identity is **ODEIQurbanOS**. Original supp
 - [Research-to-paper-trading integration contracts](docs/architecture/RESEARCH_TO_PAPER_TRADING_CONTRACTS.md)
 - [Machine-readable contracts, fixtures and conformance tests](contracts/README.md)
 - [Identity, tenant and policy decision contract](docs/architecture/IDENTITY_TENANT_POLICY_CONTRACT.md)
+- [Identity policy runtime foundation](docs/architecture/IDENTITY_POLICY_RUNTIME_FOUNDATION.md)
 - [Portfolio, Quant Ledger and Treasury Separation Contract](docs/architecture/FINANCIAL_LEDGER_PORTFOLIO_RECONCILIATION_CONTRACT.md)
 - [Research, Strategy and Reproducibility Contract](docs/architecture/RESEARCH_STRATEGY_REPRODUCIBILITY_CONTRACT.md)
 - [MAC, MAD, demo-data and environment operations contract](docs/architecture/MAC_MAD_DEMO_DATA_OPERATIONS_CONTRACT.md)
