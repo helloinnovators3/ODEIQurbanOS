@@ -1,0 +1,620 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odeiqurbanos.invalid/contracts/research-strategy/v1/message.schema.json",
+  "title": "ODEIQurbanOS research and strategy message v1",
+  "description": "Architecture-neutral technical-analysis, strategy, AI research, backtest and arbitrage opportunity contracts. No execution authority is defined.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "message_type": {
+      "enum": [
+        "IndicatorDefinition",
+        "StrategyVersion",
+        "ResearchSignal",
+        "BacktestRun",
+        "ArbitrageOpportunity"
+      ]
+    },
+    "message_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tenant_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workspace_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "enum": [
+        "development",
+        "test",
+        "paper-simulation"
+      ]
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "message_type",
+    "message_id",
+    "occurred_at",
+    "tenant_ref",
+    "workspace_ref",
+    "environment",
+    "correlation_id",
+    "payload"
+  ],
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    },
+    "indicator_definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "indicator_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "formula_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_fields": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "timeframes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "warmup_bars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "availability": {
+          "enum": [
+            "completed_bar_close",
+            "intrabar"
+          ]
+        },
+        "output_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "missing_data_policy": {
+          "enum": [
+            "reject",
+            "skip_with_warning",
+            "explicit_null"
+          ]
+        },
+        "rounding_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "indicator_ref",
+        "version",
+        "formula_version",
+        "input_fields",
+        "timeframes",
+        "warmup_bars",
+        "availability",
+        "output_unit",
+        "missing_data_policy",
+        "rounding_version"
+      ]
+    },
+    "strategy_version": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "strategy_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "parameter_schema_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "dataset_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "engine_compatibility": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review_status": {
+          "enum": [
+            "draft",
+            "review_required",
+            "approved_for_research",
+            "rejected",
+            "retired"
+          ]
+        },
+        "output_kind": {
+          "enum": [
+            "research_signal",
+            "order_intent"
+          ]
+        },
+        "sandbox": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "network": {
+              "const": false
+            },
+            "filesystem": {
+              "const": false
+            },
+            "secrets": {
+              "const": false
+            },
+            "broker_access": {
+              "const": false
+            },
+            "direct_order_submission": {
+              "const": false
+            }
+          },
+          "required": [
+            "network",
+            "filesystem",
+            "secrets",
+            "broker_access",
+            "direct_order_submission"
+          ]
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value_type": {
+                "enum": [
+                  "integer",
+                  "decimal",
+                  "boolean",
+                  "enum"
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minimum": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "maximum": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "value_type",
+              "unit",
+              "minimum",
+              "maximum"
+            ]
+          }
+        }
+      },
+      "required": [
+        "strategy_ref",
+        "version",
+        "artifact_digest",
+        "parameter_schema_digest",
+        "dataset_ref",
+        "engine_compatibility",
+        "review_status",
+        "output_kind",
+        "sandbox",
+        "parameters"
+      ]
+    },
+    "research_signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "signal_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instrument_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signal_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "$ref": "#/$defs/decimal"
+        },
+        "dataset_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "feature_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_cutoff_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_event_times": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "ai_generated": {
+          "type": "boolean"
+        },
+        "model_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "signal_ref",
+        "instrument_ref",
+        "signal_type",
+        "value",
+        "dataset_ref",
+        "feature_version",
+        "decision_cutoff_at",
+        "generated_at",
+        "source_event_times",
+        "ai_generated",
+        "model_ref",
+        "prompt_version",
+        "source_refs"
+      ]
+    },
+    "backtest_run": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "run_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strategy_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strategy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strategy_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "parameter_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "dataset_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "engine_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cost_model_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "calendar_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "end_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "seed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "run_ref",
+        "strategy_ref",
+        "strategy_version",
+        "strategy_digest",
+        "parameter_digest",
+        "dataset_ref",
+        "dataset_digest",
+        "engine_version",
+        "cost_model_version",
+        "calendar_ref",
+        "timezone",
+        "start_at",
+        "end_at",
+        "seed",
+        "result_digest",
+        "limitations"
+      ]
+    },
+    "arbitrage_opportunity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "opportunity_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instrument_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "buy_venue_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sell_venue_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "buy_quote_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sell_quote_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "max_quote_age_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "available_depth": {
+          "$ref": "#/$defs/decimal"
+        },
+        "gross_spread": {
+          "$ref": "#/$defs/decimal"
+        },
+        "fees": {
+          "$ref": "#/$defs/decimal"
+        },
+        "slippage": {
+          "$ref": "#/$defs/decimal"
+        },
+        "funding_and_borrow": {
+          "$ref": "#/$defs/decimal"
+        },
+        "net_edge": {
+          "$ref": "#/$defs/decimal"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "entitlements_verified": {
+          "type": "boolean"
+        },
+        "executable": {
+          "const": false
+        }
+      },
+      "required": [
+        "opportunity_ref",
+        "instrument_ref",
+        "buy_venue_ref",
+        "sell_venue_ref",
+        "buy_quote_at",
+        "sell_quote_at",
+        "max_quote_age_seconds",
+        "available_depth",
+        "gross_spread",
+        "fees",
+        "slippage",
+        "funding_and_borrow",
+        "net_edge",
+        "expires_at",
+        "entitlements_verified",
+        "executable"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "IndicatorDefinition"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/indicator_definition"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "StrategyVersion"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/strategy_version"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "ResearchSignal"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/research_signal"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "BacktestRun"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/backtest_run"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "message_type": {
+            "const": "ArbitrageOpportunity"
+          }
+        },
+        "required": [
+          "message_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/arbitrage_opportunity"
+          }
+        }
+      }
+    }
+  ]
+}
