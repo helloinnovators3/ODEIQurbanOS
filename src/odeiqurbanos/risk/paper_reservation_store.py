@@ -31,7 +31,8 @@ class SQLitePaperExposureReservationBook:
         self._database = str(database)
         if not self._database or self._database == ":memory:":
             raise ValueError("a file-backed SQLite database path is required")
-        if (isinstance(timeout_seconds, bool) or not isinstance(timeout_seconds, (int, float))\n                or not math.isfinite(timeout_seconds) or timeout_seconds <= 0):
+        if (isinstance(timeout_seconds, bool) or not isinstance(timeout_seconds, (int, float))
+                or not math.isfinite(timeout_seconds) or timeout_seconds <= 0):
             raise ValueError("timeout_seconds must be positive")
         self._timeout = float(timeout_seconds)
         with closing(self._connect()) as connection:
