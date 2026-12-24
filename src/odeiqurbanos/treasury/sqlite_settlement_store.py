@@ -8,7 +8,10 @@ from pathlib import Path
 import sqlite3
 from typing import Any
 
-from .paper_settlement import (\n    create_paper_settlement_instruction,\n    transition_paper_settlement_instruction,\n)
+from .paper_settlement import (
+    create_paper_settlement_instruction,
+    transition_paper_settlement_instruction,
+)
 
 
 class SQLitePaperSettlementStore:
