@@ -114,11 +114,23 @@ class SQLitePaperLedger:
             connection.execute("BEGIN IMMEDIATE")
             try:
                 store = self._load_scope(connection, tenant_ref, workspace_ref)
+                prior_idempotency = connection.execute(
+                    """
+                    SELECT 1 FROM paper_journals
+                    WHERE tenant_ref = ? AND workspace_ref = ?
+                      AND financial_domain = 'paper-simulation'
+                      AND idempotency_key = ?
+                    """,
+                    (tenant_ref, workspace_ref, message["idempotency_key"]),
+                ).fetchone()
                 result = post_paper_journal(
                     message, tenant_ref=tenant_ref, workspace_ref=workspace_ref,
                     store=store,
                 )
-                if result["status"] == "POSTED_PAPER":
+                # A valid exact replay returns the original accepted result.
+                # It must not attempt a second INSERT; the serialized read
+                # above is protected by BEGIN IMMEDIATE across connections.
+                if result["status"] == "POSTED_PAPER" and prior_idempotency is None:
                     connection.execute(
                         """
                         INSERT INTO paper_journals (
