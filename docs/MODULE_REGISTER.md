@@ -26,7 +26,7 @@
 | OQ-04 | Compliance & Governance | KYC/KYB references, AML controls, jurisdiction rules and audit | Independent compliance authority and jurisdiction policies | Blocked | Version 1.0 §4 |
 | OQ-05 | Market Data Engine | Real-time and historical market data | Licensed providers and specialised market-data storage | Blocked | Version 1.0 §6 |
 | OQ-06 | Market Intelligence | News, economic events, sentiment and event classification | Market data and licensed sources | Blocked | Version 1.0 §6.2 |
-| OQ-07 | Technical Analysis | Indicators, chart calculations and technical signals | Market data | Blocked | Version 1.0 §4/§6 |
+| OQ-07 | Technical Analysis | Indicators, chart calculations and technical signals | Market data | Blocked | Version 1.0 §4/§6; [deterministic indicator foundation](architecture/TECHNICAL_INDICATORS_RUNTIME_FOUNDATION.md) |
 | OQ-08 | Quant Research Lab | Statistical analysis, experiments and mathematical models | Market data; research compute/runtime decisions | Blocked | Version 1.0 §4 |
 | OQ-09 | AI Quant Engine | AI-assisted analysis, research, reporting and monitoring | Data access, model governance and independent policy controls | Blocked | Version 1.0 §4/§8 |
 | OQ-10 | Strategy Studio | Visual, code-based and AI-assisted strategy creation | Identity, research/indicators and strategy validation | Blocked | Version 1.0 §4/§7 |
@@ -85,3 +85,6 @@ Additional OQ-23 runtime evidence: a pure subscription entitlement evaluator val
 
 
 Additional OQ-05 technical evidence: a deterministic market-data entitlement evaluator now consumes the v1 rights-decision contract and checks exact provider/agreement/dataset/venue/subject/use scope, trusted tenant/workspace, geography and effective dates. It does not validate underlying provider contracts, grant rights or meter usage. See [Market Data Entitlement Evaluator Foundation](architecture/MARKET_DATA_ENTITLEMENT_EVALUATOR_FOUNDATION.md). Formal module counts remain unchanged.
+
+
+**OQ-07 technical evidence:** Pure research-only SMA, EMA and Wilder RSI calculations now consume strictly ordered, completed Decimal bars and reject bars after the decision cutoff. Warm-up periods are explicit. The runtime has no data-provider integration or execution authority and does not change OQ-07's formal Blocked status.
