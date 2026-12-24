@@ -146,6 +146,19 @@ class ResearchPaperContractTests(unittest.TestCase):
         self.assertEqual(SCHEMA["$schema"], "https://json-schema.org/draft/2020-12/schema")
         self.assertIn("allOf", SCHEMA)
 
+    def test_all_internal_schema_references_resolve(self):
+        def walk(value):
+            if isinstance(value, dict):
+                if "$ref" in value and value["$ref"].startswith("#/$defs/"):
+                    definition = value["$ref"].split("/", 2)[2]
+                    self.assertIn(definition, SCHEMA["$defs"])
+                for child in value.values():
+                    walk(child)
+            elif isinstance(value, list):
+                for child in value:
+                    walk(child)
+        walk(SCHEMA)
+
     def test_all_synthetic_fixture_messages_pass_contract_checks(self):
         self.assertEqual(len(MESSAGES), 7)
         for message in MESSAGES:
