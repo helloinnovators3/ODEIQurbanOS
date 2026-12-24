@@ -11,7 +11,7 @@
 - Conflict detection when an idempotency key or source event is reused with changed content.
 - Immutable in-memory journal records; corrections use a new journal with explicit reversal lineage.
 - Reversal must reference an existing journal and exactly invert its accounts, sides and amounts.
-- Deterministic, read-only trial-balance projection scoped to one tenant, workspace, paper account and currency; reports gross debits/credits and debit-minus-credit per account without inferring account normal balances.
+- Deterministic, read-only trial-balance projection scoped to one tenant, workspace, paper account and currency; reports gross debits/credits and debit-minus-credit per account without inferring account normal balances; verifies journal, idempotency and source-event indexes against the same canonical message before including a journal.
 - No customer, broker, payment, custody or corporate ledger access.
 
 ## Limitations
