@@ -129,7 +129,7 @@ class PaperStrategyMarketplaceListingTests(unittest.TestCase):
     def test_listing_must_remain_non_executable_after_creation(self):
         changed = copy.deepcopy(self.manifest)
         changed["execution_authority"] = True
-        with self.assertRaisesRegex(ValueError, "non-executable"):
+        with self.assertRaisesRegex(ValueError, "cannot grant execution authority"):
             self.transition(changed, "SUBMIT_FOR_REVIEW")
 
 
