@@ -81,15 +81,17 @@ def execute_demo_data_command(command: dict, *, trusted_tenant_ref: str,
         raise ValueError("expected state version must be a non-negative integer")
     if not callable(authorize) or not callable(approval_valid) or not callable(synthetic_dataset_exists):
         raise ValueError("demo-data policy, approval and dataset validators must be callable")
-    if not authorize(command):
+    if authorize(command) is not True:
         raise PermissionError("current policy does not permit demo-data command")
     if action in DESTRUCTIVE:
         approval = payload.get("approval_ref")
-        if not isinstance(approval, str) or not approval.strip() or not approval_valid(approval, action):
+        if (not isinstance(approval, str) or not approval.strip()
+                or approval_valid(approval, action) is not True):
             raise PermissionError("independent approval is required")
     if action == "SEED":
         dataset = payload.get("dataset_ref")
-        if not isinstance(dataset, str) or not dataset.strip() or not synthetic_dataset_exists(dataset):
+        if (not isinstance(dataset, str) or not dataset.strip()
+                or synthetic_dataset_exists(dataset) is not True):
             raise ValueError("SEED requires a known synthetic dataset")
 
     tenant = trusted_tenant_ref
