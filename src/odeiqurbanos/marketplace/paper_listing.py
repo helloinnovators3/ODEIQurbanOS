@@ -97,6 +97,10 @@ def apply_paper_strategy_listing_transition(
     """Apply one versioned review transition without mutating the input."""
     if not isinstance(manifest, dict):
         raise ValueError("manifest must be an object")
+    manifest = validate_paper_strategy_listing_manifest(
+        manifest, tenant_ref=manifest.get("tenant_ref"),
+        workspace_ref=manifest.get("workspace_ref"),
+    )
     if manifest.get("environment") != "paper-simulation":
         raise ValueError("marketplace listing is restricted to paper-simulation")
     if manifest.get("distribution_mode") != "PAPER_ONLY" or manifest.get("execution_authority") is not False:
